@@ -1,0 +1,12 @@
+{
+  "name": "ui-guru",
+  "displayName": "UI Guru",
+  "version": "1.2.0",
+  "description": "The anti-slop UI/UX skill for AI coding agents: award-level websites, dashboards and app screens in 16 styles, with built-in lint, contrast and design checks.",
+  "author": { "name": "vishal-dcode" },
+  "license": "MIT",
+  "homepage": "https://github.com/vishal-dcode/ui-guru",
+  "repository": "https://github.com/vishal-dcode/ui-guru",
+  "keywords": ["ui", "ux", "design", "frontend", "anti-slop", "design-system"],
+  "skills": "./skills/"
+}

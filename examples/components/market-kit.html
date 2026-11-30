@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shelf Market: component sheet</title>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="kit.css">
+<style>
+  :root {
+    --page: oklch(0.94 0.008 258); --board: oklch(0.975 0.005 258); --card: oklch(1 0 0);
+    --soft: oklch(0.96 0.008 258); --line: oklch(0.91 0.01 258); --line-strong: oklch(0.8 0.03 258);
+    --ink: oklch(0.21 0.03 258); --ink-2: oklch(0.44 0.025 258); --ink-3: oklch(0.52 0.02 258);
+    --brand: oklch(0.5 0.19 260); --brand-deep: oklch(0.27 0.1 262); --brand-soft: oklch(0.94 0.035 258); --on-dark: oklch(1 0 0); --on-dark-2: oklch(0.84 0.04 258);
+    --spark: oklch(0.72 0.17 52); --spark-soft: oklch(0.95 0.04 62); --good: oklch(0.52 0.13 160); --good-soft: oklch(0.95 0.04 160);
+    --font: "Satoshi", ui-sans-serif, system-ui, sans-serif;
+    --fs-xs: 12px; --fs-s: 14px; --fs-m: 16px; --fs-l: 20px; --fs-xl: 28px; --fs-2xl: 44px;
+    --r: 24px; --r-in: 16px; --r-btn: 12px; --r-pill: 999px; --lift: none;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  h2, h3, h4, p, ul, dl, dd { margin: 0; padding: 0; }
+  ul { list-style: none; }
+  .num { font-variant-numeric: tabular-nums; }
+  .truncate { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+  .board { background: var(--board); border: 1px solid var(--line); border-radius: 40px; padding: 40px;
+    display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: 40px repeat(3, 1fr); gap: 16px; }
+  .board > * { position: relative; min-width: 0; }
+  .card { border: 1px solid var(--line); padding: 24px; display: flex; flex-direction: column; }
+  .lbl { font-size: var(--fs-xs); font-weight: 500; color: var(--ink-3); letter-spacing: 0.02em; }
+  h3 { font-size: var(--fs-l); font-weight: 700; letter-spacing: -0.02em; }
+  .btn { height: 44px; padding: 0 20px; border-radius: var(--r-btn); border: 0; font-size: var(--fs-s); font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+  .btn i { font-size: var(--fs-m); }
+  .btn.pri { background: var(--brand); color: var(--on-dark); }
+  .btn.spark { background: var(--spark); color: var(--ink); }
+  .btn.ghost { background: var(--soft); color: var(--ink); }
+  .btn.line { background: transparent; color: var(--on-dark); border: 1px solid var(--on-dark-2); }
+  .ava { width: 32px; height: 32px; background: var(--brand-soft); }
+
+  /* header */
+  .bar { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; }
+  .bar img.logo { height: 24px; width: auto; }
+  .bar b { font-size: var(--fs-l); font-weight: 700; letter-spacing: -0.02em; }
+  .bar b span { color: var(--ink-3); font-weight: 500; }
+  .search { margin-left: auto; width: 320px; height: 40px; border-radius: var(--r-pill); border: 1px solid var(--line); background: var(--card);
+    display: flex; align-items: center; gap: 8px; padding: 0 16px; font-size: var(--fs-s); color: var(--ink-3); }
+  .icon-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); display: grid; place-items: center; color: var(--ink); font-size: var(--fs-l); }
+
+  /* featured listing */
+  .lot { grid-column: 1 / 5; grid-row: 2 / 4; padding: 12px; }
+  .lot .img { position: relative; flex: 1; border-radius: var(--r-in); overflow: hidden; }
+  .lot .img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .timer { position: absolute; left: 12px; top: 12px; height: 32px; padding: 0 12px; border-radius: var(--r-pill); background: var(--card);
+    display: flex; align-items: center; gap: 8px; font-size: var(--fs-xs); font-weight: 700; }
+  .timer i { color: var(--spark); font-size: var(--fs-m); }
+  .lot .body { padding: 16px 12px 4px; }
+  .lot h3 { font-size: var(--fs-xl); letter-spacing: -0.03em; }
+  .lot .by { margin-top: 8px; display: flex; align-items: center; gap: 8px; font-size: var(--fs-s); color: var(--ink-2); }
+  .lot .row { margin-top: 16px; display: flex; align-items: end; gap: 12px; }
+  .lot .row div { margin-right: auto; }
+  .lot .row b { display: block; font-size: var(--fs-l); font-weight: 700; }
+
+  /* bold block */
+  .promo { grid-column: 5 / 13; background: var(--brand-deep); border-color: var(--brand-deep); color: var(--on-dark); overflow: hidden;
+    display: grid; grid-template-columns: 1fr 240px; gap: 24px; align-items: center; }
+  .promo .lbl { color: var(--on-dark-2); }
+  .promo h2 { margin-top: 8px; font-size: var(--fs-2xl); font-weight: 900; letter-spacing: -0.04em; line-height: 1; }
+  .promo h2 em { font-style: normal; color: var(--spark); }
+  .promo .acts { margin-top: 24px; display: flex; gap: 12px; }
+  .stack-art { position: relative; height: 100%; }
+  .stack-art img { position: absolute; width: 136px; height: 176px; object-fit: cover; border-radius: var(--r-btn); border: 4px solid var(--card); }
+  .stack-art img:nth-child(1) { left: 0; top: 16px; rotate: -6deg; }
+  .stack-art img:nth-child(2) { right: 8px; top: 0; rotate: 5deg; }
+
+  /* chart */
+  .chart { grid-column: 5 / 10; }
+  .chart .top { display: flex; justify-content: space-between; align-items: start; }
+  .chart .top p { margin-top: 4px; font-size: var(--fs-s); color: var(--ink-2); }
+  .seg { display: flex; padding: 4px; gap: 4px; border-radius: var(--r-btn); background: var(--soft); }
+  .seg span { font-size: var(--fs-xs); font-weight: 700; padding: 4px 12px; border-radius: 8px; color: var(--ink-3); line-height: 24px; }
+  .seg span.on { background: var(--card); color: var(--ink); }
+  .chart svg { display: block; margin-top: auto; width: 100%; height: 112px; overflow: visible; }
+  .chart svg text { font: 500 var(--fs-xs) var(--font); fill: var(--ink-3); }
+
+  /* earnings */
+  .earn { grid-column: 10 / 13; }
+  .earn .big { margin-top: auto; font-size: var(--fs-xl); font-weight: 700; letter-spacing: -0.03em; }
+  .chip { align-self: flex-start; margin-top: 8px; height: 24px; padding: 0 8px; border-radius: var(--r-pill); background: var(--good-soft); color: var(--good);
+    font-size: var(--fs-xs); font-weight: 700; display: inline-flex; align-items: center; gap: 4px; }
+  .earn .btn { margin-top: 16px; }
+
+  /* upload */
+  .upload { grid-column: 1 / 7; }
+  .upload .top { display: flex; justify-content: space-between; align-items: center; }
+  .x { width: 32px; height: 32px; border-radius: 50%; border: 0; background: var(--soft); display: grid; place-items: center; color: var(--ink); }
+  .drop { margin-top: 16px; flex: 1; border-radius: var(--r-in); border: 1px dashed var(--line-strong); background: var(--soft);
+    display: flex; align-items: center; gap: 16px; padding: 0 20px; }
+  .drop .tile { width: 48px; height: 48px; border-radius: var(--r-btn); background: var(--card); border: 1px solid var(--line); display: grid; place-items: center; flex-shrink: 0; }
+  .drop .tile i { font-size: var(--fs-xl); color: var(--brand); }
+  .drop p { font-size: var(--fs-s); font-weight: 700; }
+  .drop p b { color: var(--brand); }
+  .drop small { display: block; margin-top: 4px; font-size: var(--fs-xs); color: var(--ink-3); font-weight: 500; }
+  .file { margin-top: 12px; display: flex; align-items: center; gap: 12px; }
+  .file img { width: 40px; height: 40px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
+  .file .meta { flex: 1; min-width: 0; }
+  .file .meta p { font-size: var(--fs-s); font-weight: 500; display: flex; gap: 12px; }
+  .file .meta p span:last-child { margin-left: auto; flex-shrink: 0; color: var(--ink-3); }
+  .prog { height: 4px; border-radius: var(--r-pill); background: var(--soft); margin-top: 8px; overflow: hidden; }
+  .prog i { display: block; height: 100%; width: 72%; border-radius: inherit; background: var(--brand); }
+
+  /* artists */
+  .artists { grid-column: 7 / 10; }
+  .artists ul { margin-top: auto; display: grid; gap: 12px; }
+  .artists li { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .artists li img { flex-shrink: 0; }
+  .artists li p { min-width: 0; flex: 1; font-size: var(--fs-s); font-weight: 500; }
+  .artists li p b { display: block; font-weight: 700; }
+  .artists li p span { display: block; font-size: var(--fs-xs); color: var(--ink-3); }
+  .artists .follow { flex-shrink: 0; height: 32px; padding: 0 12px; border-radius: var(--r-pill); border: 1px solid var(--line); background: var(--card);
+    font-size: var(--fs-xs); font-weight: 700; color: var(--brand); }
+
+  /* sold */
+  .sold { grid-column: 10 / 13; background: var(--spark-soft); border-color: var(--spark-soft); }
+  .sold .ic { width: 48px; height: 48px; border-radius: 50%; background: var(--spark); display: grid; place-items: center; color: var(--ink); font-size: var(--fs-l); }
+  .sold p { margin-top: auto; font-size: var(--fs-m); font-weight: 700; line-height: 1.35; }
+  .sold small { margin-top: 4px; font-size: var(--fs-xs); color: var(--ink-2); font-weight: 500; }
+</style>
+</head>
+<body>
+<main class="stage" id="main">
+  <div class="board" aria-label="Shelf Market components">
+
+    <header class="bar">
+      <img class="logo" src="brand/shelf.svg" alt=""><b>Shelf <span>Market</span></b>
+      <label class="search"><i class="ph ph-magnifying-glass"></i>Search prints, artists</label>
+      <button class="icon-btn" type="button" aria-label="Basket"><i class="ph ph-bag"></i></button>
+    </header>
+
+    <article class="card lot">
+      <div class="img"><img src="photos/fluid-2.webp" alt="Abstract fluid painting in deep blues"><span class="timer num"><i class="ph ph-clock"></i>05h 12m left</span></div>
+      <div class="body">
+        <h3>Tidepool No. 4</h3>
+        <p class="by"><img class="ava" src="avatars/ama-owusu.svg" alt="">Ama Owusu · Giclée, 50 × 70 cm</p>
+        <div class="row"><div><span class="lbl">Current bid</span><b class="num">$420</b></div>
+          <button class="btn ghost" type="button" aria-label="Watch"><i class="ph ph-heart"></i></button>
+          <button class="btn spark" type="button">Place bid</button></div>
+      </div>
+    </article>
+
+    <section class="card promo">
+      <div>
+        <span class="lbl">For artists</span>
+        <h2>Sell your prints.<br><em>Keep 90%.</em></h2>
+        <div class="acts"><button class="btn spark" type="button">Open a shop</button><button class="btn line" type="button">How it works</button></div>
+      </div>
+      <div class="stack-art" aria-hidden="true"><img src="photos/leaf-3.webp" alt=""><img src="photos/fluid-1.webp" alt=""></div>
+    </section>
+
+    <article class="card chart">
+      <div class="top"><div><h3>Print sales</h3><p class="num">$8,920 over 7 days</p></div><div class="seg"><span class="on">Week</span><span>Month</span><span>Year</span></div></div>
+      <svg viewBox="0 0 400 112" preserveAspectRatio="none" role="img" aria-label="Sales rose midweek and peaked on Friday at $1,840">
+        <g stroke="var(--line)" stroke-width="1"><line x1="0" x2="400" y1="12" y2="12"/><line x1="0" x2="400" y1="48" y2="48"/><line x1="0" x2="400" y1="84" y2="84"/></g>
+        <path d="M0 76 C30 72 45 58 66 60 S105 78 133 66 S175 38 200 42 S240 16 266 12 S310 44 333 40 S375 30 400 26" fill="none" stroke="var(--brand)" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="266" x2="266" y1="12" y2="96" stroke="var(--spark)" stroke-dasharray="4 4" stroke-width="1"/>
+        <circle cx="266" cy="12" r="5" fill="var(--card)" stroke="var(--spark)" stroke-width="3"/>
+        <g text-anchor="middle"><text x="12" y="111">Mon</text><text x="72" y="111">Tue</text><text x="133" y="111">Wed</text><text x="200" y="111">Thu</text><text x="266" y="111">Fri</text><text x="333" y="111">Sat</text><text x="388" y="111">Sun</text></g>
+      </svg>
+    </article>
+
+    <article class="card earn">
+      <span class="lbl">Earnings, June</span>
+      <p class="big num">$4,356</p>
+      <span class="chip num"><i class="ph ph-trend-up"></i>12.4%</span>
+      <button class="btn pri" type="button">Withdraw</button>
+    </article>
+
+    <article class="card upload" role="dialog" aria-label="Upload artwork">
+      <div class="top"><h3>Upload artwork</h3><button class="x" type="button" aria-label="Close"><i class="ph ph-x"></i></button></div>
+      <div class="drop"><span class="tile"><i class="ph ph-image"></i></span><p>Drop a file or <b>browse</b><small>PNG, JPG or TIFF, up to 50 MB</small></p></div>
+      <div class="file"><img src="photos/fluid-1.webp" alt=""><div class="meta"><p><span class="truncate" title="coral-drift-final-print-ready-300dpi.png">coral-drift-final-print-ready-300dpi.png</span><span class="num">4.2 MB · 72%</span></p><div class="prog"><i></i></div></div></div>
+    </article>
+
+    <article class="card artists">
+      <h3>Artists to follow</h3>
+      <ul>
+        <li><img class="ava" src="avatars/jonas-berg.svg" alt=""><p><b class="truncate" title="Jonas Bergström-Lindqvist">Jonas Bergström-Lindqvist</b><span class="truncate">Linocuts, Malmö</span></p><button class="follow" type="button">Follow</button></li>
+        <li><img class="ava" src="avatars/lena-park.svg" alt=""><p><b class="truncate">Lena Park</b><span class="truncate">Risograph, Seoul</span></p><button class="follow" type="button">Follow</button></li>
+        <li><img class="ava" src="avatars/kofi-mensah.svg" alt=""><p><b class="truncate">Kofi Mensah</b><span class="truncate">Screenprint, Accra</span></p><button class="follow" type="button">Follow</button></li>
+      </ul>
+    </article>
+
+    <article class="card sold">
+      <span class="ic"><i class="ph ph-currency-dollar"></i></span>
+      <p>“Coral Drift” sold for $180</p>
+      <small>2 minutes ago</small>
+    </article>
+
+  </div>
+</main>
+<p class="demo-note">Component sheet: names and figures are illustrative. Photos: Openverse (CC0). Avatars: DiceBear Glyphs by Matt Houser (CC BY 4.0). Type: Satoshi (Fontshare).</p>
+<script src="board.js"></script>
+</body>
+</html>

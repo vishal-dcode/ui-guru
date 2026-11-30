@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use UI Guru, please cite it as below."
+title: "UI Guru: the anti-slop UI/UX skill for AI coding agents"
+type: software
+authors:
+  - alias: vishal-dcode
+repository-code: "https://github.com/vishal-dcode/ui-guru"
+license: MIT
+version: 1.2.0
+date-released: "2026-11-30"
+keywords:
+  - agent-skills
+  - ui-design
+  - ux
+  - frontend
+  - design-system
+  - anti-slop

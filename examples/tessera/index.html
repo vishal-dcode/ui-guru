@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tessera: describe the mood, we'll pin the board</title>
+<meta name="description" content="Tessera turns a sentence into a moodboard: photos, a palette and a name you can share.">
+<meta name="theme-color" content="#0b0e16">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<link rel="stylesheet" href="assets/foundation.css">
+<link rel="stylesheet" href="assets/motion.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="canvas">
+  <aside class="side" aria-label="Boards">
+    <a class="logo" href="#" aria-label="Tessera home">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="2" width="11" height="11" rx="3" fill="currentColor"/><rect x="15" y="2" width="11" height="11" rx="5.5" fill="currentColor" opacity=".55"/><rect x="2" y="15" width="11" height="11" rx="5.5" fill="currentColor" opacity=".55"/><rect x="15" y="15" width="11" height="11" rx="3" fill="currentColor"/></svg>
+      Tessera
+    </a>
+    <nav>
+      <a href="#" aria-current="page"><i class="ph-fill ph-squares-four" aria-hidden="true"></i>My boards</a>
+      <a href="#"><i class="ph ph-images-square" aria-hidden="true"></i>Moodboards</a>
+      <a href="#"><i class="ph ph-lightbulb" aria-hidden="true"></i>Inspiration</a>
+      <a href="#"><i class="ph ph-gear-six" aria-hidden="true"></i>Settings</a>
+    </nav>
+    <div class="plan">
+      <b>Studio plan</b>
+      <span>38 of 60 boards this month</span>
+      <span class="meter" role="meter" aria-valuemin="0" aria-valuemax="60" aria-valuenow="38" aria-label="Boards used"><i style="width:63%"></i></span>
+    </div>
+  </aside>
+
+  <header class="tools">
+    <button class="round" type="button" aria-label="New board"><i class="ph ph-plus"></i></button>
+    <span class="credits"><i class="ph ph-coins"></i>240 credits</span>
+    <button class="round" type="button" aria-label="Switch theme"><i class="ph ph-moon"></i></button>
+    <img class="me" src="avatar.svg" alt="Your profile" width="40" height="40">
+  </header>
+
+  <main id="main" class="board">
+    <h1>Describe the mood.<br>We'll <em>pin</em> the board.</h1>
+
+    <ul class="cards" aria-label="Recent boards">
+      <li class="card" style="--r:-5deg; --y:22px">
+        <div class="collage"><img src="photos/retro-vintage-car-1.webp" alt="A vintage car"><img src="photos/retro-vinyl-record-1.webp" alt="A vinyl record"><img src="photos/retro-old-camera-1.webp" alt="An old camera"><img src="photos/retro-jukebox-1.webp" alt="Jukebox keys"></div>
+        <ul class="swatches" aria-label="Palette"><li style="--c:#b4472f"></li><li style="--c:#e1a948"></li><li style="--c:#3f5b4c"></li><li style="--c:#efe2c6"></li></ul>
+        <h2>Retro <em>drive</em></h2>
+        <p>Chrome, vinyl and warm film grain.</p>
+      </li>
+      <li class="card" style="--r:3deg; --y:-6px">
+        <div class="collage"><img src="photos/soft-1.webp" alt="Pale blossom"><img src="photos/soft-3.webp" alt="A pastel sea and sky"><img src="photos/soft-4.webp" alt="Blue sky with clouds"><img src="photos/soft-2.webp" alt="Blossom close up"></div>
+        <ul class="swatches" aria-label="Palette"><li style="--c:#f2c9cf"></li><li style="--c:#c9d8ee"></li><li style="--c:#f6ecd9"></li><li style="--c:#9fb6c9"></li></ul>
+        <h2>Soft <em>bloom</em></h2>
+        <p>Blossom, haze and a pale morning sky.</p>
+      </li>
+      <li class="card" style="--r:-3deg; --y:14px">
+        <div class="collage"><img src="photos/earthy-moss-forest-1.webp" alt="A red mushroom on moss"><img src="photos/earthy-pottery-1.webp" alt="A clay vase on a café table"><img src="photos/earthy-autumn-leaves-1.webp" alt="Autumn trees"><img src="photos/earthy-bowl.webp" alt="A dark ceramic bowl"></div>
+        <ul class="swatches" aria-label="Palette"><li style="--c:#7a4a2b"></li><li style="--c:#a8743c"></li><li style="--c:#55613a"></li><li style="--c:#d9c6a5"></li></ul>
+        <h2>Earthy <em>kiln</em></h2>
+        <p>Clay, moss and slow autumn light.</p>
+      </li>
+      <li class="card" style="--r:6deg; --y:30px">
+        <div class="collage"><img src="photos/pop-candy-1.webp" alt="Cake pops"><img src="photos/pop-colorful-balloons-1.webp" alt="Colourful balloons"><img src="photos/pop-mural.webp" alt="A bright street mural"><img src="photos/pop-neon.webp" alt="Red neon light"></div>
+        <ul class="swatches" aria-label="Palette"><li style="--c:#ff4d6d"></li><li style="--c:#ffd23f"></li><li style="--c:#3bceac"></li><li style="--c:#540d6e"></li></ul>
+        <h2>Loud <em>pop</em></h2>
+        <p>Candy colours, neon and street walls.</p>
+      </li>
+    </ul>
+
+    <form class="composer" action="#" onsubmit="return false">
+      <label class="sr-only" for="mood">Describe a mood</label>
+      <input id="mood" type="text" placeholder="A seaside café in late September, salt and linen">
+      <button class="chip" type="button"><i class="ph ph-image" aria-hidden="true"></i>Add a photo</button>
+      <button class="go" type="submit" aria-label="Make the board"><i class="ph ph-arrow-up"></i></button>
+    </form>
+  </main>
+</div>
+
+<p class="demo-note">Demo product: names and copy are illustrative. Photos: Openverse (CC0, public domain and CC BY), credited in <a href="photos/CREDITS.md">photos/CREDITS.md</a>. Icons: Phosphor (MIT). Avatar: DiceBear (CC0).</p>
+</body>
+</html>

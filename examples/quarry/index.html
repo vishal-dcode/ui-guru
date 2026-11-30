@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-temper="crisp">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview — Quarry</title>
+<meta name="description" content="What your research team heard this month: interviews, highlights and themes.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2' y='13' width='9' height='9' rx='2' fill='%23302a25'/%3E%3Crect x='13' y='13' width='9' height='9' rx='2' fill='%23b4532a'/%3E%3Crect x='7.5' y='2' width='9' height='9' rx='2' fill='none' stroke='%23302a25' stroke-width='1.6'/%3E%3C/svg%3E">
+<script>
+  (function () {
+    var c = localStorage.getItem("quarry-theme") || "light";
+    var dark = c === "dark" || (c === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    document.documentElement.style.colorScheme = dark ? "dark" : "light";
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="assets/foundation.css">
+<link rel="stylesheet" href="assets/motion.css">
+<link rel="stylesheet" href="assets/skeleton.css">
+<link rel="stylesheet" href="assets/loaders.css">
+<link rel="stylesheet" href="assets/interactions.css">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body data-page="overview">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="app">
+  <aside class="side" aria-label="Workspace">
+    <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="13" width="9" height="9" rx="2" fill="var(--ink)"/><rect x="13" y="13" width="9" height="9" rx="2" fill="var(--accent)"/><rect x="7.5" y="2" width="9" height="9" rx="2" fill="none" stroke="var(--ink)" stroke-width="1.6"/></svg><span>Quarry</span></a>
+    <button class="ws" type="button" aria-label="Switch workspace, current: Plover research">
+      <img class="av" src="avatars/sade.svg" alt="" width="28" height="28">
+      <span><b>Plover research</b><small>3 studies</small></span>
+      <i class="ph ph-caret-up-down" aria-hidden="true"></i>
+    </button>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html" aria-current="page"><i class="ph ph-squares-four" aria-hidden="true"></i>Overview</a>
+      <a href="interviews.html"><i class="ph ph-microphone" aria-hidden="true"></i>Interviews<span class="count num">24</span></a>
+      <a href="insights.html"><i class="ph ph-lightbulb" aria-hidden="true"></i>Insights<span class="count num">6</span></a>
+      <a href="settings.html"><i class="ph ph-gear-six" aria-hidden="true"></i>Settings</a>
+    </nav>
+    <div class="side-foot">
+      <img src="avatars/sade.svg" alt="" width="30" height="30">
+      <span><b>Sade Bello</b><small>Product manager</small></span>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="bar">
+      <div class="crumbs"><span>Plover research</span><i class="ph ph-caret-right" aria-hidden="true"></i><b>Overview</b></div>
+      <label class="search"><i class="ph ph-magnifying-glass" aria-hidden="true"></i><span class="sr-only">Search interviews and insights</span><input type="search" placeholder="Search quotes, people, tags"><kbd>/</kbd></label>
+      <button class="btn btn-ghost btn-square" type="button" aria-label="Notifications"><i class="ph ph-bell" aria-hidden="true"></i></button>
+    </header>
+    <main class="page" id="main">
+      <div class="page-head">
+        <div><h1>Overview</h1><p>What the team heard this month across three studies. Sample data for the preview.</p></div>
+        <div class="cluster">
+          <div class="seg" id="period" role="radiogroup" aria-label="Period">
+            <button type="button" role="radio" aria-checked="false" data-period="7">7 days</button>
+            <button type="button" role="radio" aria-checked="true" data-period="30">30 days</button>
+            <button type="button" role="radio" aria-checked="false" data-period="90">90 days</button>
+          </div>
+          <a class="btn btn-primary" href="interviews.html#new"><i class="ph ph-plus" aria-hidden="true"></i>Add interview</a>
+        </div>
+      </div>
+      <dl class="stats">
+        <div class="stat"><dt>Interviews</dt><dd><span class="digits" id="st-interviews">24</span></dd></div>
+        <div class="stat"><dt>Highlights tagged</dt><dd><span class="digits" id="st-highlights">212</span></dd></div>
+        <div class="stat"><dt>Insights</dt><dd><span class="digits" id="st-insights">6</span></dd></div>
+        <div class="stat"><dt>Hours of tape</dt><dd><span class="digits" id="st-hours">17</span></dd></div>
+      </dl>
+      <div class="grid-2">
+        <section class="tile" aria-labelledby="themes-h">
+          <div class="tile-head"><h2 id="themes-h">Themes people raised</h2><a class="btn btn-ghost" href="insights.html">Open insights</a></div>
+          <div class="tile-body">
+            <div class="bars">
+              <div class="bar-row"><span>Setup takes too long</span><span class="bar-track"><span class="bar-fill"></span></span><b class="num">38</b></div>
+              <div class="bar-row"><span>Unclear pricing tiers</span><span class="bar-track"><span class="bar-fill"></span></span><b class="num">29</b></div>
+              <div class="bar-row"><span>Exports to spreadsheets</span><span class="bar-track"><span class="bar-fill"></span></span><b class="num">22</b></div>
+              <div class="bar-row"><span>Offline on the road</span><span class="bar-track"><span class="bar-fill"></span></span><b class="num">17</b></div>
+              <div class="bar-row"><span>Team permissions</span><span class="bar-track"><span class="bar-fill"></span></span><b class="num">9</b></div>
+            </div>
+          </div>
+        </section>
+        <div class="stack" style="--stack-gap: var(--s-6)">
+          <section class="tile" aria-labelledby="recent-h">
+            <div class="tile-head"><h2 id="recent-h">Recent interviews</h2><a class="btn btn-ghost" href="interviews.html">All</a></div>
+            <div class="recent">
+              <a href="interviews.html"><img class="av" src="avatars/priya.svg" alt="" width="28" height="28"><span><b>Priya Raman</b><small>Onboarding · 42 min</small></span><span class="chip">Nov 26</span></a>
+              <a href="interviews.html"><img class="av" src="avatars/tomas.svg" alt="" width="28" height="28"><span><b>Tomás Ibarra</b><small>Pricing · 37 min</small></span><span class="chip">Nov 25</span></a>
+              <a href="interviews.html"><img class="av" src="avatars/halima.svg" alt="" width="28" height="28"><span><b>Halima Osei</b><small>Pricing · 51 min</small></span><span class="chip">Nov 24</span></a>
+            </div>
+          </section>
+          <section class="tile" aria-labelledby="feed-h">
+            <div class="tile-head"><h2 id="feed-h">Activity</h2></div>
+            <ul class="feed tile-body" role="list">
+              <li><img class="av" src="avatars/mei.svg" alt="" width="28" height="28"><p><b>Mei</b> moved “Teams want one shared inbox” to Shipped<time>2 hours ago</time></p></li>
+              <li><img class="av" src="avatars/jonah.svg" alt="" width="28" height="28"><p><b>Jonah</b> tagged 6 highlights in the Mobile beta study<time>Yesterday</time></p></li>
+              <li><img class="av" src="avatars/sade.svg" alt="" width="28" height="28"><p><b>You</b> linked 3 interviews to “Pricing page hides the free tier”<time>Monday</time></p></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

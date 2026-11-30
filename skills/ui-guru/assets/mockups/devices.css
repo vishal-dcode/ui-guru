@@ -1,0 +1,377 @@
+/* ==========================================================================
+   UI Guru mockups/devices.css
+   Original CSS device frames. No device photos or vendor artwork.
+   Every frame: hairline edge, a bezel, --shadow-float (it floats), and a .mk-screen slot that
+   clips content with a concentric radius (inner = outer - bezel).
+   Rules and compositions: references/mockups.md. Preview: devices.html.
+   ========================================================================== */
+
+.mk {
+  --mk-bezel-color: color-mix(in oklch, var(--ink, #111) 92%, var(--ground, #fff));
+  --mk-edge: color-mix(in oklch, var(--ink, #111) 14%, transparent);
+  position: relative;
+  box-shadow: var(--shadow-float, 0 16px 32px -8px rgb(0 0 0 / 0.18));
+}
+.mk-screen {
+  position: relative;
+  overflow: clip;
+  background: var(--ground, #fff);
+  isolation: isolate;
+}
+.mk-screen > img, .mk-screen > video { inline-size: 100%; block-size: 100%; object-fit: cover; object-position: 50% 0; }
+
+/* ---------- Browser ---------- */
+.mk-browser {
+  --mk-r: 12px;
+  border-radius: var(--mk-r);
+  border: 1px solid var(--mk-edge);
+  background: var(--ground-2, #f4f4f2);
+  overflow: clip;
+}
+.mk-browser > .mk-bar {
+  height: 40px;
+  display: grid;
+  grid-template-columns: 72px 1fr 72px;
+  align-items: center;
+  padding-inline: 14px;
+  border-bottom: 1px solid var(--mk-edge);
+}
+.mk-dots { display: flex; gap: 7px; }
+.mk-dots > i { inline-size: 10px; aspect-ratio: 1; border-radius: 50%; background: color-mix(in oklch, var(--ink, #111) 16%, #0000); }
+.mk-playful .mk-dots > i:nth-child(1) { background: oklch(0.7 0.18 25); }
+.mk-playful .mk-dots > i:nth-child(2) { background: oklch(0.82 0.15 85); }
+.mk-playful .mk-dots > i:nth-child(3) { background: oklch(0.74 0.16 150); }
+.mk-url {
+  justify-self: center;
+  width: min(100%, 360px);
+  height: 24px;
+  border-radius: 999px;
+  background: var(--ground, #fff);
+  border: 1px solid var(--mk-edge);
+  font: 500 11px/22px var(--font-mono, monospace);
+  color: var(--ink-3, #888);
+  text-align: center;
+  padding-inline: 12px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.mk-browser > .mk-screen { aspect-ratio: var(--mk-ratio, 16 / 10); }
+
+/* ---------- Desktop app window ---------- */
+.mk-window {
+  --mk-r: 12px;
+  border-radius: var(--mk-r);
+  border: 1px solid var(--mk-edge);
+  background: var(--ground, #fff);
+  overflow: clip;
+}
+.mk-window > .mk-bar {
+  height: 36px;
+  display: grid;
+  grid-template-columns: 72px 1fr 72px;
+  align-items: center;
+  padding-inline: 12px;
+  background: var(--ground-2, #f4f4f2);
+  border-bottom: 1px solid var(--mk-edge);
+  font: 500 12px/1 var(--font-text, sans-serif);
+  color: var(--ink-2, #555);
+}
+.mk-window > .mk-bar > .mk-title { justify-self: center; }
+.mk-window > .mk-screen { aspect-ratio: var(--mk-ratio, 16 / 10); display: grid; grid-template-columns: var(--mk-sidebar, 0) 1fr; }
+.mk-window > .mk-screen > :only-child { grid-column: 1 / -1; }   /* no sidebar: the content takes the full width */
+
+/* ---------- Phone ---------- */
+.mk-phone {
+  --mk-w: 300px;
+  --mk-r: 46px;
+  --mk-bezel: 10px;
+  width: var(--mk-w);
+  aspect-ratio: 9 / 19.5;
+  padding: var(--mk-bezel);
+  border-radius: var(--mk-r);
+  background: var(--mk-bezel-color);
+  border: 1px solid color-mix(in oklch, var(--ink, #111) 40%, transparent);
+}
+.mk-phone > .mk-screen {
+  height: 100%;
+  border-radius: calc(var(--mk-r) - var(--mk-bezel));
+  container-type: inline-size;             /* size phone UI with cqi so it fits any frame width */
+}
+.mk-phone > .mk-screen::before {           /* status pill */
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  translate: -50% 0;
+  width: 30%;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--mk-bezel-color);
+  z-index: 10;
+}
+.mk-phone .mk-status {
+  height: 46px;
+  display: flex;
+  padding: 6px 26px 0;
+  align-items: center;
+  justify-content: space-between;
+  font: 600 13px/1 var(--font-text, sans-serif);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Tablet ---------- */
+.mk-tablet {
+  --mk-w: 560px;
+  --mk-r: 30px;
+  --mk-bezel: 14px;
+  width: var(--mk-w);
+  aspect-ratio: 4 / 3;
+  padding: var(--mk-bezel);
+  border-radius: var(--mk-r);
+  background: var(--mk-bezel-color);
+  border: 1px solid color-mix(in oklch, var(--ink, #111) 40%, transparent);
+}
+.mk-tablet > .mk-screen { height: 100%; border-radius: calc(var(--mk-r) - var(--mk-bezel)); }
+
+/* ---------- Laptop ---------- */
+.mk-laptop {
+  --mk-w: 880px;
+  width: var(--mk-w);
+  box-shadow: none;
+}
+.mk-laptop > .mk-lid {
+  --mk-r: 18px;
+  --mk-bezel: 12px;
+  padding: var(--mk-bezel) var(--mk-bezel) calc(var(--mk-bezel) + 8px);
+  border-radius: var(--mk-r) var(--mk-r) 6px 6px;
+  background: var(--mk-bezel-color);
+  border: 1px solid color-mix(in oklch, var(--ink, #111) 40%, transparent);
+  box-shadow: var(--shadow-float, 0 16px 32px -8px rgb(0 0 0 / 0.18));
+}
+.mk-laptop > .mk-lid > .mk-screen {
+  aspect-ratio: 16 / 10;
+  border-radius: calc(var(--mk-r) - var(--mk-bezel)) calc(var(--mk-r) - var(--mk-bezel)) 2px 2px;
+}
+.mk-laptop > .mk-base {
+  position: relative;
+  width: 116%;
+  margin-left: -8%;
+  height: 16px;
+  border-radius: 2px 2px 14px 14px;
+  background: linear-gradient(180deg, color-mix(in oklch, var(--ink, #111) 22%, var(--ground, #fff)), color-mix(in oklch, var(--ink, #111) 38%, var(--ground, #fff)));
+  border: 1px solid var(--mk-edge);
+  box-shadow: 0 18px 30px -14px rgb(0 0 0 / 0.35);
+}
+.mk-laptop > .mk-base::before {           /* finger notch */
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+  width: 16%;
+  height: 6px;
+  border-radius: 0 0 8px 8px;
+  background: color-mix(in oklch, var(--ink, #111) 45%, var(--ground, #fff));
+}
+
+/* ---------- Floating card fragment ---------- */
+.mk-card {
+  border-radius: var(--r-lg, 16px);
+  border: 1px solid var(--mk-edge);
+  background: var(--ground, #fff);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-pop, 0 24px 48px -12px rgb(0 0 0 / 0.22));
+}
+
+/* ---------- Terminal ---------- */
+.mk-terminal {
+  --mk-r: 12px;
+  border-radius: var(--mk-r);
+  background: oklch(0.16 0.006 260);
+  color: oklch(0.92 0.005 260);
+  border: 1px solid oklch(1 0 0 / 0.1);
+  overflow: clip;
+  font: 400 13px/1.7 var(--font-mono, monospace);
+}
+.mk-terminal > .mk-bar {
+  height: 34px;
+  padding-inline: 14px;
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  border-bottom: 1px solid oklch(1 0 0 / 0.08);
+}
+.mk-terminal > .mk-bar .mk-dots > i { background: oklch(1 0 0 / 0.18); }
+.mk-terminal > .mk-screen { background: transparent; padding: 16px 18px; }
+.mk-terminal .mk-prompt { color: oklch(0.65 0.01 260); user-select: none; }
+.mk-terminal .mk-ok { color: oklch(0.78 0.15 155); }
+
+/* ==========================================================================
+   Studio frames: product-shot realism, still original CSS (no vendor artwork, no logos).
+   A metal edge is a gradient border (padding-box / border-box), never a ring shadow.
+   ========================================================================== */
+.mk-metal, .mk-phone.mk-punch, .mk-tablet.mk-slim, .mk-laptop.mk-pro > .mk-lid, .mk-display > .mk-screen {
+  --mk-metal: linear-gradient(145deg, oklch(0.62 0.006 260), oklch(0.3 0.006 260) 38%, oklch(0.52 0.006 260) 62%, oklch(0.26 0.006 260));
+}
+
+/* Phone with a punch-hole camera, metal frame and side keys: .mk mk-phone mk-punch */
+.mk-phone.mk-punch {
+  --mk-r: 52px; --mk-bezel: 9px;
+  border: 3px solid transparent;
+  background: linear-gradient(oklch(0.13 0.004 260), oklch(0.13 0.004 260)) padding-box, var(--mk-metal) border-box;
+  box-shadow: 0 2px 2px oklch(0 0 0 / .12), 0 30px 60px -18px oklch(0 0 0 / .35);
+}
+.mk-phone.mk-punch > .mk-screen::before { width: 11px; height: 11px; top: 11px; border-radius: 50%; background: oklch(0.1 0.004 260); }
+.mk-phone.mk-punch::after {                     /* power + volume keys */
+  content: ""; position: absolute; right: -6px; top: 24%; width: 3px; height: 9%;
+  border-radius: 0 3px 3px 0; background: oklch(0.42 0.006 260);
+  box-shadow: 0 calc(var(--mk-w) * 0.42) 0 0 oklch(0.42 0.006 260);
+}
+.mk-phone.mk-punch .mk-status { padding-inline: 22px; font-size: 12px; }
+
+/* Slim landscape tablet: .mk mk-tablet mk-slim (put mk-portrait on it for portrait) */
+.mk-tablet.mk-slim {
+  --mk-w: 640px; --mk-r: 40px; --mk-bezel: 16px;
+  aspect-ratio: 1.52;
+  border: 3px solid transparent;
+  background: linear-gradient(oklch(0.12 0.005 260), oklch(0.12 0.005 260)) padding-box,
+              linear-gradient(145deg, oklch(0.5 0.04 255), oklch(0.24 0.03 258) 40%, oklch(0.42 0.04 255) 65%, oklch(0.22 0.03 258)) border-box;
+  box-shadow: 0 2px 2px oklch(0 0 0 / .1), 0 34px 60px -24px oklch(0 0 0 / .35);
+}
+.mk-tablet.mk-slim.mk-portrait { aspect-ratio: 1 / 1.52; }
+.mk-tablet.mk-slim::after {                    /* top keys */
+  content: ""; position: absolute; top: -6px; right: 18%; width: 9%; height: 3px; border-radius: 3px 3px 0 0;
+  background: oklch(0.38 0.03 256); box-shadow: calc(var(--mk-w) * -0.11) 0 0 0 oklch(0.38 0.03 256);
+}
+
+/* Pro laptop: thin bezel, camera notch, dark base: .mk mk-laptop mk-pro */
+.mk-laptop.mk-pro > .mk-lid {
+  --mk-r: 18px; --mk-bezel: 10px;
+  padding: var(--mk-bezel);
+  border: 2px solid transparent;
+  border-radius: var(--mk-r) var(--mk-r) 4px 4px;
+  background: linear-gradient(oklch(0.1 0.003 260), oklch(0.1 0.003 260)) padding-box, var(--mk-metal) border-box;
+  position: relative;
+}
+.mk-laptop.mk-pro > .mk-lid::before {          /* camera notch */
+  content: ""; position: absolute; z-index: 2; top: var(--mk-bezel); left: 50%; translate: -50% 0;
+  width: 11%; height: 2.6%; min-height: 10px; border-radius: 0 0 8px 8px; background: oklch(0.1 0.003 260);
+}
+.mk-laptop.mk-pro > .mk-lid > .mk-screen { border-radius: calc(var(--mk-r) - var(--mk-bezel)) calc(var(--mk-r) - var(--mk-bezel)) 0 0; }
+.mk-laptop.mk-pro > .mk-base {
+  width: 112%; margin-left: -6%; height: 14px; border: 0;
+  border-radius: 2px 2px 12px 12px / 2px 2px 10px 10px;
+  background: linear-gradient(180deg, oklch(0.36 0.004 260), oklch(0.2 0.004 260) 45%, oklch(0.12 0.004 260));
+  box-shadow: 0 10px 18px -8px oklch(0 0 0 / .45);
+}
+.mk-laptop.mk-pro > .mk-base::before { top: 0; width: 14%; height: 5px; background: oklch(0.14 0.004 260); }
+
+/* Desktop display on a stand: <div class="mk mk-display"><div class="mk-screen">...</div><div class="mk-stand"></div></div> */
+.mk-display { --mk-w: 760px; width: var(--mk-w); box-shadow: none; }
+.mk-display > .mk-screen {
+  aspect-ratio: 16 / 9;
+  border: 10px solid oklch(0.1 0.003 260);
+  border-radius: 10px;
+  outline: none;
+  box-shadow: 0 2px 0 oklch(0.55 0.004 260), 0 28px 50px -24px oklch(0 0 0 / .4);
+}
+.mk-display > .mk-stand {
+  position: relative; width: 20%; height: calc(var(--mk-w) * 0.2); margin: 0 auto;
+  background: linear-gradient(90deg, oklch(0.7 0.003 260), oklch(0.93 0.002 260) 28%, oklch(0.84 0.002 260) 70%, oklch(0.66 0.003 260));
+}
+.mk-display > .mk-stand::after {               /* foot */
+  content: ""; position: absolute; left: -12%; right: -12%; bottom: -8px; height: 8px; border-radius: 2px 2px 4px 4px;
+  background: linear-gradient(180deg, oklch(0.9 0.002 260), oklch(0.7 0.003 260));
+  box-shadow: 0 10px 16px -6px oklch(0 0 0 / .35);
+}
+.mk-display.mk-dark > .mk-stand { background: linear-gradient(90deg, oklch(0.2 0.003 260), oklch(0.36 0.003 260) 30%, oklch(0.26 0.003 260) 70%, oklch(0.16 0.003 260)); }
+.mk-display.mk-dark > .mk-stand::after { background: linear-gradient(180deg, oklch(0.34 0.003 260), oklch(0.18 0.003 260)); }
+
+/* ---------- Scenes: where the device sits ---------- */
+.mk-scene { position: relative; overflow: clip; display: grid; place-items: center; isolation: isolate; }
+.mk-scene.is-soft { background: oklch(0.965 0.002 260); }                       /* flat studio grey */
+.mk-scene.is-studio {                                                            /* white sweep + floor glow */
+  background: radial-gradient(70% 50% at 50% 100%, oklch(0.94 0.002 260), transparent 70%), oklch(0.995 0 0);
+}
+.mk-scene.is-studio .mk-stand::before {                                          /* soft reflection under the foot */
+  content: ""; position: absolute; left: -40%; right: -40%; bottom: -26px; height: 16px; border-radius: 50%;
+  background: radial-gradient(closest-side, oklch(0 0 0 / .16), transparent);
+}
+.mk-scene.is-plinth {                                                            /* product on a concrete block, hard light */
+  background: oklch(0.9 0.002 260);
+  grid-template-rows: 1fr auto;
+  place-items: end center;
+}
+.mk-plinth {
+  position: relative; width: 100%; height: var(--plinth-h, 34%); min-height: 160px; align-self: start;
+  background-color: oklch(0.7 0.003 260);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .32 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, oklch(0.76 0.003 260), oklch(0.62 0.003 260));
+  background-blend-mode: multiply, normal;
+}
+.mk-plinth::after {                                                              /* the cast shadow, raking from the left */
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(118deg, transparent 38%, oklch(0.1 0 0 / .62) 38.4%, oklch(0.1 0 0 / .55) 62%, oklch(0.1 0 0 / .4));
+  mix-blend-mode: multiply;
+}
+.mk-plinth.is-ledge { width: 86%; justify-self: end; }                          /* block that ends inside the frame */
+.mk-plinth::before {                                                             /* contact shadow under whatever stands on it */
+  content: ""; position: absolute; z-index: 1; top: 0; left: 6%; right: 18%; height: 10px;
+  background: linear-gradient(180deg, oklch(0 0 0 / .35), transparent);
+}
+.mk-scene.is-desk {                                                              /* wall, then the desk top running to the bottom edge */
+  background: linear-gradient(180deg, oklch(0.93 0.003 80) 0 var(--desk-at, 70%), oklch(0.5 0.006 60) var(--desk-at, 70%), oklch(0.36 0.006 60));
+  place-items: start center;
+}
+.mk-keyboard {                                                                   /* a plain keyboard, no brand */
+  position: absolute; left: 50%; translate: -50% 0; bottom: var(--kb-bottom, 16%);
+  width: var(--kb-w, 44%); aspect-ratio: 5.6; border-radius: 8px; padding: 1.2%;
+  background: oklch(0.3 0.003 260);
+  box-shadow: 0 8px 14px -6px oklch(0 0 0 / .45);
+}
+.mk-keyboard::before {                                                           /* 15 x 5 keys: gaps drawn in the frame colour */
+  content: ""; position: absolute; inset: 6% 2.2%;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 6.2%, oklch(0.3 0.003 260) 6.2% 6.667%),
+    repeating-linear-gradient(180deg, transparent 0 17%, oklch(0.3 0.003 260) 17% 20%),
+    oklch(0.17 0.003 260);
+  border-radius: 3px;
+}
+
+/* ---------- Compositions ---------- */
+.mk-stage {                                /* parent for perspective compositions */
+  perspective: 2000px;
+  position: relative;
+}
+.mk-tilted { transform: rotateX(10deg); transform-origin: 50% 0%; }
+.mk-duo {                                  /* laptop + phone */
+  position: relative;
+  width: fit-content;
+  margin-inline: auto;
+}
+.mk-duo > .mk-phone {
+  --mk-w: clamp(150px, 26%, 260px);
+  position: absolute;
+  right: -6%;
+  bottom: -6%;
+}
+.mk-cascade { display: grid; }
+.mk-cascade > * { grid-area: 1 / 1; }
+.mk-cascade > :nth-child(1) { translate: 0 0; filter: brightness(0.94); opacity: 0.75; }
+.mk-cascade > :nth-child(2) { translate: 40px 32px; filter: brightness(0.97); opacity: 0.9; }
+.mk-cascade > :nth-child(3) { translate: 80px 64px; }
+.mk-row { display: flex; gap: 24px; align-items: end; justify-content: center; }
+.mk-row > .mk-phone:nth-child(2) { translate: 0 -24px; }
+.mk-iso { transform-style: preserve-3d; transform: rotateX(55deg) rotateZ(-45deg); }
+.mk-iso > * + * { transform: translateZ(calc(var(--layer, 1) * 40px)); }
+.mk-fade-bottom { mask-image: linear-gradient(to bottom, #000 60%, transparent); }
+
+/* Phones on small screens: swap compositions for the single frame */
+@media (max-width: 640px) {
+  .mk-duo > .mk-laptop { display: none; }
+  .mk-duo > .mk-phone { position: static; --mk-w: 260px; }
+  .mk-laptop { --mk-w: 100%; }
+  .mk-tablet { --mk-w: 100%; }
+}

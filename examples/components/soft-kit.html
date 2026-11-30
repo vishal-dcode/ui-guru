@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soft kit: component sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="kit.css">
+<style>
+  :root {
+    --page: oklch(0.955 0.008 262); --ink: oklch(0.2 0.02 262); --ink-2: oklch(0.45 0.02 262); --ink-3: oklch(0.62 0.015 262);
+    --blue: oklch(0.55 0.22 262); --red: oklch(0.63 0.21 20); --amber: oklch(0.8 0.16 80); --field: oklch(0.955 0.006 262);
+    --font: "Plus Jakarta Sans", ui-sans-serif, sans-serif; --r: 28px;
+    --lift: 0 1px 2px oklch(0.3 0.04 262 / .04), 0 18px 40px -18px oklch(0.3 0.06 262 / .22);
+  }
+  .btn { height: 38px; padding: 0 20px; border-radius: 12px; border: 0; font-weight: 600; font-size: 13px; }
+  .btn.red { background: var(--red); color: #fff; box-shadow: 0 8px 18px -8px oklch(0.63 0.21 20 / .7); }
+  .btn.blue { background: var(--blue); color: #fff; box-shadow: 0 10px 22px -10px oklch(0.55 0.22 262 / .8); }
+  .btn.white { background: #fff; color: var(--ink); box-shadow: var(--lift); }
+  .profile .btn.white { background: oklch(0.96 0.008 262); box-shadow: none; }
+  h3 { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
+  .sub { font-size: 12px; line-height: 1.5; color: var(--ink-3); }
+
+  /* profile */
+  .profile { left: 60px; top: 50px; width: 360px; padding: 14px 18px 14px 14px; display: flex; gap: 16px; }
+  .profile .pic { position: relative; width: 98px; height: 98px; border-radius: 22px; background: linear-gradient(160deg, oklch(0.86 0.09 200), oklch(0.78 0.11 220)); display: grid; place-items: center; flex: none; }
+  .profile .pic img { width: 80px; }
+  .profile .pic b { position: absolute; right: -7px; bottom: 8px; width: 22px; height: 22px; border-radius: 50%; background: var(--red); color: #fff; font-size: 11px; display: grid; place-items: center; border: 3px solid #fff; }
+  .profile .btns { margin-top: 12px; display: flex; gap: 8px; }
+  /* brand tile */
+  .brand { left: 470px; top: 50px; width: 140px; height: 140px; display: grid; place-items: center; }
+  .brand img { width: 70px; }
+  /* toggles */
+  .toggle { top: 72px; width: 76px; height: 40px; border-radius: 99px; display: flex; align-items: center; padding: 4px; font-size: 13px; font-weight: 600; }
+  .toggle i { width: 32px; height: 32px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px oklch(0 0 0 / .15); flex: none; }
+  .t-off { left: 650px; background: oklch(0.93 0.006 262); color: var(--ink-3); gap: 8px; }
+  .t-on { left: 742px; background: var(--blue); color: #fff; flex-direction: row-reverse; gap: 8px; justify-content: flex-start; padding-left: 14px; box-shadow: 0 10px 20px -10px oklch(0.55 0.22 262 / .9); }
+  /* product */
+  .product { left: 735px; top: 170px; width: 160px; padding: 12px; text-align: center; }
+  .product .pimg { height: 112px; border-radius: 18px; background: oklch(0.95 0.035 150); display: grid; place-items: center; }
+  .product .pimg i { font-size: 64px; color: oklch(0.45 0.12 150); }
+  .product h3 { margin: 10px 0 8px; font-size: 14px; }
+  .product .btn { width: 100%; }
+  /* component card */
+  .kitcard { left: 925px; top: 140px; width: 230px; padding: 22px 20px; text-align: center; }
+  .kitcard .ic { width: 76px; height: 76px; margin: 0 auto 12px; border-radius: 22px; background: oklch(0.93 0.05 160); display: grid; place-items: center; color: oklch(0.45 0.12 160); }
+  .kitcard .ic svg { width: 38px; }
+  .kitcard .star { position: absolute; right: 16px; top: 16px; color: oklch(0.82 0.01 262); font-size: 18px; }
+  /* filter */
+  .filter { left: 60px; top: 230px; width: 290px; padding: 18px; }
+  .filter .sel { display: flex; gap: 10px; }
+  .filter .fld { flex: 1; height: 50px; border-radius: 16px; background: var(--field); display: flex; align-items: center; padding: 0 16px; color: var(--ink-3); font-size: 14px; }
+  .filter .go { width: 50px; height: 50px; border-radius: 16px; border: 1.5px solid oklch(0.88 0.008 262); background: #fff; font-size: 16px; }
+  .filter ul { list-style: none; padding: 8px 4px 10px; margin: 0; }
+  .filter li { display: flex; align-items: center; gap: 12px; padding: 10px 0; font-size: 14px; color: var(--ink-3); }
+  .filter li span { width: 22px; height: 22px; border-radius: 7px; background: oklch(0.93 0.006 262); display: grid; place-items: center; }
+  .filter li.on { color: var(--ink); font-weight: 500; }
+  .filter li.on span { background: var(--blue); color: #fff; font-size: 13px; }
+  .filter .btn { width: 100%; height: 46px; border-radius: 16px; font-size: 14px; }
+  /* media */
+  .media { left: 420px; top: 270px; width: 290px; padding: 14px 14px 18px; }
+  .media .vid { position: relative; height: 230px; border-radius: 20px; overflow: hidden; }
+  .media .vid img { width: 100%; height: 100%; object-fit: cover; }
+  .media .play { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 62px; height: 62px; border-radius: 50%; background: oklch(1 0 0 / .35); backdrop-filter: blur(8px); color: #fff; font-size: 26px; display: grid; place-items: center; border: 1px solid oklch(1 0 0 / .5); }
+  .media .meta { display: flex; justify-content: space-between; align-items: end; margin-top: 14px; padding-inline: 6px; }
+  .media h3 { font-size: 19px; }
+  .media .sub { color: var(--blue); opacity: .7; }
+  .heart { left: 400px; top: 248px; width: 62px; height: 62px; border-radius: 20px; display: grid; place-items: center; z-index: 2; }
+  .heart i { font-size: 30px; color: var(--red); }
+  /* search */
+  .search { left: 60px; top: 600px; width: 290px; height: 52px; border-radius: 99px; display: flex; align-items: center; padding: 0 0 0 22px; color: var(--ink-3); font-size: 13px; }
+  .search button { margin-left: auto; width: 52px; height: 52px; border-radius: 50%; border: 0; background: var(--blue); color: #fff; font-size: 19px; box-shadow: 0 10px 20px -8px oklch(0.55 0.22 262 / .9); }
+  /* dropdown + reactions */
+  .dd { left: 150px; top: 690px; width: 190px; height: 50px; border-radius: 18px; display: flex; align-items: center; justify-content: space-between; padding: 0 18px; font-size: 13px; font-weight: 600; }
+  .react { left: 150px; top: 752px; width: 190px; height: 50px; border-radius: 18px; display: flex; align-items: center; justify-content: space-around; padding: 0 10px; }
+  .react::before { content: ""; position: absolute; top: -9px; left: 128px; width: 18px; height: 10px; background: #fff; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+  .react i { font-size: 24px; color: oklch(0.35 0.03 262); transition: transform .2s, color .2s; }
+  @media (hover: hover) and (pointer: fine) { .react i:hover { transform: translateY(-3px); color: var(--blue); } }
+  /* icon column */
+  .icons { left: 380px; top: 640px; width: 60px; padding: 10px; display: grid; gap: 10px; border-radius: 20px; }
+  .icons span { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; color: #fff; font-size: 17px; }
+  /* select */
+  .select { left: 470px; top: 668px; width: 210px; overflow: hidden; border-radius: 20px; }
+  .select .hd { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; font-size: 13px; font-weight: 600; box-shadow: 0 8px 14px -10px oklch(0.3 0.04 262 / .25); }
+  .select ul { list-style: none; margin: 0; padding: 8px 0 10px; }
+  .select li { padding: 9px 20px; font-size: 13px; color: var(--ink-2); }
+  .select li.hl { background: oklch(0.96 0.02 262); color: var(--blue); font-weight: 600; }
+  /* ring */
+  .ring { left: 1010px; top: 380px; width: 130px; height: 130px; display: grid; place-items: center; border-radius: 26px; z-index: 2; }
+  .ring svg { width: 84px; rotate: -90deg; }
+  .ring b { position: absolute; font-size: 15px; font-weight: 700; }
+  .ring .dots { position: absolute; right: 12px; top: 12px; color: var(--ink-3); font-size: 14px; }
+  /* post */
+  .post { left: 790px; top: 440px; width: 300px; padding: 14px 14px 18px; }
+  .post .pimg { position: relative; height: 200px; border-radius: 20px; overflow: hidden; }
+  .post .pimg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  .post .cam { position: absolute; left: 16px; top: 14px; color: #fff; font-size: 22px; }
+  .post .chips { position: relative; margin-top: -24px; padding-left: 12px; display: flex; gap: 8px; }
+  .post .chips span { height: 46px; min-width: 46px; padding: 0 12px; border-radius: 15px; background: #fff; box-shadow: var(--lift); display: inline-flex; gap: 8px; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; }
+  .post h3 { margin: 16px 6px 6px; font-size: 16px; }
+  .post .sub { margin: 0 6px; }
+  .post .cmt { display: flex; gap: 8px; margin-top: 16px; }
+  .post .cmt span { flex: 1; height: 46px; border-radius: 15px; background: var(--field); display: flex; align-items: center; padding: 0 16px; color: var(--ink-3); font-size: 12px; }
+  .post .cmt button { width: 46px; border-radius: 15px; border: 0; background: oklch(0.94 0.02 262); color: var(--blue); font-size: 17px; }
+</style>
+</head>
+<body>
+<main class="stage" id="main">
+  <div class="board" aria-label="Soft UI component sheet">
+
+    <article class="card profile">
+      <div class="pic"><img src="avatars/noor-haddad.svg" alt="Noor Haddad"><b>8</b></div>
+      <div>
+        <h3>Noor Haddad</h3>
+        <p class="sub">Showing her studio's first ceramics collection on Friday. Want in?</p>
+        <div class="btns"><button class="btn red" type="button">Follow</button><button class="btn white" type="button">Message</button></div>
+      </div>
+    </article>
+
+    <div class="card brand" aria-label="Shelf"><img src="brand/shelf.svg" alt="Shelf"></div>
+
+    <div class="toggle t-off" role="switch" aria-checked="false" aria-label="Off"><i></i>off</div>
+    <div class="toggle t-on" role="switch" aria-checked="true" aria-label="On"><i></i>on</div>
+
+    <article class="card product">
+      <div class="pimg"><i class="ph ph-cactus" aria-label="Potted cactus"></i></div>
+      <h3>Desert cactus</h3>
+      <button class="btn blue" type="button">Add to cart</button>
+    </article>
+
+    <article class="card kitcard">
+      <i class="ph ph-star star" aria-hidden="true"></i>
+      <div class="ic"><img src="avatars/components-kit.svg" alt="" style="width:100%;height:100%;border-radius:inherit"></div>
+      <h3>Components kit</h3>
+      <p class="sub">Forty pieces, every state,<br>light and dark.</p>
+    </article>
+
+    <article class="card filter">
+      <div class="sel"><span class="fld">Location</span><button class="go" type="button" aria-label="Next"><i class="ph ph-caret-right"></i></button></div>
+      <ul>
+        <li class="on"><span><i class="ph ph-check"></i></span>Spain</li>
+        <li><span></span>Portugal</li>
+        <li><span></span>Italy</li>
+        <li><span></span>Japan</li>
+      </ul>
+      <button class="btn blue" type="button">Show stays</button>
+    </article>
+
+    <div class="card heart"><i class="ph ph-heart" aria-label="Liked"></i></div>
+    <article class="card media">
+      <div class="vid"><img src="photos/leaf-3.webp" alt="A monstera leaf on a wooden table"><span class="play" aria-hidden="true"><i class="ph ph-play"></i></span></div>
+      <div class="meta">
+        <div><h3>Studio tour 4.0</h3><p class="sub">Video &middot; 3 min</p></div>
+        <div class="stack"><img src="avatars/lena-park.svg" alt=""><img src="avatars/kofi-mensah.svg" alt=""><img src="avatars/ines-duarte.svg" alt=""></div>
+      </div>
+    </article>
+
+    <label class="card search"><span>Search</span><button type="button" aria-label="Search"><i class="ph ph-magnifying-glass"></i></button></label>
+
+    <div class="card dd">Reactions<i class="ph ph-caret-down" aria-hidden="true"></i></div>
+    <div class="card react" aria-label="Reactions">
+      <i class="ph ph-smiley" aria-label="Happy"></i><i class="ph ph-thumbs-up" aria-label="Agree"></i><i class="ph ph-hands-clapping" aria-label="Applause"></i><i class="ph ph-lightbulb" aria-label="Idea"></i><i class="ph ph-heart" aria-label="Love"></i>
+    </div>
+
+    <div class="card icons" aria-label="Actions">
+      <span style="background:var(--red)"><i class="ph ph-play"></i></span>
+      <span style="background:var(--amber)"><i class="ph ph-git-merge"></i></span>
+      <span style="background:var(--blue)"><i class="ph ph-git-pull-request"></i></span>
+    </div>
+
+    <div class="card select">
+      <div class="hd">Assign to<i class="ph ph-caret-down" aria-hidden="true"></i></div>
+      <ul><li>Bruno Alves</li><li class="hl">Chloé Martin</li><li>Devon Clarke</li></ul>
+    </div>
+
+    <div class="card ring" aria-label="Upload 72 percent">
+      <i class="ph ph-dots-three-vertical dots" aria-hidden="true"></i>
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="none" stroke="oklch(0.93 0.02 262)" stroke-width="5"/><circle cx="20" cy="20" r="15" fill="none" stroke="oklch(0.55 0.22 262)" stroke-width="5" stroke-linecap="round" stroke-dasharray="67.9 94.2"/></svg>
+      <b>72%</b>
+    </div>
+
+    <article class="card post">
+      <div class="pimg"><img src="photos/lamp-3.webp" alt="A street lamp against a blue sky"><i class="ph ph-video-camera cam" aria-hidden="true"></i></div>
+      <div class="chips"><span><i class="ph ph-heart" style="color:var(--red)"></i></span><span><i class="ph ph-chat-circle" style="color:var(--blue)"></i>12</span></div>
+      <h3>Get started</h3>
+      <p class="sub">Post your first piece and the first twelve people who comment get a print.</p>
+      <div class="cmt"><span>Comment</span><button type="button" aria-label="Send"><i class="ph ph-paper-plane-tilt"></i></button></div>
+    </article>
+
+  </div>
+</main>
+<p class="demo-note">Component sheet: names and copy are illustrative. Photos: Openverse (CC0), see <a href="photos/CREDITS.md">photos/CREDITS.md</a>. Avatars: DiceBear Glyphs by Matt Houser (CC BY 4.0). Shelf logo: the author's own product. Icons: Phosphor (MIT).</p>
+<script src="board.js"></script>
+</body>
+</html>

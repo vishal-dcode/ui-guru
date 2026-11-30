@@ -1,0 +1,20 @@
+# UI Guru
+
+> UI Guru is an open-source Agent Skill (MIT) that teaches AI coding agents to design and build distinctive, accessible website and app UI, then check their own output with built-in scripts. It covers 16 visual styles, 24 reference guides and 6 check scripts, and works in any agent that reads Agent Skills (SKILL.md).
+
+Install: `npx skills add vishal-dcode/ui-guru`
+
+## Skill
+
+- [SKILL.md](https://github.com/vishal-dcode/ui-guru/blob/main/skills/ui-guru/SKILL.md): the workflow and house rules
+- [Styles index](https://github.com/vishal-dcode/ui-guru/blob/main/skills/ui-guru/references/styles/index.md): the 16 styles and when to pick each
+- [Anti-patterns](https://github.com/vishal-dcode/ui-guru/blob/main/skills/ui-guru/references/anti-patterns.md): the generic AI-UI patterns the skill avoids
+- [Checklist](https://github.com/vishal-dcode/ui-guru/blob/main/skills/ui-guru/references/checklist.md): what the final check covers
+- [Typography](https://github.com/vishal-dcode/ui-guru/blob/main/skills/ui-guru/references/typography.md): free commercial-use fonts and pairings
+
+## Repository
+
+- [README](https://github.com/vishal-dcode/ui-guru/blob/main/README.md): screenshots, install for each agent, FAQ
+- [AGENTS.md](https://github.com/vishal-dcode/ui-guru/blob/main/AGENTS.md): layout and rules for agents working in the repo
+- [Examples](https://github.com/vishal-dcode/ui-guru/tree/main/examples): pages built with the skill, with "before" versions
+- [Changelog](https://github.com/vishal-dcode/ui-guru/blob/main/CHANGELOG.md)

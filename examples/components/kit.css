@@ -1,0 +1,17 @@
+/* Component sheets: a fixed 1200x900 board, scaled to fit the window by board.js.
+   Each sheet sets its own tokens; this file holds the board and the shared primitives. */
+html { scrollbar-gutter: auto; }
+body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+.stage { display: grid; place-items: center; min-height: 100svh; padding: 24px 0; }
+.board { position: relative; width: 1200px; height: 900px; flex: none; }
+.board > * { position: absolute; }
+.card { background: var(--card, #fff); border-radius: var(--r, 26px); box-shadow: var(--lift); }
+.row { display: flex; align-items: center; }
+.ava { border-radius: 50%; object-fit: cover; flex: none; }
+.stack { display: flex; }
+.stack img { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--card, #fff); background: var(--tint, #eef); margin-left: -10px; }
+.stack img:first-child { margin-left: 0; }
+button { font: inherit; cursor: pointer; }
+.demo-note { text-align: center; padding: 0 20px 22px; font: 12px/1.5 var(--font); color: var(--ink-3); }
+.demo-note a { color: var(--ink-2); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

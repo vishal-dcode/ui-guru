@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Device frames — UI Guru</title>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../foundation.css">
+<link rel="stylesheet" href="devices.css">
+<style>
+  :root {
+    --font-display-stack: "Satoshi", ui-sans-serif, sans-serif;
+    --font-text-stack: "Satoshi", ui-sans-serif, sans-serif;
+    --font-mono-stack: "Geist Mono", ui-monospace, monospace;
+    --ground: oklch(0.975 0.006 85);
+    --ground-2: oklch(0.95 0.008 85);
+    --accent: oklch(0.56 0.15 150);
+  }
+  body { padding-block: 64px 120px; }
+  h1 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem); }
+  section { margin-top: 96px; }
+  section > h2 { font-size: 1.5rem; letter-spacing: -0.02em; }
+  section > p { color: var(--ink-2); margin: 8px 0 36px; max-width: 60ch; }
+  .mk-browser .mk-screen { overflow: clip; }
+  .app { min-width: 720px; display: grid; grid-template-columns: 180px 1fr; height: 100%; font-size: 13px; }
+  .side { border-right: 1px solid var(--line); padding: 16px 12px; display: flex; flex-direction: column; gap: 4px; background: var(--ground-2); }
+  .side b { font-size: 14px; margin: 0 8px 12px; }
+  .side span { padding: 6px 8px; border-radius: 6px; color: var(--ink-2); }
+  .side span[aria-current] { background: var(--ground); color: var(--ink); border: 1px solid var(--line); }
+  .main { padding: 20px 24px; }
+  .main h3 { font-size: 18px; }
+  .row { display: grid; grid-template-columns: 1.6fr 1fr 0.8fr 0.8fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); align-items: center; }
+  .row.head { color: var(--ink-2); font-size: 12px; }
+  .num { font-variant-numeric: tabular-nums; text-align: right; }
+  .badge { justify-self: start; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 500; }
+  .paid { background: color-mix(in oklch, var(--positive) 14%, transparent); color: oklch(0.42 0.1 155); }
+  .due { background: color-mix(in oklch, var(--warning) 20%, transparent); color: oklch(0.45 0.09 70); }
+  .hl { background: color-mix(in oklch, var(--accent) 8%, var(--ground)); }
+  .phone-ui { padding: 8px 7cqi; font-size: clamp(10px, 4.6cqi, 13px); }
+  .phone-ui .big { font-size: clamp(18px, 12cqi, 34px); font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; margin: 6px 0 2px; }
+  .phone-ui .item { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .phone-ui small { color: var(--ink-2); }
+  .scenes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; }
+  .scene { aspect-ratio: 4 / 3; container-type: inline-size; border-radius: 16px; }
+</style>
+</head>
+<body>
+<main class="container">
+  <h1>Device frames</h1>
+  <p class="lead" style="margin-top:12px">Original CSS frames for product mockups. Real HTML UI goes inside each <code>.mk-screen</code>. Sample data on this page is illustrative.</p>
+
+  <section>
+    <h2>Browser</h2>
+    <p><code>.mk.mk-browser</code> with a neutral bar. Add <code>.mk-playful</code> for coloured dots in playful styles.</p>
+    <div class="mk mk-browser" style="max-width:960px">
+      <div class="mk-bar"><span class="mk-dots"><i></i><i></i><i></i></span><span class="mk-url">app.example.com/invoices</span><span></span></div>
+      <div class="mk-screen">
+        <div class="app">
+          <nav class="side"><b>Invoices</b><span aria-current="page">All invoices</span><span>Drafts</span><span>Clients</span><span>Reports</span><span>Settings</span></nav>
+          <div class="main">
+            <h3>All invoices</h3>
+            <div class="row head" style="margin-top:12px"><span>Client</span><span>Issued</span><span>Status</span><span class="num">Amount</span></div>
+            <div class="row"><span>Harbour Street Bakery</span><span>3 Nov</span><span class="badge paid">Paid</span><span class="num">€1,240.00</span></div>
+            <div class="row hl"><span>Okoro &amp; Lind Architects</span><span>8 Nov</span><span class="badge due">Due in 4 days</span><span class="num">€6,980.50</span></div>
+            <div class="row"><span>Westfield Climbing Club</span><span>12 Nov</span><span class="badge paid">Paid</span><span class="num">€410.00</span></div>
+            <div class="row"><span>Studio Vann</span><span>19 Nov</span><span class="badge due">Due in 11 days</span><span class="num">€2,115.75</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Laptop and phone</h2>
+    <p><code>.mk-duo</code>: the phone overlaps the laptop's lower right edge; on small screens only the phone remains.</p>
+    <div class="mk-duo">
+      <div class="mk mk-laptop" style="--mk-w:760px">
+        <div class="mk-lid"><div class="mk-screen" style="background:var(--ground-2)"></div></div>
+        <div class="mk-base"></div>
+      </div>
+      <div class="mk mk-phone">
+        <div class="mk-screen">
+          <div class="mk-status"><span>9:41</span><span>5G</span></div>
+          <div class="phone-ui">
+            <small>Outstanding</small>
+            <div class="big">€9,096.25</div>
+            <small>2 invoices due this month</small>
+            <div style="margin-top:14px">
+              <div class="item"><span>Okoro &amp; Lind</span><span class="num">€6,980.50</span></div>
+              <div class="item"><span>Studio Vann</span><span class="num">€2,115.75</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Terminal and fragments</h2>
+    <p><code>.mk-terminal</code> for install steps; <code>.mk-card</code> for floating UI fragments around a main screen.</p>
+    <div class="cluster" style="--cluster-gap:24px; align-items:flex-start">
+      <div class="mk mk-terminal" style="width:min(100%,460px)">
+        <div class="mk-bar"><span class="mk-dots"><i></i><i></i><i></i></span></div>
+        <div class="mk-screen"><span class="mk-prompt">$ </span>npm i @example/invoices<br><span class="mk-ok">✓</span> added 1 package in 2s</div>
+      </div>
+      <div class="mk mk-card" style="width:260px"><strong style="font-size:14px">Payment received</strong><br><small style="color:var(--ink-2)">Harbour Street Bakery paid €1,240.00</small></div>
+    </div>
+  </section>
+  <section>
+    <h2>Studio frames in scenes</h2>
+    <p>Product-shot frames (<code>.mk-punch</code>, <code>.mk-slim</code>, <code>.mk-pro</code>, <code>.mk-display</code>) inside a <code>.mk-scene</code>. Size with <code>cqw</code> so the shot keeps its proportions.</p>
+    <div class="scenes">
+      <div class="scene mk-scene is-soft" aria-label="Tablet on studio grey">
+        <div class="mk mk-tablet mk-slim" style="--mk-w:78cqw"><div class="mk-screen" style="background:linear-gradient(135deg,var(--ground-2),var(--ground-3))"></div></div>
+      </div>
+      <div class="scene mk-scene is-studio" aria-label="Phone in a white studio">
+        <div class="mk mk-phone mk-punch" style="--mk-w:28cqw"><div class="mk-screen" style="background:var(--ground-2)"><div class="mk-status"><span>9:41</span><span>5G</span></div></div></div>
+      </div>
+      <div class="scene mk-scene is-plinth" aria-label="Laptop on a concrete plinth">
+        <div class="mk mk-laptop mk-pro" style="--mk-w:62cqw; position:relative; z-index:2; translate:4cqw 0">
+          <div class="mk-lid"><div class="mk-screen" style="background:var(--ground-2)"></div></div>
+          <div class="mk-base"></div>
+        </div>
+        <div class="mk-plinth is-ledge" aria-hidden="true"></div>
+      </div>
+      <div class="scene mk-scene is-desk" aria-label="Display on a desk" style="--desk-at:74%; padding-top:8cqw">
+        <div class="mk mk-display" style="--mk-w:64cqw"><div class="mk-screen" style="background:var(--ground-2)"></div><div class="mk-stand"></div></div>
+        <div class="mk-keyboard" aria-hidden="true" style="--kb-w:42%; --kb-bottom:6%"></div>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

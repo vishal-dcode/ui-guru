@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-temper="crisp">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insights — Quarry</title>
+<meta name="description" content="Patterns from more than one interview, from hunch to shipped.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2' y='13' width='9' height='9' rx='2' fill='%23302a25'/%3E%3Crect x='13' y='13' width='9' height='9' rx='2' fill='%23b4532a'/%3E%3Crect x='7.5' y='2' width='9' height='9' rx='2' fill='none' stroke='%23302a25' stroke-width='1.6'/%3E%3C/svg%3E">
+<script>
+  (function () {
+    var c = localStorage.getItem("quarry-theme") || "light";
+    var dark = c === "dark" || (c === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    document.documentElement.style.colorScheme = dark ? "dark" : "light";
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="assets/foundation.css">
+<link rel="stylesheet" href="assets/motion.css">
+<link rel="stylesheet" href="assets/skeleton.css">
+<link rel="stylesheet" href="assets/loaders.css">
+<link rel="stylesheet" href="assets/interactions.css">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body data-page="insights">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="app">
+  <aside class="side" aria-label="Workspace">
+    <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="13" width="9" height="9" rx="2" fill="var(--ink)"/><rect x="13" y="13" width="9" height="9" rx="2" fill="var(--accent)"/><rect x="7.5" y="2" width="9" height="9" rx="2" fill="none" stroke="var(--ink)" stroke-width="1.6"/></svg><span>Quarry</span></a>
+    <button class="ws" type="button" aria-label="Switch workspace, current: Plover research">
+      <img class="av" src="avatars/sade.svg" alt="" width="28" height="28">
+      <span><b>Plover research</b><small>3 studies</small></span>
+      <i class="ph ph-caret-up-down" aria-hidden="true"></i>
+    </button>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html"><i class="ph ph-squares-four" aria-hidden="true"></i>Overview</a>
+      <a href="interviews.html"><i class="ph ph-microphone" aria-hidden="true"></i>Interviews<span class="count num">24</span></a>
+      <a href="insights.html" aria-current="page"><i class="ph ph-lightbulb" aria-hidden="true"></i>Insights<span class="count num">6</span></a>
+      <a href="settings.html"><i class="ph ph-gear-six" aria-hidden="true"></i>Settings</a>
+    </nav>
+    <div class="side-foot">
+      <img src="avatars/sade.svg" alt="" width="30" height="30">
+      <span><b>Sade Bello</b><small>Product manager</small></span>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="bar">
+      <div class="crumbs"><span>Plover research</span><i class="ph ph-caret-right" aria-hidden="true"></i><b>Insights</b></div>
+      <label class="search"><i class="ph ph-magnifying-glass" aria-hidden="true"></i><span class="sr-only">Search interviews and insights</span><input type="search" placeholder="Search quotes, people, tags"><kbd>/</kbd></label>
+      <button class="btn btn-ghost btn-square" type="button" aria-label="Notifications"><i class="ph ph-bell" aria-hidden="true"></i></button>
+    </header>
+    <main class="page" id="main">
+      <div class="page-head">
+        <div><h1>Insights</h1><p>Patterns that came up in more than one conversation, from first hunch to shipped change. Open a card to see the quotes behind it.</p></div>
+        <button class="btn btn-primary" type="button"><i class="ph ph-plus" aria-hidden="true"></i>New insight</button>
+      </div>
+      <div class="board">
+        <section class="col" aria-labelledby="c1"><h2 class="col-head" id="c1"><i class="ph ph-circle-dashed" aria-hidden="true"></i>Emerging <span class="count num">3</span></h2>
+            <button class="card" type="button" data-evidence="2">
+              <p>Dispatchers check the app between stops, often with no signal</p>
+              <span class="card-meta"><span><i class="ph ph-quotes" aria-hidden="true"></i><span data-ev>2</span> interviews</span><span class="av-stack"><img class="av" src="avatars/arturo.svg" alt="" width="24" height="24"><img class="av" src="avatars/jonah.svg" alt="" width="24" height="24"></span></span>
+            </button>
+            <button class="card" type="button" data-evidence="3">
+              <p>Small shops export everything to a spreadsheet at month end</p>
+              <span class="card-meta"><span><i class="ph ph-quotes" aria-hidden="true"></i><span data-ev>3</span> interviews</span><span class="av-stack"><img class="av" src="avatars/kenji.svg" alt="" width="24" height="24"><img class="av" src="avatars/jonah.svg" alt="" width="24" height="24"><img class="av" src="avatars/halima.svg" alt="" width="24" height="24"></span></span>
+            </button>
+            <button class="card" type="button" data-evidence="2">
+              <p>People invite their accountant before their own team</p>
+              <span class="card-meta"><span><i class="ph ph-quotes" aria-hidden="true"></i><span data-ev>2</span> interviews</span><span class="av-stack"><img class="av" src="avatars/halima.svg" alt="" width="24" height="24"><img class="av" src="avatars/kenji.svg" alt="" width="24" height="24"></span></span>
+            </button>
+        </section>
+        <section class="col" aria-labelledby="c2"><h2 class="col-head" id="c2"><i class="ph ph-seal-check" aria-hidden="true"></i>Validated <span class="count num">2</span></h2>
+            <button class="card" type="button" data-evidence="6">
+              <span class="chip is-accent">Onboarding</span><p>Setup asks for bank details before showing any value</p>
+              <span class="card-meta"><span><i class="ph ph-quotes" aria-hidden="true"></i><span data-ev>6</span> interviews</span><span class="av-stack"><img class="av" src="avatars/priya.svg" alt="" width="24" height="24"><img class="av" src="avatars/mei.svg" alt="" width="24" height="24"><img class="av" src="avatars/sade.svg" alt="" width="24" height="24"></span></span>
+            </button>
+            <button class="card" type="button" data-evidence="5">
+              <span class="chip is-accent">Pricing</span><p>Pricing page hides the free tier below the fold</p>
+              <span class="card-meta"><span><i class="ph ph-quotes" aria-hidden="true"></i><span data-ev>5</span> interviews</span><span class="av-stack"><img class="av" src="avatars/tomas.svg" alt="" width="24" height="24"><img class="av" src="avatars/halima.svg" alt="" width="24" height="24"><img class="av" src="avatars/kenji.svg" alt="" width="24" height="24"></span></span>
+            </button>
+        </section>
+        <section class="col" aria-labelledby="c3"><h2 class="col-head" id="c3"><i class="ph ph-rocket-launch" aria-hidden="true"></i>Shipped <span class="count num">1</span></h2>
+            <button class="card" type="button" data-evidence="4">
+              <span class="chip is-pos"><span class="dot"></span>Shipped Nov 12</span><p>Teams want one shared inbox for supplier emails</p>
+              <span class="card-meta"><span><i class="ph ph-quotes" aria-hidden="true"></i><span data-ev>4</span> interviews</span><span class="av-stack"><img class="av" src="avatars/priya.svg" alt="" width="24" height="24"><img class="av" src="avatars/arturo.svg" alt="" width="24" height="24"><img class="av" src="avatars/sade.svg" alt="" width="24" height="24"></span></span>
+            </button>
+        </section>
+      </div>
+      <div class="layer-host" id="layers" hidden>
+        <div class="scrim"></div>
+        <section class="layer" id="layer-insight" role="dialog" aria-modal="true" aria-labelledby="li-title" hidden>
+          <div class="layer-head">
+            <div><h2 id="li-title">Insight</h2><p class="muted small">Backed by <span class="digits" id="li-count">0</span> interviews</p></div>
+            <button class="btn btn-ghost btn-square" type="button" id="li-close" aria-label="Close"><i class="ph ph-x" aria-hidden="true"></i></button>
+          </div>
+          <div class="layer-body">
+            <blockquote class="quote">“I gave up the first time. It wanted our bank details before I’d even seen a single report.”<small>Priya Raman · Onboarding · 12:40</small></blockquote>
+            <blockquote class="quote">“We almost picked something else because I couldn’t tell what the free plan includes.”<small>Tomás Ibarra · Pricing · 08:15</small></blockquote>
+          </div>
+          <div class="layer-foot">
+            <button class="btn" type="button" id="li-link"><i class="ph ph-link-simple" aria-hidden="true"></i>Link interviews</button>
+            <button class="btn btn-primary" type="button" id="li-done">Done</button>
+          </div>
+        </section>
+        <section class="layer" id="layer-link" role="dialog" aria-modal="true" aria-labelledby="ll-title" hidden>
+          <div class="layer-head">
+            <div><h2 id="ll-title">Link interviews</h2><p class="muted small">Pick the conversations that support this insight.</p></div>
+            <button class="btn btn-ghost btn-square" type="button" id="ll-back" aria-label="Back"><i class="ph ph-arrow-left" aria-hidden="true"></i></button>
+          </div>
+          <div class="layer-body">
+            <div class="pick">
+              <label><input type="checkbox"><img class="av" src="avatars/kenji.svg" alt="" width="28" height="28"><span>Kenji Mori<small>Pricing · Nov 28</small></span></label>
+              <label><input type="checkbox"><img class="av" src="avatars/sade.svg" alt="" width="28" height="28"><span>Sade Bello<small>Onboarding · Nov 18</small></span></label>
+              <label><input type="checkbox"><img class="av" src="avatars/arturo.svg" alt="" width="28" height="28"><span>Arturo Vela<small>Mobile beta · Nov 19</small></span></label>
+            </div>
+          </div>
+          <div class="layer-foot">
+            <button class="btn" type="button" id="ll-cancel">Cancel</button>
+            <button class="btn btn-primary" type="button" id="ll-confirm">Link selected</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

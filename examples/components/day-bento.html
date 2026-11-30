@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Today: Shelf day widgets</title>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="kit.css">
+<style>
+  :root {
+    --page: oklch(0.95 0.004 255); --board: oklch(0.975 0.003 255); --card: oklch(1 0 0);
+    --soft: oklch(0.965 0.004 255); --line: oklch(0.91 0.005 255);
+    --ink: oklch(0.2 0.012 255); --ink-2: oklch(0.44 0.012 255); --ink-3: oklch(0.52 0.01 255);
+    --accent: oklch(0.57 0.19 256); --accent-soft: oklch(0.94 0.035 256); --on-accent: oklch(1 0 0);
+    --spark: oklch(0.74 0.16 58); --alert: oklch(0.6 0.2 27);
+    --font: "Satoshi", ui-sans-serif, system-ui, sans-serif;
+    --fs-xs: 12px; --fs-s: 14px; --fs-m: 16px; --fs-l: 20px; --fs-xl: 32px; --fs-2xl: 56px;
+    --r: 28px; --r-in: 20px; --r-pill: 999px; --lift: none;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  h2, h3, h4, p, ol, ul { margin: 0; padding: 0; }
+  ol, ul { list-style: none; }
+
+  .board { background: var(--board); border: 1px solid var(--line); border-radius: 40px; padding: 40px;
+    display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 40px repeat(3, 1fr); gap: 16px; }
+  .board > * { position: relative; }
+  .card { border: 1px solid var(--line); padding: 24px; display: flex; flex-direction: column; min-width: 0; }
+  .label { font-size: var(--fs-xs); font-weight: 500; color: var(--ink-3); letter-spacing: 0.02em; display: flex; align-items: center; gap: 8px; }
+  .label i { font-size: var(--fs-m); }
+  .truncate { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+  /* header */
+  .bar { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; }
+  .bar img.logo { height: 24px; width: auto; }
+  .bar b { font-size: var(--fs-l); font-weight: 700; letter-spacing: -0.02em; }
+  .bar .date { margin-left: auto; font-size: var(--fs-s); color: var(--ink-2); font-weight: 500; }
+  .bar .me { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); }
+
+  /* now: the hero card */
+  .now { grid-column: 1 / 3; grid-row: 2 / 5; }
+  .pill { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px;
+    border-radius: var(--r-pill); background: var(--accent-soft); color: var(--accent); font-size: var(--fs-s); font-weight: 700; }
+  .pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  .now h2 { margin-top: 24px; font-size: var(--fs-2xl); font-weight: 700; letter-spacing: -0.035em; line-height: 1; }
+  .now .time { margin-top: 12px; font-size: var(--fs-l); font-weight: 500; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .now p.d { margin-top: 16px; max-width: 40ch; font-size: var(--fs-m); line-height: 1.5; color: var(--ink-2); }
+  .agenda { margin-top: 32px; display: grid; gap: 0; border-top: 1px solid var(--line); }
+  .agenda li { display: grid; grid-template-columns: 32px 1fr auto; align-items: center; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .agenda li > i { font-size: var(--fs-l); color: var(--ink-3); }
+  .agenda li.on > i { color: var(--accent); }
+  .agenda b { font-size: var(--fs-m); font-weight: 500; }
+  .agenda li:not(.on) b { color: var(--ink-2); }
+  .agenda small { font-size: var(--fs-s); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .now .panel { margin-top: auto; background: var(--soft); border-radius: var(--r-in); padding: 20px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; align-items: start; }
+  .now .panel .k { font-size: var(--fs-xs); color: var(--ink-3); font-weight: 500; }
+  .now .panel .v { margin-top: 4px; font-size: var(--fs-m); font-weight: 500; }
+  .stack img { width: 32px; height: 32px; border-color: var(--soft); background: var(--card); }
+  .join { grid-column: 1 / -1; height: 48px; border: 0; border-radius: var(--r-pill); background: var(--accent);
+    color: var(--on-accent); font-size: var(--fs-m); font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+  .join i { font-size: var(--fs-l); }
+
+  /* week */
+  .week { grid-column: 3 / 5; }
+  .week .head { display: flex; justify-content: space-between; align-items: baseline; }
+  .week h3 { font-size: var(--fs-l); font-weight: 700; letter-spacing: -0.02em; }
+  .days { margin-top: auto; display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+  .days li { display: grid; justify-items: center; align-content: start; gap: 12px; padding: 12px 0; border-radius: var(--r-pill);
+    font-variant-numeric: tabular-nums; }
+  .days small { font-size: var(--fs-xs); color: var(--ink-3); font-weight: 500; line-height: 1; }
+  .days span { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: var(--fs-m); font-weight: 500; line-height: 1; }
+  .days li.sel { background: var(--soft); }
+  .days li.sel span { background: var(--accent); color: var(--on-accent); font-weight: 700; }
+  .days li.sel small { color: var(--ink); }
+  .days i.dot { width: 4px; height: 4px; border-radius: 50%; background: var(--line); }
+  .days li.has i.dot { background: var(--spark); }
+
+  /* focus ring */
+  .focus { align-items: flex-start; }
+  .ring { margin: auto auto 0; position: relative; width: 160px; height: 160px; display: grid; place-items: center; }
+  .ring svg { position: absolute; inset: 0; rotate: -90deg; }
+  .ring b { font-size: var(--fs-xl); font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+
+  /* tasks */
+  .tasks .big { margin-top: auto; font-size: var(--fs-2xl); font-weight: 700; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .tasks p { margin-top: 8px; font-size: var(--fs-s); color: var(--ink-2); }
+  .bars { margin-top: 16px; display: flex; gap: 4px; }
+  .bars i { flex: 1; height: 8px; border-radius: var(--r-pill); background: var(--soft); }
+  .bars i.on { background: var(--ink); }
+
+  /* messages */
+  .msgs { grid-column: 3 / 4; padding: 20px; }
+  .msgs ul { margin-top: auto; display: grid; gap: 12px; }
+  .msgs li { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .msgs li img { width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0; }
+  .msgs li span { font-size: var(--fs-s); font-weight: 500; }
+  .count { margin-left: auto; flex-shrink: 0; min-width: 24px; height: 24px; padding: 0 8px; border-radius: var(--r-pill);
+    background: var(--alert); color: var(--on-accent); font-size: var(--fs-xs); font-weight: 700; display: inline-grid; place-items: center; }
+
+  /* up next */
+  .next { grid-column: 4 / 5; padding: 20px; }
+  .next ol { margin-top: auto; display: grid; gap: 12px; border-left: 1px solid var(--line); padding-left: 16px; }
+  .next li { position: relative; min-width: 0; }
+  .next li::before { content: ""; position: absolute; left: -20px; top: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--card); border: 1px solid var(--ink-3); }
+  .next li:first-child::before { background: var(--spark); border-color: var(--spark); }
+  .next li b { display: block; font-size: var(--fs-s); font-weight: 500; }
+  .next li small { font-size: var(--fs-xs); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<main class="stage" id="main">
+  <div class="board" aria-label="Shelf: today's widgets">
+
+    <header class="bar">
+      <img class="logo" src="brand/shelf.svg" alt=""><b>Shelf</b>
+      <span class="date">Tuesday, 16 June</span>
+      <img class="me" src="avatars/noor-haddad.svg" alt="Noor Haddad">
+    </header>
+
+    <article class="card now">
+      <span class="pill">Now</span>
+      <h2>Design review</h2>
+      <p class="time">09:00 – 10:30</p>
+      <p class="d">Walk the team through the new onboarding flow and agree on what ships this sprint.</p>
+      <ol class="agenda" aria-label="Agenda">
+        <li class="on"><i class="ph ph-play-circle"></i><b class="truncate">Onboarding walkthrough</b><small>30 min</small></li>
+        <li><i class="ph ph-circle"></i><b class="truncate">Open questions</b><small>20 min</small></li>
+        <li><i class="ph ph-circle"></i><b class="truncate">What ships this sprint</b><small>40 min</small></li>
+      </ol>
+      <div class="panel">
+        <div><p class="k">Room</p><p class="v">Studio 2, level 3</p></div>
+        <div><p class="k">With</p><div class="stack" style="margin-top:4px"><img src="avatars/kofi-mensah.svg" alt="Kofi Mensah"><img src="avatars/ines-duarte.svg" alt="Ines Duarte"><img src="avatars/tara-okafor.svg" alt="Tara Okafor"></div></div>
+        <button class="join" type="button"><i class="ph ph-video-camera"></i>Join call</button>
+      </div>
+    </article>
+
+    <article class="card week">
+      <div class="head"><h3>June</h3><span class="label">Week 25</span></div>
+      <ol class="days" aria-label="This week">
+        <li><small>M</small><span>15</span><i class="dot"></i></li>
+        <li class="sel has" aria-current="date"><small>T</small><span>16</span><i class="dot"></i></li>
+        <li class="has"><small>W</small><span>17</span><i class="dot"></i></li>
+        <li><small>T</small><span>18</span><i class="dot"></i></li>
+        <li class="has"><small>F</small><span>19</span><i class="dot"></i></li>
+        <li><small>S</small><span>20</span><i class="dot"></i></li>
+        <li><small>S</small><span>21</span><i class="dot"></i></li>
+      </ol>
+    </article>
+
+    <article class="card focus">
+      <span class="label"><i class="ph ph-timer"></i>Focus</span>
+      <div class="ring" role="img" aria-label="18 of 25 minutes left">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="var(--soft)" stroke-width="6"/><circle cx="60" cy="60" r="54" fill="none" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" stroke-dasharray="339.3" stroke-dashoffset="95"/></svg>
+        <b>18:00</b>
+      </div>
+    </article>
+
+    <article class="card tasks">
+      <span class="label"><i class="ph ph-check-square"></i>Tasks</span>
+      <p class="big">5</p>
+      <p>new today, 3 done</p>
+      <div class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+    </article>
+
+    <article class="card msgs">
+      <span class="label"><i class="ph ph-chat-circle"></i>Messages</span>
+      <ul>
+        <li><img src="avatars/ines-duarte.svg" alt=""><span class="truncate" title="Ines Duarte">Ines Duarte</span><b class="count">5</b></li>
+        <li><img src="avatars/marco-bellini.svg" alt=""><span class="truncate" title="Marco Bellini-Valenzuela">Marco Bellini-Valenzuela</span><b class="count">11</b></li>
+        <li><img src="avatars/tara-okafor.svg" alt=""><span class="truncate" title="Tara Okafor">Tara Okafor</span><b class="count">27</b></li>
+      </ul>
+    </article>
+
+    <article class="card next">
+      <span class="label"><i class="ph ph-list-checks"></i>Up next</span>
+      <ol>
+        <li><b class="truncate">Write the brief</b><small>11:00 – 12:00</small></li>
+        <li><b class="truncate">Client call</b><small>13:30 – 14:00</small></li>
+        <li><b class="truncate">UX writing</b><small>15:00 – 16:30</small></li>
+      </ol>
+    </article>
+
+  </div>
+</main>
+<p class="demo-note">Widget sheet: names and times are illustrative. Avatars: DiceBear Glyphs by Matt Houser (CC BY 4.0). Type: Satoshi (Fontshare).</p>
+<script src="board.js"></script>
+</body>
+</html>

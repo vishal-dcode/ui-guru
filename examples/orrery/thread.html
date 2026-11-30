@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-temper="fluid">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thread — Orrery</title>
+<meta name="description" content="A research thread with Orrery.">
+<meta name="theme-color" content="#0f1519">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f1519'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23f0c070'/%3E%3Cellipse cx='16' cy='16' rx='12' ry='6' fill='none' stroke='%23efe9df' stroke-width='1.4' transform='rotate(-24 16 16)'/%3E%3C/svg%3E">
+<script>document.documentElement.dataset.theme = localStorage.getItem("orrery-theme") || "dark";</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400..600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/light/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<link rel="stylesheet" href="assets/foundation.css">
+<link rel="stylesheet" href="assets/motion.css">
+<link rel="stylesheet" href="assets/loaders.css">
+<link rel="stylesheet" href="assets/interactions.css">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body data-page="thread">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="shell">
+  <nav class="rail" aria-label="Main">
+    <a class="rail-logo" href="index.html" aria-label="Orrery home"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="5" fill="var(--accent)"/><ellipse cx="16" cy="16" rx="13" ry="6.5" fill="none" stroke="var(--ink)" stroke-width="1.4" transform="rotate(-24 16 16)"/><circle cx="27" cy="11" r="2.2" fill="var(--ink)"/></svg></a>
+    <a href="index.html"><i class="ph-light ph-plus-circle" aria-hidden="true"></i><span class="tip">New question</span><span class="sr-only">New question</span></a>
+    <a href="thread.html" aria-current="page"><i class="ph-light ph-chats-circle" aria-hidden="true"></i><span class="tip">Current thread</span><span class="sr-only">Current thread</span></a>
+    <a href="runs.html"><i class="ph-light ph-clock-countdown" aria-hidden="true"></i><span class="tip">Scheduled runs</span><span class="sr-only">Scheduled runs</span></a>
+    <div class="rail-foot">
+      <button type="button" data-theme-toggle aria-pressed="false" aria-label="Light theme"><i class="ph-light ph-sun" aria-hidden="true"></i><span class="tip">Light theme</span></button>
+      <img src="avatars/noa.svg" alt="Noa (you)" width="32" height="32">
+    </div>
+  </nav>
+  <main class="view" id="main">
+    <div class="orb" aria-hidden="true"></div>
+    <div class="thread-wrap">
+      <header class="thread-head">
+        <h1 id="title">Thread</h1>
+        <button class="btn btn-ghost btn-round" type="button" aria-label="Share thread"><i class="ph-light ph-share-network" aria-hidden="true"></i></button>
+      </header>
+      <div class="thread scroll-fade" id="thread">
+        <div class="col" id="col">
+          <div class="msg-user" id="q"></div>
+          <article class="reply" id="first-reply" aria-label="Orrery's reply">
+            <div class="reply-head"><img src="avatars/orrery.svg" alt="" width="28" height="28"><div class="status" role="status"></div></div>
+            <div class="log" aria-label="Steps"></div>
+            <div class="sources" hidden aria-label="Sources">
+              <a class="src" href="#"><b>H</b>heatguide.example</a>
+              <a class="src" href="#"><b>R</b>retrofit-notes.example</a>
+              <a class="src" href="#"><b>F</b>forum.example</a>
+            </div>
+            <div class="answer"></div>
+            <div class="follow" hidden aria-label="Follow-up questions">
+              <button class="chip" type="button">Would a quiet model fit a narrow side return?</button>
+              <button class="chip" type="button">What does the heat loss survey involve?</button>
+            </div>
+          </article>
+        </div>
+      </div>
+      <button class="chip glass jump" id="jump" type="button" hidden><i class="ph-light ph-arrow-down" aria-hidden="true"></i>Jump to latest</button>
+      <div class="dock">
+<form class="composer glass trace-host" id="composer" aria-label="Ask Orrery">
+  <svg class="trace" aria-hidden="true"><rect class="glow" pathLength="100"/><rect pathLength="100"/></svg>
+  <label class="sr-only" for="ask">Ask a question</label>
+  <textarea id="ask" rows="2" placeholder="Ask a follow-up"></textarea>
+  <div class="composer-row">
+    <button class="btn btn-ghost btn-round" type="button" aria-label="Attach a file"><i class="ph-light ph-paperclip" aria-hidden="true"></i></button>
+    <button class="btn btn-ghost btn-round mic" type="button" aria-pressed="false" aria-label="Talk instead of typing"><i class="ph-light ph-microphone" aria-hidden="true"></i></button>
+    <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="grow composer-hint" aria-live="polite"></span>
+    <button class="send" type="submit" data-mode="send" aria-label="Send"><span class="swap"><i class="ph-fill ph-arrow-up" aria-hidden="true"></i></span></button>
+  </div>
+</form>
+      </div>
+      <template id="compare-tpl">
+        <div class="compare" role="region" aria-label="Comparison of four heat pumps" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Model (sample)</th><th scope="col">Output at −3 °C</th><th scope="col">Noise at 1 m</th><th scope="col">Installed</th></tr></thead>
+            <tbody>
+              <tr><td>Model A, 7 kW</td><td class="num">6.4 kW</td><td class="num best">42 dB</td><td class="num">£9,800</td></tr>
+              <tr><td>Model B, 8 kW</td><td class="num best">7.6 kW</td><td class="num">48 dB</td><td class="num">£10,900</td></tr>
+              <tr><td>Model C, 6 kW</td><td class="num">5.5 kW</td><td class="num best">44 dB</td><td class="num best">£8,700</td></tr>
+              <tr><td>Model D, 7 kW</td><td class="num">6.1 kW</td><td class="num">51 dB</td><td class="num">£9,200</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </template>
+    </div>
+  </main>
+</div>
+</body>
+</html>

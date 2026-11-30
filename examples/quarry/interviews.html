@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-temper="crisp">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interviews — Quarry</title>
+<meta name="description" content="Every customer conversation with the study it belongs to.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2' y='13' width='9' height='9' rx='2' fill='%23302a25'/%3E%3Crect x='13' y='13' width='9' height='9' rx='2' fill='%23b4532a'/%3E%3Crect x='7.5' y='2' width='9' height='9' rx='2' fill='none' stroke='%23302a25' stroke-width='1.6'/%3E%3C/svg%3E">
+<script>
+  (function () {
+    var c = localStorage.getItem("quarry-theme") || "light";
+    var dark = c === "dark" || (c === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    document.documentElement.style.colorScheme = dark ? "dark" : "light";
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="assets/foundation.css">
+<link rel="stylesheet" href="assets/motion.css">
+<link rel="stylesheet" href="assets/skeleton.css">
+<link rel="stylesheet" href="assets/loaders.css">
+<link rel="stylesheet" href="assets/interactions.css">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body data-page="interviews">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="app">
+  <aside class="side" aria-label="Workspace">
+    <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="13" width="9" height="9" rx="2" fill="var(--ink)"/><rect x="13" y="13" width="9" height="9" rx="2" fill="var(--accent)"/><rect x="7.5" y="2" width="9" height="9" rx="2" fill="none" stroke="var(--ink)" stroke-width="1.6"/></svg><span>Quarry</span></a>
+    <button class="ws" type="button" aria-label="Switch workspace, current: Plover research">
+      <img class="av" src="avatars/sade.svg" alt="" width="28" height="28">
+      <span><b>Plover research</b><small>3 studies</small></span>
+      <i class="ph ph-caret-up-down" aria-hidden="true"></i>
+    </button>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html"><i class="ph ph-squares-four" aria-hidden="true"></i>Overview</a>
+      <a href="interviews.html" aria-current="page"><i class="ph ph-microphone" aria-hidden="true"></i>Interviews<span class="count num">24</span></a>
+      <a href="insights.html"><i class="ph ph-lightbulb" aria-hidden="true"></i>Insights<span class="count num">6</span></a>
+      <a href="settings.html"><i class="ph ph-gear-six" aria-hidden="true"></i>Settings</a>
+    </nav>
+    <div class="side-foot">
+      <img src="avatars/sade.svg" alt="" width="30" height="30">
+      <span><b>Sade Bello</b><small>Product manager</small></span>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="bar">
+      <div class="crumbs"><span>Plover research</span><i class="ph ph-caret-right" aria-hidden="true"></i><b>Interviews</b></div>
+      <label class="search"><i class="ph ph-magnifying-glass" aria-hidden="true"></i><span class="sr-only">Search interviews and insights</span><input type="search" placeholder="Search quotes, people, tags"><kbd>/</kbd></label>
+      <button class="btn btn-ghost btn-square" type="button" aria-label="Notifications"><i class="ph ph-bell" aria-hidden="true"></i></button>
+    </header>
+    <main class="page" id="main">
+      <div class="page-head">
+        <div><h1>Interviews</h1><p>Every conversation, who it was with and which study it feeds.</p></div>
+        <div class="cluster">
+          <button class="btn" type="button"><i class="ph ph-upload-simple" aria-hidden="true"></i>Import</button>
+          <button class="btn btn-primary" type="button" id="add"><i class="ph ph-plus" aria-hidden="true"></i>Add interview</button>
+        </div>
+      </div>
+      <div class="toolbar">
+        <div class="seg tabs-line" id="filters" role="tablist" aria-label="Filter by study">
+          <button type="button" role="tab" aria-selected="true" data-filter="All">All</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="Onboarding" tabindex="-1">Onboarding</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="Pricing" tabindex="-1">Pricing</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="Mobile beta" tabindex="-1">Mobile beta</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <div class="thead" aria-hidden="true"><span></span><span>Person</span><span>Study</span><span>Date</span><span>Length</span><span>Tags</span><span></span></div>
+        <div id="sk" class="sk-pulse" role="status" aria-label="Loading interviews"><div class="tr" aria-hidden="true"><span></span><span class="cell-person"><span class="sk sk-avatar" style="width:28px;height:28px"></span><span style="flex:1"><span class="sk sk-line" style="width:60%"></span><span class="sk sk-line" style="width:40%"></span></span></span><span class="col-study"><span class="sk sk-chip"></span></span><span class="col-date"><span class="sk sk-line" style="width:3rem"></span></span><span class="col-len"><span class="sk sk-line" style="width:3rem"></span></span><span class="col-tags"><span class="sk sk-line" style="width:3.5rem"></span></span><span></span></div><div class="tr" aria-hidden="true"><span></span><span class="cell-person"><span class="sk sk-avatar" style="width:28px;height:28px"></span><span style="flex:1"><span class="sk sk-line" style="width:60%"></span><span class="sk sk-line" style="width:40%"></span></span></span><span class="col-study"><span class="sk sk-chip"></span></span><span class="col-date"><span class="sk sk-line" style="width:3rem"></span></span><span class="col-len"><span class="sk sk-line" style="width:3rem"></span></span><span class="col-tags"><span class="sk sk-line" style="width:3.5rem"></span></span><span></span></div><div class="tr" aria-hidden="true"><span></span><span class="cell-person"><span class="sk sk-avatar" style="width:28px;height:28px"></span><span style="flex:1"><span class="sk sk-line" style="width:60%"></span><span class="sk sk-line" style="width:40%"></span></span></span><span class="col-study"><span class="sk sk-chip"></span></span><span class="col-date"><span class="sk sk-line" style="width:3rem"></span></span><span class="col-len"><span class="sk sk-line" style="width:3rem"></span></span><span class="col-tags"><span class="sk sk-line" style="width:3.5rem"></span></span><span></span></div><div class="tr" aria-hidden="true"><span></span><span class="cell-person"><span class="sk sk-avatar" style="width:28px;height:28px"></span><span style="flex:1"><span class="sk sk-line" style="width:60%"></span><span class="sk sk-line" style="width:40%"></span></span></span><span class="col-study"><span class="sk sk-chip"></span></span><span class="col-date"><span class="sk sk-line" style="width:3rem"></span></span><span class="col-len"><span class="sk sk-line" style="width:3rem"></span></span><span class="col-tags"><span class="sk sk-line" style="width:3.5rem"></span></span><span></span></div><div class="tr" aria-hidden="true"><span></span><span class="cell-person"><span class="sk sk-avatar" style="width:28px;height:28px"></span><span style="flex:1"><span class="sk sk-line" style="width:60%"></span><span class="sk sk-line" style="width:40%"></span></span></span><span class="col-study"><span class="sk sk-chip"></span></span><span class="col-date"><span class="sk sk-line" style="width:3rem"></span></span><span class="col-len"><span class="sk sk-line" style="width:3rem"></span></span><span class="col-tags"><span class="sk sk-line" style="width:3.5rem"></span></span><span></span></div></div>
+        <div class="tbody scroll-fade" id="rows" role="list" aria-label="Interviews" hidden></div>
+        <p class="table-foot" id="table-foot">Most recent first · 24 interviews in this workspace, sample data</p>
+        <div class="empty" id="empty" hidden><i class="ph ph-microphone-slash" aria-hidden="true"></i><p>No interviews in this study yet.</p><button class="btn" type="button" onclick="document.getElementById('add').click()">Add one</button></div>
+      </div>
+      <div class="ctx" id="ctx" data-open="false" role="region" aria-label="Selection actions">
+        <span class="swap" id="ctx-label"><span>0 selected</span></span>
+        <button class="btn" type="button"><i class="ph ph-tag" aria-hidden="true"></i>Tag</button>
+        <button class="btn" type="button" id="ctx-remove"><i class="ph ph-trash" aria-hidden="true"></i>Remove</button>
+        <button class="btn btn-square" type="button" id="ctx-clear" aria-label="Clear selection"><i class="ph ph-x" aria-hidden="true"></i></button>
+      </div>
+      <div class="toasts" id="toasts"></div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

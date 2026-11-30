@@ -1,0 +1,52 @@
+<!doctype html>
+<!-- Baseline for the README comparison: the same brief as examples/switchyard,
+     built the generic way (no UI Guru). It is meant to look generic. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switchyard Dashboard - Integrations</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', sans-serif; background: #f3f4f6; color: #111827; display: flex; min-height: 100vh; }
+  aside { width: 250px; background: linear-gradient(180deg,#4f46e5,#7c3aed); color: #fff; padding: 28px 18px; }
+  .logo { font-size: 22px; font-weight: 800; margin-bottom: 36px; padding-left: 10px; }
+  aside a { display: block; color: rgba(255,255,255,.85); text-decoration: none; padding: 12px 14px; border-radius: 12px; margin-bottom: 6px; font-weight: 500; }
+  aside a.on { background: rgba(255,255,255,.2); color: #fff; }
+  main { flex: 1; padding: 32px 40px; }
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+  h1 { font-size: 28px; font-weight: 800; }
+  .top p { color: #6b7280; margin-top: 4px; }
+  .btn { padding: 12px 22px; border-radius: 12px; background: linear-gradient(90deg,#6366f1,#8b5cf6); color: #fff; font-weight: 600; border: 0; box-shadow: 0 8px 20px rgba(99,102,241,.4); font-size: 15px; }
+  input { width: 100%; padding: 14px 18px; border-radius: 12px; border: 1px solid #e5e7eb; font: 15px Inter; margin-bottom: 26px; }
+  .grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; }
+  .card { background: #fff; border-radius: 18px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,.08); }
+  .card .em { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; font-size: 26px; background: linear-gradient(135deg,#e0e7ff,#fce7f3); }
+  .card h3 { margin: 16px 0 6px; font-size: 17px; }
+  .card p { color: #6b7280; font-size: 14px; line-height: 1.5; margin-bottom: 16px; }
+  .card button { width: 100%; padding: 10px; border-radius: 10px; border: 0; background: #eef2ff; color: #4f46e5; font-weight: 600; }
+  .card.c button { background: #dcfce7; color: #15803d; }
+</style>
+</head>
+<body>
+  <aside>
+    <div class="logo">🔗 Switchyard</div>
+    <a href="#">🏠 Dashboard</a><a href="#">🤖 Agents</a><a class="on" href="#">🧩 Integrations</a><a href="#">⚡ Runs</a><a href="#">⚙️ Settings</a>
+  </aside>
+  <main>
+    <div class="top"><div><h1>Integrations 🔌</h1><p>Connect your favorite tools and supercharge your workflow!</p></div><button class="btn">+ Add Integration</button></div>
+    <input placeholder="🔍 Search integrations...">
+    <div class="grid">
+      <div class="card c"><div class="em">🎨</div><h3>Design</h3><p>Seamlessly connect your design tools.</p><button>✓ Connected</button></div>
+      <div class="card"><div class="em">💰</div><h3>Payments</h3><p>Streamline your payment workflows.</p><button>Connect</button></div>
+      <div class="card c"><div class="em">📝</div><h3>Docs</h3><p>Sync all your documents effortlessly.</p><button>✓ Connected</button></div>
+      <div class="card"><div class="em">📅</div><h3>Calendar</h3><p>Never miss a meeting again.</p><button>Connect</button></div>
+      <div class="card"><div class="em">📧</div><h3>Mail</h3><p>Supercharge your email productivity.</p><button>Connect</button></div>
+      <div class="card"><div class="em">📊</div><h3>Analytics</h3><p>Unlock powerful data insights.</p><button>Connect</button></div>
+      <div class="card c"><div class="em">💬</div><h3>Chat</h3><p>Boost team communication.</p><button>✓ Connected</button></div>
+      <div class="card"><div class="em">🚀</div><h3>Deploy</h3><p>Ship faster than ever before.</p><button>Connect</button></div>
+    </div>
+  </main>
+</body>
+</html>

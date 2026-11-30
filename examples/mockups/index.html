@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI Guru mockups: studio scenes</title>
+<meta name="description" content="Five product-shot scenes built in CSS: tablet, phone, laptop on a plinth, desk display, studio display.">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..800&family=JetBrains+Mono:wght@400;500;700&family=Anton&family=Figtree:wght@300..800&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<link rel="stylesheet" href="assets/foundation.css">
+<link rel="stylesheet" href="assets/devices.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="sheet" id="main">
+
+  <!-- 1. Slim tablet, flat studio grey: event ticket confirmation -->
+  <section class="panel mk-scene is-soft" id="tablet" aria-label="Tablet mockup: ticket confirmation">
+    <div class="mk mk-tablet mk-slim tab">
+      <div class="mk-screen t-app">
+        <button class="t-back" type="button" aria-label="Back"><i class="ph ph-caret-left"></i></button>
+        <div class="t-status"><b>9:41</b><i class="ph-bold ph-wifi-high"></i></div>
+
+        <div class="lanyard" aria-hidden="true"><span></span><span></span><i></i></div>
+        <article class="ticket" aria-label="Ticket">
+          <header class="tk-head">
+            <div><b>Shelf</b><span class="tk-pill">Live 2026</span></div>
+            <img class="tk-mark" src="brand/shelf.svg" alt="">
+          </header>
+          <div class="tk-row tk-meta">
+            <p>SPACES<br>SHELVES<br>SEARCH<br>SAVE</p>
+            <p>OCT 09, 2026<br>09:30 AM<br>&mdash;<br>LX FACTORY<br>LISBON, PT</p>
+          </div>
+          <div class="tk-poster">
+            <p>Fewer tabs.<br>More done.</p>
+            <small>Shelf<br>Live<br>2026</small>
+            <i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i>
+          </div>
+          <div class="tk-row tk-cols">
+            <p><small>TICKET TYPE</small>GENERAL<br>ADMISSION</p>
+            <p><small>TICKET #</small>SL26-04812</p>
+            <p><small>ATTENDEE</small>ROSA TAVARES</p>
+          </div>
+          <footer class="tk-foot">
+            <div><span class="barcode"></span><small>SL26 04812 001</small></div>
+            <p>SCAN<br>TO<br>ENTER <i class="ph ph-arrow-down-right"></i></p>
+          </footer>
+        </article>
+
+        <div class="t-done">
+          <i class="ph-fill ph-seal-check t-seal" aria-hidden="true"></i>
+          <h2>Ticket booked.</h2>
+          <p class="t-sub">You're going to <b>Shelf Live 2026</b></p>
+          <hr>
+          <p class="t-when">Oct 9 <span aria-hidden="true">&bull;</span> Lisbon</p>
+          <span class="t-chip"><i class="ph-fill ph-ticket" aria-hidden="true"></i>GENERAL ADMISSION</span> <!-- copy-lint-ignore: printed ticket stamp -->
+          <a class="t-cta" href="#">See the schedule</a>
+          <p class="t-note"><i class="ph-fill ph-info" aria-hidden="true"></i>Your ticket is saved to your wallet.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Punch-hole phone: streak screen -->
+  <section class="panel mk-scene is-studio" id="phone" aria-label="Phone mockup: streak">
+    <div class="mk mk-phone mk-punch ph">
+      <div class="mk-screen s-app">
+        <div class="mk-status"><span>9:41</span><span class="sig"><i class="ph-fill ph-wifi-high"></i><i class="ph-fill ph-cell-signal-full"></i><i class="ph-fill ph-battery-full"></i></span></div>
+        <div class="s-sheet">
+          <div class="s-top"><i class="ph-bold ph-arrow-down" aria-hidden="true"></i><button type="button" aria-label="Help">?</button></div>
+          <h2>Streak</h2>
+          <ol class="s-week" aria-label="This week">
+            <li><small>Mon</small><span class="fl" aria-label="Done"><i class="ph ph-flame"></i></span></li>
+            <li><small>Tue</small><span class="fl" aria-label="Done"><i class="ph ph-flame"></i></span></li>
+            <li><small>Wed</small><span class="miss" aria-label="Missed"><i class="ph-bold ph-x"></i></span></li>
+            <li><small>Thu</small><span class="fl" aria-label="Done"><i class="ph ph-flame"></i></span></li>
+            <li><small>Fri</small><span class="warn" aria-label="Partly done">!</span></li>
+            <li><small>Sat</small><span class="next">7</span></li>
+            <li><small>Sun</small><span class="next">8</span></li>
+          </ol>
+          <div class="s-hero"><span class="ring"><i class="ph ph-flame"></i></span><b>35</b></div>
+          <p class="s-cap">Days following your plan</p>
+          <div class="s-cal">
+            <div class="s-month"><i class="ph ph-arrow-left"></i><b>may</b><i class="ph ph-arrow-right"></i></div>
+            <ol class="s-days" aria-label="May">
+              <li class="h">Mo</li><li class="h">Tu</li><li class="h">We</li><li class="h">Th</li><li class="h">Fr</li><li class="h">Sa</li><li class="h">Su</li>
+              <li></li><li></li><li class="r">1</li><li class="g">2</li><li class="g">3</li><li class="g">4</li><li class="g now">5</li>
+              <li class="y">6</li><li class="y">7</li><li class="r">8</li><li class="g">9</li><li class="g">10</li><li class="g">11</li><li class="g">12</li>
+              <li class="y">13</li><li class="y">14</li><li class="r">15</li><li class="g">16</li><li class="g">17</li><li class="g">18</li><li class="g">19</li>
+              <li class="y">20</li><li class="y">21</li><li class="r">22</li><li class="g">23</li><li class="g">24</li><li class="g">25</li><li class="g">26</li>
+              <li class="y">27</li><li class="y">28</li><li class="y">29</li><li class="y">30</li><li class="y">31</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Pro laptop on a concrete plinth, hard light -->
+  <section class="panel mk-scene is-plinth" id="laptop" aria-label="Laptop mockup on a plinth">
+    <div class="mk mk-laptop mk-pro lap">
+      <div class="mk-lid">
+        <div class="mk-screen l-app">
+          <div class="l-cols"><p>Tab manager<br>for your browser</p><p>Spaces<br>&amp; shelves</p><p>Save every tab<br>in one click</p><p>Chrome<br>&amp; Firefox</p></div>
+          <p class="l-word"><img src="brand/shelf.svg" alt="">shelf</p>
+        </div>
+      </div>
+      <div class="mk-base"></div>
+    </div>
+    <div class="mk-plinth is-ledge"></div>
+  </section>
+
+  <!-- 4. Desk display with a keyboard -->
+  <section class="panel mk-scene is-desk" id="desk" aria-label="Desktop display mockup on a desk">
+    <div class="mk mk-display dsk">
+      <div class="mk-screen d-app">
+        <p class="d-logo"><img src="brand/shelf.svg" alt="">Shelf</p>
+        <ul class="d-dock" aria-label="Apps">
+          <li><i class="ph ph-note-pencil" aria-label="Notes"></i></li><li><i class="ph ph-calendar-blank" aria-label="Calendar"></i></li>
+          <li><i class="ph ph-envelope-simple" aria-label="Mail"></i></li><li><i class="ph ph-chart-bar" aria-label="Charts"></i></li>
+          <li class="on"><img src="brand/shelf.svg" alt="Shelf"></li><li><i class="ph ph-chat-circle" aria-label="Chat"></i></li>
+          <li><i class="ph ph-image" aria-label="Photos"></i></li><li><i class="ph ph-palette" aria-label="Design"></i></li>
+          <li><i class="ph ph-folder" aria-label="Files"></i></li>
+        </ul>
+      </div>
+      <div class="mk-stand"></div>
+    </div>
+    <div class="mk-keyboard" aria-hidden="true"></div>
+  </section>
+
+  <!-- 5. Studio display on white: lock screen -->
+  <section class="panel mk-scene is-studio" id="display" aria-label="Studio display mockup">
+    <div class="mk mk-display disp">
+      <div class="mk-screen w-app">
+        <img src="photos/road-1.webp" alt="A winding road through red desert hills">
+        <div class="w-lock"><small>Tuesday 9 June</small><b>9:41</b></div>
+      </div>
+      <div class="mk-stand"></div>
+    </div>
+  </section>
+
+  <section class="panel mk-scene is-soft" id="lock" aria-label="Phone mockup: lock screen with notifications">
+    <div class="mk mk-phone mk-punch lk">
+      <div class="mk-screen l-app">
+        <img src="photos/fluid-1.webp" alt="">
+        <div class="l-time"><small>Tuesday 9 June</small><b>9:41</b></div>
+        <ul class="l-notes">
+          <li><span class="l-ic" style="background:#fff"><img src="brand/shelf.svg" alt=""></span><p><b>Shelf</b>14 tabs saved to Reading. Close them now?</p><small>now</small></li>
+          <li><span class="l-ic" style="background:oklch(0.65 0.19 40)"><i class="ph ph-flame"></i></span><p><b>Streak</b>35 days. Keep it going tonight.</p><small>8m</small></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+<p class="demo-note">Mockup frames: original CSS from the UI Guru kit (no device photos or logos). Brands, names and screens are illustrative. Photos: Openverse (CC0), see <a href="photos/CREDITS.md">photos/CREDITS.md</a>. Shelf name and logo: the author's own product.</p>
+</body>
+</html>

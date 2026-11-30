@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loaders and progress — UI Guru</title>
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="foundation.css">
+<link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="skeleton.css">
+<link rel="stylesheet" href="loaders.css">
+<style>
+  :root {
+    --font-display-stack: "Geist", ui-sans-serif, sans-serif;
+    --font-text-stack: "Geist", ui-sans-serif, sans-serif;
+    --font-mono-stack: "Geist Mono", ui-monospace, monospace;
+    --track-display: -0.04em;
+  }
+  body { padding-block: 64px 120px; }
+  header.page { margin-bottom: 48px; }
+  header.page h1 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem); }
+  header.page p { margin-top: 12px; }
+  .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+  .panel {
+    display: grid; align-content: start; gap: 18px;
+    min-height: 260px; padding: 24px; border-radius: var(--r-lg);
+    border: var(--hair) solid var(--line);
+  }
+  .panel h2 { font-size: 1.0625rem; letter-spacing: -0.01em; }
+  .panel > p { color: var(--ink-2); font-size: var(--t-small); margin-top: -12px; }
+  .panel code { font: 500 11px var(--font-mono); color: var(--ink-3); }
+  .stage { display: grid; gap: 14px; align-content: center; flex: 1; min-height: 120px; }
+  .row { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    height: 40px; padding: 0 18px; border-radius: var(--r-md);
+    background: var(--ink); color: var(--ground); font-weight: 500; font-size: 14px;
+    transition: transform var(--d-instant) var(--ease-out), opacity var(--d-fast) var(--ease-out);
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn.ghost { background: none; color: var(--ink); border: var(--hair) solid var(--line-strong); }
+  .btn[aria-busy="true"] { opacity: 0.85; }
+  .meta { display: flex; justify-content: space-between; font-size: var(--t-small); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .file { display: grid; gap: 8px; }
+  .chat { display: grid; gap: 10px; }
+  .bubble { padding: 10px 14px; border-radius: 14px; background: var(--ground-2); font-size: 14px; max-width: 85%; }
+  .bubble.me { justify-self: end; background: var(--ink); color: var(--ground); }
+  .story { aspect-ratio: 9 / 12; max-height: 210px; border-radius: 14px; padding: 10px; background: linear-gradient(160deg, oklch(0.55 0.12 40), oklch(0.32 0.08 20)); --ld-track: oklch(1 0 0 / 0.3); --ld-fill: oklch(1 0 0); }
+  .img-load { aspect-ratio: 16 / 10; }
+  .img-load img { width: 100%; height: 100%; object-fit: cover; }
+</style>
+</head>
+<body>
+<div class="topbar" aria-hidden="true"></div>
+<div class="scroll-progress" aria-hidden="true"></div>
+<main class="container">
+  <header class="page">
+    <h1>Loaders and progress</h1>
+    <p class="lead">Every way a page can say "working on it" without the word loading. Pick by what you know: the shape of the content, the share done, or neither.</p>
+  </header>
+
+  <div class="grid">
+    <section class="panel">
+      <h2>Spinner, dots, live</h2>
+      <p>Small waits inside a control, a reply on its way, a process running now.</p>
+      <div class="stage">
+        <div class="row" style="font-size: 22px">
+          <span class="ld-ring" aria-hidden="true"></span>
+          <span class="ld-ring" aria-hidden="true" style="color: var(--accent)"></span>
+          <span class="ld-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        </div>
+        <div class="row small" style="gap: 10px"><span class="ld-live" style="--ld-fill: var(--positive)"></span> Deploying to production</div>
+      </div>
+      <code>.ld-ring · .ld-dots · .ld-live</code>
+    </section>
+
+    <section class="panel">
+      <h2>Busy buttons</h2>
+      <p>The ring takes the icon's place; the width never jumps.</p>
+      <div class="stage">
+        <div class="row">
+          <button class="btn" type="button" id="save"><span class="ld-ring" aria-hidden="true"></span>Save changes</button>
+          <button class="btn ghost" type="button" id="export"><span class="ld-ring" aria-hidden="true"></span><svg class="btn-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10" stroke-linecap="round" stroke-linejoin="round"/></svg>Export</button>
+        </div>
+      </div>
+      <code>.btn[aria-busy="true"] &gt; .ld-ring</code>
+    </section>
+
+    <section class="panel">
+      <h2>AI is writing</h2>
+      <p>Say what is happening, and change the words as the work moves on.</p>
+      <div class="stage chat">
+        <div class="bubble me">Summarise last week's incidents</div>
+        <p class="ld-thinking" role="status" id="think"><span class="ld-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Reading 14 incident reports</span></p>
+      </div>
+      <code>.ld-thinking</code>
+    </section>
+
+    <section class="panel">
+      <h2>Progress bar</h2>
+      <p>A value when you know it; a travelling segment when you don't.</p>
+      <div class="stage">
+        <div class="file">
+          <div class="meta"><span>report-q3.pdf</span><span id="up-pct">0%</span></div>
+          <div class="progress" id="up" role="progressbar" aria-label="Uploading report-q3.pdf" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="--ld-value: 0"></div>
+        </div>
+        <div class="file">
+          <div class="meta"><span>Preparing export</span><span>about a minute</span></div>
+          <div class="progress" role="progressbar" aria-label="Preparing export"></div>
+        </div>
+        <div class="file">
+          <div class="meta"><span>photos.zip</span><span style="color: var(--negative)">Upload failed</span></div>
+          <div class="progress" data-state="error" role="progressbar" aria-label="photos.zip upload failed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="62" style="--ld-value: 62"></div>
+        </div>
+      </div>
+      <code>.progress · setProgress(el, value)</code>
+    </section>
+
+    <section class="panel">
+      <h2>Rings and steps</h2>
+      <p>Values in small spaces; position in a sequence.</p>
+      <div class="stage">
+        <div class="row">
+          <div class="progress-ring" id="ring" role="progressbar" aria-label="Storage used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="--ld-value: 0"><span>0%</span></div>
+          <div class="progress-ring" role="progressbar" aria-label="Profile complete" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" style="--ld-value: 100; --ld-fill: var(--positive)"><span>100%</span></div>
+        </div>
+        <ol class="progress-steps" aria-label="Step 2 of 4"><li data-state="done"></li><li data-state="current"></li><li></li><li></li></ol>
+      </div>
+      <code>.progress-ring · .progress-steps</code>
+    </section>
+
+    <section class="panel">
+      <h2>Story segments</h2>
+      <p>The current segment fills on a timer; done ones stay full.</p>
+      <div class="stage">
+        <div class="story">
+          <ol class="progress-steps is-timed" id="story" aria-label="Story 1 of 4" style="--seg-duration: 3s">
+            <li data-state="current"></li><li></li><li></li><li></li>
+          </ol>
+        </div>
+      </div>
+      <code>.progress-steps.is-timed</code>
+    </section>
+
+    <section class="panel">
+      <h2>Route bar</h2>
+      <p>Waits 160ms so fast loads never flash, creeps toward 90%, then completes.</p>
+      <div class="stage">
+        <div class="row">
+          <button class="btn ghost" type="button" id="nav-slow">Slow page (1.6s)</button>
+          <button class="btn ghost" type="button" id="nav-fast">Fast page (80ms)</button>
+        </div>
+      </div>
+      <code>createTopBar() · .topbar</code>
+    </section>
+
+    <section class="panel">
+      <h2>Skeleton to content</h2>
+      <p>The final layout in grey, then a quick cross-fade.</p>
+      <div class="stage" id="sk-stage">
+        <div class="sk-card" aria-busy="true" id="sk">
+          <span class="sr-only">Loading project</span>
+          <div class="sk sk-title"></div>
+          <div class="sk sk-line"></div>
+          <div class="sk sk-line"></div>
+        </div>
+      </div>
+      <code>skeleton.css · .sk-swap-in</code>
+    </section>
+
+    <section class="panel">
+      <h2>Image blur-up</h2>
+      <p>A tonal placeholder that sharpens when the image lands.</p>
+      <div class="stage">
+        <figure class="img-load img-ph" id="photo"><img alt="Abstract warm gradient" width="640" height="400"></figure>
+      </div>
+      <code>.img-load · blurUp()</code>
+    </section>
+  </div>
+  <p class="small muted" style="margin-top: 32px">The thin bar at the very top shows reading progress as you scroll this page (.scroll-progress).</p>
+</main>
+
+<script type="module">
+  import { createTopBar, setProgress, scrollProgress, blurUp, simulateUpload } from "./progress.js";
+
+  // Busy buttons
+  const busy = (btn, label, ms) => btn.addEventListener("click", () => {
+    const original = btn.lastChild.textContent;
+    btn.setAttribute("aria-busy", "true");
+    if (label) btn.lastChild.textContent = label;
+    setTimeout(() => { btn.removeAttribute("aria-busy"); btn.lastChild.textContent = original; }, ms);
+  });
+  busy(document.getElementById("save"), "Saving…", 1800);
+  busy(document.getElementById("export"), null, 1800);
+
+  // Thinking label moves through real steps
+  const steps = ["Reading 14 incident reports", "Grouping by service", "Writing the summary"];
+  let s = 0;
+  setInterval(() => { s = (s + 1) % steps.length; document.querySelector("#think > span:last-child").textContent = steps[s]; }, 2600);
+
+  // Upload bar and ring loop
+  const up = document.getElementById("up"), pct = document.getElementById("up-pct");
+  const runUpload = () => simulateUpload(up, { duration: 4200, onDone: () => { up.dataset.state = "done"; pct.textContent = "Done"; setTimeout(() => { delete up.dataset.state; runUpload(); }, 1800); } });
+  new MutationObserver(() => { if (!up.dataset.state) pct.textContent = up.getAttribute("aria-valuenow") + "%"; }).observe(up, { attributes: true, attributeFilter: ["aria-valuenow"] });
+  runUpload();
+  setTimeout(() => setProgress(document.getElementById("ring"), 72), 400);
+
+  // Story segments advance
+  const story = document.getElementById("story");
+  story.addEventListener("animationend", () => {
+    const items = [...story.children];
+    const i = items.findIndex((li) => li.dataset.state === "current");
+    items[i].dataset.state = "done";
+    if (items[i + 1]) items[i + 1].dataset.state = "current";
+    else setTimeout(() => { items.forEach((li, k) => { li.dataset.state = k ? "" : "current"; }); }, 600);
+    story.setAttribute("aria-label", `Story ${Math.min(i + 2, items.length)} of ${items.length}`);
+  });
+
+  // Route bar
+  const bar = createTopBar();
+  const nav = (ms) => () => { bar.start(); setTimeout(() => bar.done(), ms); };
+  document.getElementById("nav-slow").addEventListener("click", nav(1600));
+  document.getElementById("nav-fast").addEventListener("click", nav(80));
+
+  // Skeleton swap, repeating so the preview keeps showing both states
+  const stage = document.getElementById("sk-stage");
+  const skeleton = stage.innerHTML;
+  const swap = () => {
+    stage.innerHTML = `<article class="sk-swap-in" style="display:grid;gap:8px;padding:20px;border:var(--hair) solid var(--line);border-radius:var(--r-lg)">
+      <h3 style="font-size:1rem">Checkout redesign</h3>
+      <p class="small muted">Six screens, two flows. Last edited by Mara on Tuesday.</p></article>`;
+    setTimeout(() => { stage.innerHTML = skeleton; setTimeout(swap, 2200); }, 2600);
+  };
+  setTimeout(swap, 2200);
+
+  // Blur-up: the image arrives late on purpose
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400"><defs><radialGradient id="a" cx="30%" cy="30%" r="80%"><stop offset="0" stop-color="#f4c58a"/><stop offset="1" stop-color="#8f3b24"/></radialGradient></defs><rect width="640" height="400" fill="url(#a)"/><circle cx="470" cy="250" r="90" fill="#f9e3c2" opacity=".55"/></svg>`;
+  const photo = document.getElementById("photo");
+  setTimeout(() => { photo.querySelector("img").src = "data:image/svg+xml," + encodeURIComponent(svg); blurUp(); }, 1400);
+
+  scrollProgress(document.querySelector(".scroll-progress"));
+</script>
+</body>
+</html>

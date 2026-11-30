@@ -1,0 +1,88 @@
+/* ==========================================================================
+   UI Guru skeleton.css
+   Animated skeletons that match the final geometry. Never "Loading...".
+   Rules: references/placeholders.md section 3.
+   Usage: <div class="sk-card" aria-busy="true"><span class="sr-only">Loading project</span>
+            <div class="sk sk-media"></div><div class="sk sk-line"></div></div>
+   Add .sk-pulse on a parent for the calm pulse instead of the shimmer.
+   ========================================================================== */
+
+:root {
+  --sk-base: color-mix(in oklch, var(--ink) 6%, var(--ground));
+  --sk-shine: color-mix(in oklch, var(--ink) 2%, var(--ground));
+  --sk-duration: 1.6s;
+}
+[data-theme="dark"] {
+  --sk-base: color-mix(in oklch, var(--ink) 7%, var(--ground));
+  --sk-shine: color-mix(in oklch, var(--ink) 12%, var(--ground));
+}
+
+.sk {
+  display: block;
+  border-radius: var(--r-sm);
+  background-color: var(--sk-base);
+  background-image: linear-gradient(
+    100deg,
+    transparent 30%,
+    var(--sk-shine) 50%,
+    transparent 70%
+  );
+  background-size: 200vw 100%;
+  background-attachment: fixed;          /* one sweep crosses the whole layout in sync */
+  background-repeat: no-repeat;
+  animation: sk-shimmer var(--sk-duration) linear infinite;
+}
+@keyframes sk-shimmer {
+  from { background-position: -100vw 0; }
+  to { background-position: 100vw 0; }
+}
+
+.sk-pulse .sk, .sk.sk-pulse {
+  background-image: none;
+  animation: sk-pulse var(--sk-duration) ease-in-out infinite;
+}
+@keyframes sk-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+/* Shapes: text bars sit inside a line box like real text */
+.sk-line { height: 0.8em; margin-block: 0.4em; width: 100%; }
+.sk-line:last-child:not(:only-child) { width: 60%; }
+.sk-title { height: 1.1em; width: 48%; margin-block: 0.3em 0.6em; border-radius: var(--r-xs); }
+.sk-media { aspect-ratio: 16 / 10; width: 100%; border-radius: inherit; }
+.sk-avatar { width: 40px; height: 40px; border-radius: 50%; flex: none; }
+.sk-button { height: 36px; width: 112px; border-radius: var(--r-md); }
+.sk-chip { height: 22px; width: 64px; border-radius: var(--r-pill); }
+
+.sk-card {
+  display: grid; align-content: start; gap: var(--s-3);
+  border-radius: var(--r-lg);
+  padding: var(--s-5);
+  border: var(--hair) solid var(--line);
+}
+.sk-card > .sk-media { border-radius: max(var(--r-xs), calc(var(--r-lg) - var(--s-5))); } /* concentric */
+
+.sk-row {
+  display: grid;
+  grid-template-columns: var(--sk-cols, 40px 2fr 1fr 1fr 80px);
+  align-items: center;
+  gap: var(--s-4);
+  height: 48px;
+  border-bottom: var(--hair) solid var(--line);
+}
+
+/* Show skeletons only after a short delay so fast loads never flash */
+.sk-delay { animation: sk-appear 1ms linear 180ms both; }
+@keyframes sk-appear { from { visibility: hidden; } to { visibility: visible; } }
+
+/* Content replacing a skeleton */
+.sk-swap-in { animation: sk-fade 180ms var(--ease-out, ease-out) both; }
+@keyframes sk-fade { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .sk { animation: none; background-image: none; }
+}
+@media (forced-colors: active) {
+  .sk { background: GrayText; }
+}

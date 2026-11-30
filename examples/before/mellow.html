@@ -1,0 +1,49 @@
+<!doctype html>
+<!-- Baseline for the README comparison: the same brief as examples/mellow,
+     built the generic way (no UI Guru). It is meant to look generic. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mellow - Avatar Community Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', sans-serif; background: #0f0a1f; color: #fff; }
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 22px 60px; }
+  .logo { font-size: 24px; font-weight: 800; background: linear-gradient(90deg,#a855f7,#ec4899); -webkit-background-clip: text; color: transparent; }
+  nav ul { display: flex; gap: 36px; list-style: none; color: #c4b5fd; font-weight: 500; }
+  .btn { padding: 12px 26px; border-radius: 12px; background: linear-gradient(90deg,#7c3aed,#db2777); color: #fff; font-weight: 600; border: 0; box-shadow: 0 10px 30px rgba(168,85,247,.45); font-size: 15px; }
+  .hero { text-align: center; padding: 60px 20px 30px; background: radial-gradient(circle at 50% 0%, rgba(124,58,237,.35), transparent 60%); }
+  .badge { display: inline-block; padding: 8px 18px; border-radius: 999px; background: rgba(168,85,247,.15); border: 1px solid rgba(168,85,247,.4); color: #d8b4fe; font-size: 14px; font-weight: 600; margin-bottom: 26px; }
+  h1 { font-size: 64px; font-weight: 800; line-height: 1.1; letter-spacing: -1px; }
+  h1 span { background: linear-gradient(90deg,#a855f7,#ec4899,#f59e0b); -webkit-background-clip: text; color: transparent; }
+  .hero p { max-width: 620px; margin: 22px auto 34px; color: #a1a1aa; font-size: 19px; line-height: 1.6; }
+  .ctas { display: flex; gap: 16px; justify-content: center; }
+  .ghost { padding: 12px 26px; border-radius: 12px; border: 1px solid #4c1d95; color: #e9d5ff; background: transparent; font-weight: 600; font-size: 15px; }
+  .stats { display: flex; justify-content: center; gap: 70px; margin-top: 46px; }
+  .stats b { display: block; font-size: 30px; font-weight: 800; }
+  .stats small { color: #a1a1aa; }
+  .cards { display: grid; grid-template-columns: repeat(3, 300px); gap: 24px; justify-content: center; padding: 40px 20px 80px; }
+  .card { background: linear-gradient(145deg,#1e1338,#2a1650); border: 1px solid #3b2470; border-radius: 20px; padding: 30px; box-shadow: 0 20px 40px rgba(0,0,0,.4); }
+  .card .em { font-size: 40px; }
+  .card h3 { margin: 16px 0 8px; font-size: 20px; }
+  .card p { color: #a1a1aa; font-size: 15px; line-height: 1.6; }
+</style>
+</head>
+<body>
+  <nav><div class="logo">✨ Mellow</div><ul><li>Home</li><li>Avatars</li><li>Rooms</li><li>Pricing</li></ul><button class="btn">Get Started 🚀</button></nav>
+  <section class="hero">
+    <span class="badge">🎉 Now in Beta - Join 10,000+ Users!</span>
+    <h1>Create Your Avatar.<br><span>Connect With Your Community.</span></h1>
+    <p>Mellow is the ultimate platform for avatar-based communities. Express yourself, meet amazing people, and unlock endless possibilities.</p>
+    <div class="ctas"><button class="btn">Create Avatar ✨</button><button class="ghost">Learn More →</button></div>
+    <div class="stats"><div><b>10K+</b><small>Active Users</small></div><div><b>500+</b><small>Rooms</small></div><div><b>4.9★</b><small>Rating</small></div></div>
+  </section>
+  <section class="cards">
+    <div class="card"><div class="em">👻</div><h3>Unique Avatars</h3><p>Choose from hundreds of customizable avatar styles to express yourself.</p></div>
+    <div class="card"><div class="em">💬</div><h3>Vibrant Rooms</h3><p>Join themed rooms and connect with like-minded people instantly.</p></div>
+    <div class="card"><div class="em">🎨</div><h3>Endless Creativity</h3><p>Unleash your creativity with powerful, easy-to-use tools.</p></div>
+  </section>
+</body>
+</html>

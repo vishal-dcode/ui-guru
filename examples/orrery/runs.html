@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-temper="fluid">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scheduled runs — Orrery</title>
+<meta name="description" content="Questions Orrery checks again on a schedule.">
+<meta name="theme-color" content="#0f1519">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f1519'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23f0c070'/%3E%3Cellipse cx='16' cy='16' rx='12' ry='6' fill='none' stroke='%23efe9df' stroke-width='1.4' transform='rotate(-24 16 16)'/%3E%3C/svg%3E">
+<script>document.documentElement.dataset.theme = localStorage.getItem("orrery-theme") || "dark";</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400..600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/light/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<link rel="stylesheet" href="assets/foundation.css">
+<link rel="stylesheet" href="assets/motion.css">
+<link rel="stylesheet" href="assets/loaders.css">
+<link rel="stylesheet" href="assets/interactions.css">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body data-page="runs">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="shell">
+  <nav class="rail" aria-label="Main">
+    <a class="rail-logo" href="index.html" aria-label="Orrery home"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="5" fill="var(--accent)"/><ellipse cx="16" cy="16" rx="13" ry="6.5" fill="none" stroke="var(--ink)" stroke-width="1.4" transform="rotate(-24 16 16)"/><circle cx="27" cy="11" r="2.2" fill="var(--ink)"/></svg></a>
+    <a href="index.html"><i class="ph-light ph-plus-circle" aria-hidden="true"></i><span class="tip">New question</span><span class="sr-only">New question</span></a>
+    <a href="thread.html"><i class="ph-light ph-chats-circle" aria-hidden="true"></i><span class="tip">Current thread</span><span class="sr-only">Current thread</span></a>
+    <a href="runs.html" aria-current="page"><i class="ph-light ph-clock-countdown" aria-hidden="true"></i><span class="tip">Scheduled runs</span><span class="sr-only">Scheduled runs</span></a>
+    <div class="rail-foot">
+      <button type="button" data-theme-toggle aria-pressed="false" aria-label="Light theme"><i class="ph-light ph-sun" aria-hidden="true"></i><span class="tip">Light theme</span></button>
+      <img src="avatars/noa.svg" alt="Noa (you)" width="32" height="32">
+    </div>
+  </nav>
+  <main class="view" id="main">
+    <div class="orb" aria-hidden="true"></div>
+    <section class="runs">
+      <div class="runs-col">
+        <div class="runs-head">
+          <div><h1>Scheduled <em>runs</em></h1><p>Questions Orrery asks again on a schedule, and tells you when the answer changes.</p></div>
+          <button class="btn btn-accent" type="button"><i class="ph-light ph-plus" aria-hidden="true"></i>New schedule</button>
+        </div>
+        <div class="runs-grid">
+          <div class="run-list" role="list" aria-label="Runs">
+            <div class="run" id="run-1" role="listitem">
+              <img src="avatars/scout.svg" alt="" width="40" height="40">
+              <div><b>Two-bed flats near Roundhay Park</b><small id="run-1-note">14 of 40 listings checked</small>
+                <div class="progress" role="progressbar" aria-label="Flat search progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="34" style="--ld-value: 34"></div></div>
+              <span class="run-state"><span class="think" data-live></span>Running</span>
+            </div>
+            <div class="run" id="run-2" role="listitem">
+              <img src="avatars/ledger.svg" alt="" width="40" height="40">
+              <div><b>Energy tariffs under 24p per kWh</b><small>Every Monday · last change found Nov 24</small></div>
+              <span class="run-state is-done"><i class="ph-light ph-check-circle" aria-hidden="true"></i>Done</span>
+            </div>
+            <div class="run" id="run-3" role="listitem">
+              <img src="avatars/atlas.svg" alt="" width="40" height="40">
+              <div><b>Train fares Leeds to Edinburgh, Dec 20</b><small>Daily · the fare site did not respond</small></div>
+              <span class="cluster" style="--cluster-gap: 8px"><span class="run-state is-failed"><i class="ph-light ph-warning-circle" aria-hidden="true"></i>Failed</span><button class="btn" type="button" id="retry"><span class="ld-ring" aria-hidden="true"></span>Retry</button></span>
+            </div>
+          </div>
+          <aside class="panel glass" aria-labelledby="pref-h">
+            <div><h2 id="pref-h">While Orrery works</h2><p>Choose how the working indicator looks in threads and runs.</p></div>
+            <div class="styles" id="think-styles" role="radiogroup" aria-label="Working indicator">
+              <button type="button" role="radio" aria-checked="true" data-style="orbit"><span class="slot"></span>Orbit</button>
+              <button type="button" role="radio" aria-checked="false" data-style="wave"><span class="slot"></span>Wave</button>
+              <button type="button" role="radio" aria-checked="false" data-style="spark"><span class="slot"></span>Spark</button>
+              <button type="button" role="radio" aria-checked="false" data-style="orb"><span class="slot"></span>Breathing orb</button>
+            </div>
+            <div class="theme-row"><span>Light theme</span><button class="btn" type="button" data-theme-toggle aria-pressed="false"><i class="ph-light ph-sun" aria-hidden="true"></i>Switch</button></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

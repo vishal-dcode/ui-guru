@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-temper="crisp">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings — Quarry</title>
+<meta name="description" content="Workspace, appearance and notification settings.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2' y='13' width='9' height='9' rx='2' fill='%23302a25'/%3E%3Crect x='13' y='13' width='9' height='9' rx='2' fill='%23b4532a'/%3E%3Crect x='7.5' y='2' width='9' height='9' rx='2' fill='none' stroke='%23302a25' stroke-width='1.6'/%3E%3C/svg%3E">
+<script>
+  (function () {
+    var c = localStorage.getItem("quarry-theme") || "light";
+    var dark = c === "dark" || (c === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    document.documentElement.style.colorScheme = dark ? "dark" : "light";
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="assets/foundation.css">
+<link rel="stylesheet" href="assets/motion.css">
+<link rel="stylesheet" href="assets/skeleton.css">
+<link rel="stylesheet" href="assets/loaders.css">
+<link rel="stylesheet" href="assets/interactions.css">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body data-page="settings">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="app">
+  <aside class="side" aria-label="Workspace">
+    <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="13" width="9" height="9" rx="2" fill="var(--ink)"/><rect x="13" y="13" width="9" height="9" rx="2" fill="var(--accent)"/><rect x="7.5" y="2" width="9" height="9" rx="2" fill="none" stroke="var(--ink)" stroke-width="1.6"/></svg><span>Quarry</span></a>
+    <button class="ws" type="button" aria-label="Switch workspace, current: Plover research">
+      <img class="av" src="avatars/sade.svg" alt="" width="28" height="28">
+      <span><b>Plover research</b><small>3 studies</small></span>
+      <i class="ph ph-caret-up-down" aria-hidden="true"></i>
+    </button>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html"><i class="ph ph-squares-four" aria-hidden="true"></i>Overview</a>
+      <a href="interviews.html"><i class="ph ph-microphone" aria-hidden="true"></i>Interviews<span class="count num">24</span></a>
+      <a href="insights.html"><i class="ph ph-lightbulb" aria-hidden="true"></i>Insights<span class="count num">6</span></a>
+      <a href="settings.html" aria-current="page"><i class="ph ph-gear-six" aria-hidden="true"></i>Settings</a>
+    </nav>
+    <div class="side-foot">
+      <img src="avatars/sade.svg" alt="" width="30" height="30">
+      <span><b>Sade Bello</b><small>Product manager</small></span>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="bar">
+      <div class="crumbs"><span>Plover research</span><i class="ph ph-caret-right" aria-hidden="true"></i><b>Settings</b></div>
+      <label class="search"><i class="ph ph-magnifying-glass" aria-hidden="true"></i><span class="sr-only">Search interviews and insights</span><input type="search" placeholder="Search quotes, people, tags"><kbd>/</kbd></label>
+      <button class="btn btn-ghost btn-square" type="button" aria-label="Notifications"><i class="ph ph-bell" aria-hidden="true"></i></button>
+    </header>
+    <main class="page" id="main">
+      <div class="page-head"><div><h1>Settings</h1><p>Workspace details, how Quarry looks, and what it tells you about.</p></div></div>
+      <div class="seg tabs-line" id="set-tabs" role="tablist" aria-label="Settings sections" style="margin-bottom: var(--s-8)">
+        <button type="button" role="tab" aria-selected="true" data-tab="general" id="t-general" aria-controls="p-general">General</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="notify" id="t-notify" aria-controls="p-notify" tabindex="-1">Notifications</button>
+      </div>
+      <div class="settings" data-panel="general" id="p-general" role="tabpanel" aria-labelledby="t-general">
+        <div class="set-row">
+          <div><h2>Workspace</h2><p>Shown to everyone you invite.</p></div>
+          <div class="field"><label for="ws-name">Name</label><input class="input" id="ws-name" value="Plover research" autocomplete="organization"></div>
+        </div>
+        <div class="set-row">
+          <div><h2>Invite link</h2><p>Anyone with the link can join as a viewer. It stops working after 7 days.</p></div>
+          <div class="invite">
+            <label class="sr-only" for="invite">Invite link</label>
+            <input class="input" id="invite" value="quarry.example/join/plover-7f3k" readonly>
+            <button class="btn" type="button" id="copy"><i class="ph ph-copy" aria-hidden="true"></i><span class="swap"><span>Copy link</span></span></button>
+          </div>
+        </div>
+        <div class="set-row">
+          <div><h2>Appearance</h2><p>Dark mode follows your system when set to System.</p></div>
+          <div class="theme-pick" id="theme-pick" role="radiogroup" aria-label="Theme">
+            <button type="button" role="radio" aria-checked="true" data-theme="light"><span class="swatch light"></span>Light</button>
+            <button type="button" role="radio" aria-checked="false" data-theme="dark"><span class="swatch dark"></span>Dark</button>
+            <button type="button" role="radio" aria-checked="false" data-theme="system"><span class="swatch system"></span>System</button>
+          </div>
+        </div>
+        <div class="save-bar">
+          <button class="btn" type="button">Discard</button>
+          <button class="btn btn-primary" type="button" id="save"><span class="ld-ring" aria-hidden="true"></span><i class="ph ph-floppy-disk btn-icon" aria-hidden="true"></i><span class="swap"><span>Save changes</span></span></button>
+        </div>
+      </div>
+      <div class="settings" data-panel="notify" id="p-notify" role="tabpanel" aria-labelledby="t-notify" hidden>
+        <div class="set-row">
+          <div><h2>Email</h2><p>Sent to sade@plover.example. Weekly digests go out on Monday morning.</p></div>
+          <div>
+            <div class="switch-row"><span>New interview uploaded<small>When anyone adds a recording</small></span><span class="switch-hit"><button class="switch" type="button" role="switch" aria-checked="true" aria-label="New interview uploaded"></button></span></div>
+            <div class="switch-row"><span>Insight validated<small>When a card moves to Validated</small></span><span class="switch-hit"><button class="switch" type="button" role="switch" aria-checked="true" aria-label="Insight validated"></button></span></div>
+            <div class="switch-row"><span>Weekly digest<small>Themes and new quotes from the week</small></span><span class="switch-hit"><button class="switch" type="button" role="switch" aria-checked="false" aria-label="Weekly digest"></button></span></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

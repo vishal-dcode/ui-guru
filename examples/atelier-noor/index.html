@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en" data-lenis-lerp="0.08">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier Noor — Ceramics studio and classes</title>
+<meta name="description" content="A ceramics studio with wheel-throwing classes, open studio hours and a small shop of stoneware made on site.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Atelier Noor — Ceramics studio and classes">
+<meta property="og:description" content="Wheel-throwing classes, open studio and a small shop of stoneware made on site.">
+<!-- og:image: add a 1200x630 image of the hero before launch -->
+<meta name="theme-color" content="#f8f4ec">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M10 6h12c0 4-3 5-3 8 0 4 5 5 5 10 0 2-3 3-8 3s-8-1-8-3c0-5 5-6 5-10 0-3-3-4-3-8z' fill='%23a4542f'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.29/dist/lenis.css">
+<link rel="stylesheet" href="assets/foundation.css">
+<link rel="stylesheet" href="assets/motion.css">
+<link rel="stylesheet" href="styles.css">
+<script src="https://unpkg.com/lenis@1.3.29/dist/lenis.min.js" defer></script>
+<script src="assets/smooth-scroll.js" defer></script>
+<script src="assets/reveal.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" data-sticky-header>
+  <div class="container header-row">
+    <a class="wordmark" href="#top" aria-label="Atelier Noor, home">Atelier Noor</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#classes">Classes</a>
+      <a href="#shop">Shop</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <a class="btn-outline pressable" href="#book">Book a class</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" hidden data-lenis-prevent>
+  <nav aria-label="Mobile">
+    <a href="#classes">Classes</a>
+    <a href="#shop">Shop</a>
+    <a href="#visit">Visit</a>
+    <a href="#book">Book a class</a>
+  </nav>
+</div>
+
+<main id="main">
+  <!-- Hero: composition F (giant serif + collage). Photographs are designed placeholders for the client. -->
+  <section class="hero" id="top">
+    <div class="collage" aria-hidden="true">
+      <figure class="img-ph tone-clay c1" data-depth="0.5" data-placeholder>
+        <svg viewBox="0 0 200 250"><path d="M70 40h60c0 18-14 24-14 40 0 22 30 34 30 78 0 30-22 52-46 52s-46-22-46-52c0-44 30-56 30-78 0-16-14-22-14-40z"/></svg>
+        <figcaption>Photo: tall bottle vase, side light</figcaption>
+      </figure>
+      <figure class="img-ph tone-sand c2" data-depth="-0.35" data-placeholder>
+        <svg viewBox="0 0 200 250"><path d="M40 110c0-10 8-16 18-16h84c10 0 18 6 18 16 0 50-26 86-60 86s-60-36-60-86z"/></svg>
+        <figcaption>Photo: glazed bowl from above</figcaption>
+      </figure>
+      <figure class="img-ph tone-sage c3" data-depth="0.8" data-placeholder>
+        <svg viewBox="0 0 200 250"><path d="M62 70h76v12c-6 4-8 10-8 18v70c0 14-14 24-30 24s-30-10-30-24v-70c0-8-2-14-8-18z"/></svg>
+        <figcaption>Photo: hands on the wheel</figcaption>
+      </figure>
+      <figure class="img-ph tone-ochre c4" data-depth="-0.6" data-placeholder>
+        <svg viewBox="0 0 200 250"><path d="M48 96h104l-8 84c-2 14-16 22-44 22s-42-8-44-22z"/></svg>
+        <figcaption>Photo: cups drying</figcaption>
+      </figure>
+    </div>
+    <div class="container hero-copy">
+      <h1 class="hero-title rise" aria-label="Clay, thrown slowly, by hand.">
+        <span class="line"><span>Clay, thrown</span></span>
+        <span class="line"><span><em>slowly,</em> by hand.</span></span>
+      </h1>
+    </div>
+  </section>
+
+  <section class="opening container">
+    <p class="opening-text reveal">A ceramics studio on a quiet street, with four wheels, two kilns and a long table.
+      Learn to throw in small groups, come back for open studio, or take home a piece made here.</p>
+    <a class="arrow-link link-big" href="#classes">See the classes <span class="arrow" aria-hidden="true"><svg width="22" height="10" viewBox="0 0 22 10"><path d="M0 5h20M16 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.25"/></svg></span></a>
+  </section>
+
+  <!-- Classes: list section shape (hairline rows), title + subtitle, no eyebrow -->
+  <section class="section container" id="classes">
+    <div class="section-head">
+      <h2>Classes</h2>
+      <p class="lead">Groups of four, all clay and firing included. Bring clothes you do not mind ruining.</p>
+    </div>
+    <ol class="class-list" role="list" data-cascade>
+      <li class="class-row reveal">
+        <span class="class-num">I</span>
+        <div><h3>Wheel, first steps</h3><p>Centring, opening and pulling a cylinder. You leave with two glazed pieces.</p></div>
+        <span class="class-meta">4 Saturdays, 10:00–13:00</span>
+        <span class="class-price num">€240</span>
+      </li>
+      <li class="class-row reveal">
+        <span class="class-num">II</span>
+        <div><h3>Wheel, continued</h3><p>Bowls, lids and trimming feet, for anyone who has thrown before.</p></div>
+        <span class="class-meta">6 Tuesday evenings</span>
+        <span class="class-price num">€330</span>
+      </li>
+      <li class="class-row reveal">
+        <span class="class-num">III</span>
+        <div><h3>Hand building</h3><p>Pinch, coil and slab. A good first class if the wheel feels like a lot.</p></div>
+        <span class="class-meta">One Sunday, 11:00–16:00</span>
+        <span class="class-price num">€95</span>
+      </li>
+      <li class="class-row reveal">
+        <span class="class-num">IV</span>
+        <div><h3>Open studio</h3><p>Wheel time, glazes and a shelf in the kiln for members.</p></div>
+        <span class="class-meta">Weekday afternoons</span>
+        <span class="class-price num">€60 / month</span>
+      </li>
+    </ol>
+  </section>
+
+  <!-- Shop: asymmetric gallery with clip reveals -->
+  <section class="section shop" id="shop">
+    <div class="container">
+      <div class="section-head">
+        <h2>From the kiln</h2>
+        <p class="lead">A few pieces each month, stoneware fired to 1,260°C. When a shelf sells out, it sells out.</p>
+      </div>
+      <div class="shop-grid">
+        <a class="product p-large card-link" href="#shop">
+          <figure class="img-ph tone-clay clip-reveal" data-placeholder><svg viewBox="0 0 200 250" class="card-visual"><path d="M70 40h60c0 18-14 24-14 40 0 22 30 34 30 78 0 30-22 52-46 52s-46-22-46-52c0-44 30-56 30-78 0-16-14-22-14-40z"/></svg><figcaption>Photo: bottle vase, 4:5</figcaption></figure>
+          <div class="product-info"><h3>Bottle vase, iron red</h3><span class="num">€85</span></div>
+        </a>
+        <a class="product card-link" href="#shop">
+          <figure class="img-ph tone-sand clip-reveal" data-placeholder><svg viewBox="0 0 200 250" class="card-visual"><path d="M40 110c0-10 8-16 18-16h84c10 0 18 6 18 16 0 50-26 86-60 86s-60-36-60-86z"/></svg><figcaption>Photo: serving bowl</figcaption></figure>
+          <div class="product-info"><h3>Serving bowl, ash glaze</h3><span class="num">€70</span></div>
+        </a>
+        <a class="product card-link" href="#shop">
+          <figure class="img-ph tone-ochre clip-reveal" data-placeholder><svg viewBox="0 0 200 250" class="card-visual"><path d="M48 96h104l-8 84c-2 14-16 22-44 22s-42-8-44-22z"/></svg><figcaption>Photo: set of cups</figcaption></figure>
+          <div class="product-info"><h3>Four cups, oatmeal</h3><span class="num">€96</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visit: split, with a printed-list timetable -->
+  <section class="section container visit" id="visit">
+    <div class="visit-text">
+      <h2>Visit the studio</h2>
+      <p class="lead">The shop shelf is open whenever a class is not running. Ring the bell if the door is shut; someone is usually trimming in the back.</p>
+      <dl class="hours">
+        <div><dt>Tuesday – Friday</dt><dd class="num">12:00–19:00</dd></div>
+        <div><dt>Saturday</dt><dd class="num">10:00–17:00</dd></div>
+        <div><dt>Sunday, Monday</dt><dd>Classes only</dd></div>
+      </dl>
+      <p class="address">[Street address], [City]</p>
+    </div>
+    <figure class="img-ph tone-sage visit-photo clip-reveal" data-placeholder>
+      <svg viewBox="0 0 200 250"><path d="M62 70h76v12c-6 4-8 10-8 18v70c0 14-14 24-30 24s-30-10-30-24v-70c0-8-2-14-8-18z"/></svg>
+      <figcaption>Photo: the studio from the door, morning light (4:5)</figcaption>
+    </figure>
+  </section>
+
+  <!-- Final action: single statement -->
+  <section class="section container final" id="book">
+    <p class="final-line reveal">The next first-steps course starts on Saturday 10 January.</p>
+    <a class="btn-solid pressable" href="#book">Book a place <span class="arrow" aria-hidden="true"><svg width="18" height="10" viewBox="0 0 22 10"><path d="M0 5h20M16 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></a>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="footer-mark">Atelier Noor</p>
+    <div class="footer-cols">
+      <div><h2>Studio</h2><a href="#classes">Classes</a><a href="#visit">Visit</a><a href="#book">Gift a class</a></div>
+      <div><h2>Shop</h2><a href="#shop">This month</a><a href="#shop">Care for stoneware</a></div>
+      <div><h2>Elsewhere</h2><a href="#top">Instagram</a><a href="#top">Newsletter</a></div>
+    </div>
+    <div class="footer-legal">
+      <span>© 2026 Atelier Noor</span>
+      <a href="#top">Privacy</a>
+      <a href="#top">Terms</a>
+      <span class="demo-note">Demo site: names, prices and copy are illustrative.</span>
+    </div>
+  </div>
+</footer>
+
+<script type="module">
+  import { initParallax } from "./assets/parallax.js";
+  import { initMobileMenu } from "./assets/mobile-menu.js";
+  initParallax(document.querySelector(".hero"), { max: 14 });
+
+  // Header gains its ground and hairline after a little scroll
+  const header = document.querySelector(".site-header");
+  const onScroll = () => header.toggleAttribute("data-scrolled", window.scrollY > 12);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  // Mobile menu: focus moves in and is trapped, Escape closes, page scroll pauses
+  initMobileMenu(document.querySelector(".menu-btn"), { breakpoint: 760 });
+</script>
+</body>
+</html>

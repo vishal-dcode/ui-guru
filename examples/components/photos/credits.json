@@ -1,0 +1,50 @@
+[
+  {
+    "file": "leaf-3.webp",
+    "query": "monstera leaf",
+    "provider": "openverse",
+    "alt": "Single green leaf wooden table",
+    "width": 4240,
+    "height": 2384,
+    "credit": "\"Single green leaf wooden table\" by unknown (rawpixel)",
+    "source": "https://www.rawpixel.com/image/3297553/free-photo-image-tropical-sweden-monstera",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "file": "lamp-3.webp",
+    "query": "street lamp blue sky",
+    "provider": "openverse",
+    "alt": "Old-fashioned street lamp",
+    "width": 2000,
+    "height": 3008,
+    "credit": "\"Old-fashioned street lamp\" by unknown (rawpixel)",
+    "source": "https://www.rawpixel.com/image/6017737/photo-image-light-public-domain-free",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "file": "fluid-1.webp",
+    "query": "fluid abstract art colorful",
+    "provider": "openverse",
+    "alt": "Abstract Waves",
+    "width": 3000,
+    "height": 2000,
+    "credit": "\"Abstract Waves\" by HD Wallpapers (stocksnap)",
+    "source": "https://stocksnap.io/photo/abstract-waves-XYBLVEGDJM",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "file": "fluid-2.webp",
+    "query": "fluid abstract art colorful",
+    "provider": "openverse",
+    "alt": "Color Ink",
+    "width": 4405,
+    "height": 2937,
+    "credit": "\"Color Ink\" by Bango Renders (stocksnap)",
+    "source": "https://stocksnap.io/photo/color-ink-XZRMQHLJBC",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+]

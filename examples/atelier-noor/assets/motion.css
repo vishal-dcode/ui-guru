@@ -1,0 +1,226 @@
+/* ==========================================================================
+   UI Guru motion.css
+   Easing and duration tokens, interaction recipes, reveal helpers, reduced motion.
+   Rules: references/motion.md. Enter with ease-out, move with ease-in-out,
+   never ease-in on UI, never transition: all, never scale(0).
+   ========================================================================== */
+
+:root {
+  /* Interface curves: controls, menus, dialogs */
+  --ease-out: cubic-bezier(0.2, 0.85, 0.3, 1);        /* default: anything that appears or answers a click */
+  --ease-in-out: cubic-bezier(0.6, 0, 0.3, 1);        /* travel between two points on screen */
+  --ease-sheet: cubic-bezier(0.28, 0.8, 0.12, 1);     /* drawers, bottom sheets */
+  --ease-gentle: cubic-bezier(0.3, 0.65, 0.35, 1);    /* calm styles, long fades */
+  --ease-linear: linear;                              /* loops only: marquee, spinner, progress */
+
+  /* Composition curves: heroes, reveals, mockups (references/motion.md section 3b).
+     Same numbers as CURVES in motion.js. */
+  --ease-arrive: cubic-bezier(0.08, 0.82, 0.2, 1);    /* enters at speed, spends its time settling */
+  --ease-glide: cubic-bezier(0.72, 0, 0.16, 1);       /* heavy things: slow push-off, firm stop */
+  --ease-snap: cubic-bezier(0.9, 0, 0.1, 1);          /* state flips: wait, jump, wait */
+  --ease-unveil: cubic-bezier(0.18, 0.92, 0.32, 1);   /* masked type and images */
+  --ease-exit: cubic-bezier(0.5, 0, 0.82, 0.3);       /* leaves the screen, keeps accelerating */
+  --ease-coil: cubic-bezier(0.52, -0.25, 0.72, 0.1);  /* dips back before it goes */
+  --ease-breathe: cubic-bezier(0.45, 0.05, 0.55, 0.95); /* ambient loops */
+  --ease-pop: cubic-bezier(0.3, 1.45, 0.6, 1);        /* overshoot: playful styles, sparingly */
+
+  /* Durations */
+  --d-instant: 100ms;  /* press, toggle highlight */
+  --d-fast: 150ms;     /* hover, tooltip, small fades */
+  --d-base: 200ms;     /* menus, dropdowns, tabs */
+  --d-slow: 300ms;     /* dialogs, sheets */
+  --d-slower: 500ms;   /* page-level, hero pieces */
+  --d-story: 800ms;    /* one-off reveals, number rolls */
+
+  --stagger: 60ms;
+
+  /* Cascade after a lead: each gap 1.3x the one before (cascade() in motion.js) */
+  --cascade-1: 60ms; --cascade-2: 140ms; --cascade-3: 240ms; --cascade-4: 370ms; --cascade-5: 540ms;
+}
+
+/* A lead and its cascade: put data-cascade on the group; the first child leads, the rest follow
+   at widening gaps. Children past the sixth arrive together with the sixth. */
+[data-cascade] > :first-child { --delay: 0ms; }
+[data-cascade] > :nth-child(2) { --delay: var(--cascade-1); }
+[data-cascade] > :nth-child(3) { --delay: var(--cascade-2); }
+[data-cascade] > :nth-child(4) { --delay: var(--cascade-3); }
+[data-cascade] > :nth-child(5) { --delay: var(--cascade-4); }
+[data-cascade] > :nth-child(n + 6) { --delay: var(--cascade-5); }
+
+/* ---------- Press feedback (any clickable) ---------- */
+.pressable {
+  transition:
+    transform var(--d-instant) var(--ease-out),
+    background-color var(--d-fast) var(--ease-out),
+    border-color var(--d-fast) var(--ease-out),
+    color var(--d-fast) var(--ease-out);
+}
+.pressable:active:not(:disabled) { transform: scale(0.97); }
+
+/* ---------- Hover lift of an inner visual (cards stay flat) ---------- */
+.card-visual { transition: transform var(--d-slow) var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .card-link:hover .card-visual { transform: translateY(-4px); }
+  .arrow-link:hover .arrow { transform: translateX(2px); }
+}
+.arrow { display: inline-block; transition: transform var(--d-fast) var(--ease-out); }
+
+/* ---------- Popover / menu / select enter (origin-aware) ---------- */
+.pop {
+  transform-origin: var(--transform-origin, top center);
+  transition:
+    opacity var(--d-base) var(--ease-out),
+    transform var(--d-base) var(--ease-out);
+}
+.pop[data-state="closed"], .pop[data-closed], .pop:not(:popover-open)[popover] {
+  opacity: 0;
+  transform: translateY(-4px) scale(0.97);
+  transition-duration: 120ms;
+}
+
+/* ---------- Dialog ---------- */
+.dialog-panel { transition: opacity var(--d-slow) var(--ease-out), transform var(--d-slow) var(--ease-out); }
+.dialog-panel[data-state="closed"] { opacity: 0; transform: scale(0.96); transition-duration: var(--d-fast); }
+.dialog-overlay { transition: opacity var(--d-base) var(--ease-out); }
+.dialog-overlay[data-state="closed"] { opacity: 0; }
+
+/* ---------- Sliding indicator (tabs, nav) ---------- */
+.indicator {
+  position: absolute;
+  left: 0;
+  width: var(--indicator-w, 0px);
+  transform: translateX(var(--indicator-x, 0px));
+  transition:
+    transform 220ms var(--ease-in-out),
+    width 220ms var(--ease-in-out);
+}
+
+/* ---------- Accordion height (grid trick) ---------- */
+/* Rows animate from 0fr to 1fr, so the panel opens to its real height with no measuring */
+.collapse { transition: grid-template-rows 250ms var(--ease-out); grid-template-rows: 0fr; display: grid; }
+.collapse > * { overflow: hidden; min-height: 0; }
+.collapse[data-open="true"], details[open] > .collapse { grid-template-rows: 1fr; }
+.collapse > * > * { opacity: 0; transition: opacity var(--d-fast) var(--ease-out) 50ms; }
+.collapse[data-open="true"] > * > *, details[open] > .collapse > * > * { opacity: 1; }
+
+/* ---------- Reveal on scroll (add .reveal, the script adds .is-in) ----------
+   Hidden state only applies when JS marked the page with .js, so content never
+   disappears if scripts fail. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 700ms var(--ease-out),
+    transform 700ms var(--ease-arrive);
+  transition-delay: var(--delay, calc(var(--i, 0) * var(--stagger)));
+}
+.js .reveal.is-in { opacity: 1; transform: none; }
+
+/* Headline lines rise from a clip mask: wrap each line in .line > span */
+.line { display: block; overflow: clip; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.js .rise .line > span {
+  display: block;
+  transform: translateY(105%);
+  transition: transform 850ms var(--ease-unveil);
+  transition-delay: calc(var(--i, 0) * 80ms);
+}
+.js .rise.is-in .line > span { transform: none; }
+
+/* Tracking settle for a title (premium, cinematic): letter-spacing eases to its set value */
+.js .track-in {
+  letter-spacing: calc(var(--track-display, -0.03em) + 0.25em);
+  opacity: 0;
+  transition: letter-spacing 1100ms var(--ease-arrive), opacity 400ms var(--ease-out);
+}
+.js .track-in.is-in { letter-spacing: var(--track-display, -0.03em); opacity: 1; }
+
+/* Cut on: supporting text simply appears with its section (no own movement) */
+.js .cut { visibility: hidden; }
+.js .cut.is-in { visibility: visible; }
+
+/* Image wipe reveal (editorial, luxury): the frame wipes open from the bottom.
+   A mask, not clip-path: an element clipped to nothing never intersects, so the observer
+   would never reveal it. */
+.js .clip-reveal {
+  -webkit-mask: linear-gradient(#000 0 0) bottom / 100% 0% no-repeat;
+          mask: linear-gradient(#000 0 0) bottom / 100% 0% no-repeat;
+  transition: -webkit-mask-size 900ms var(--ease-out), mask-size 900ms var(--ease-out);
+}
+.js .clip-reveal img { transform: scale(1.08); transition: transform 1200ms var(--ease-out); }
+.js .clip-reveal.is-in { -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+.js .clip-reveal.is-in img { transform: none; }
+
+/* SVG line draw-in (technical line). Set pathLength="1" on paths. */
+.draw-in path, .draw-in line, .draw-in polyline, .draw-in rect, .draw-in circle {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.js .draw-in:not(.is-in) path, .js .draw-in:not(.is-in) line, .js .draw-in:not(.is-in) polyline,
+.js .draw-in:not(.is-in) rect, .js .draw-in:not(.is-in) circle { stroke-dashoffset: 1; }
+.js .draw-in path, .js .draw-in line, .js .draw-in polyline, .js .draw-in rect, .js .draw-in circle {
+  transition: stroke-dashoffset 900ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+
+/* ---------- Marquee / ticker (duplicate the track content once) ---------- */
+.marquee {
+  overflow: clip;
+  mask-image: linear-gradient(90deg, #0000, #000 8% 92%, #0000);
+}
+.marquee-track {
+  display: flex; width: max-content; gap: var(--marquee-gap, 48px);
+  animation: marquee var(--marquee-duration, 40s) linear infinite;
+}
+@media (hover: hover) and (pointer: fine) {
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+}
+@keyframes marquee { to { transform: translateX(calc(-50% - var(--marquee-gap, 48px) / 2)); } }
+
+/* ---------- Soft shape morph (soft expressive) ---------- */
+.morph { animation: morph 9s var(--ease-breathe) infinite alternate; }
+@keyframes morph {
+  0% { border-radius: 42% 58% 60% 40% / 45% 45% 55% 55%; }
+  50% { border-radius: 58% 42% 38% 62% / 55% 60% 40% 45%; }
+  100% { border-radius: 46% 54% 52% 48% / 40% 52% 48% 60%; }
+}
+
+/* ---------- Breathing (soft organic) ---------- */
+.breathe { animation: breathe 6s var(--ease-breathe) infinite alternate; }
+@keyframes breathe { from { transform: scale(1); } to { transform: scale(1.03); } }
+
+/* ---------- Spinner (inside buttons only) ---------- */
+.spinner {
+  width: 1em; height: 1em; border-radius: 50%;
+  border: 2px solid color-mix(in oklch, currentColor 25%, transparent);
+  border-top-color: currentColor;
+  animation: spin 700ms linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- View transitions (cross-document) ---------- */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) {
+  animation-duration: 220ms;
+  animation-timing-function: var(--ease-out);
+}
+
+/* ---------- Reduced motion: keep fades, remove movement ---------- */
+@media (prefers-reduced-motion: reduce) {
+  /* Everything finishes at once and loops play a single time. Delays go too, or an element
+     with a delayed "both" fill would sit on its hidden first frame. */
+  :root, :root *, :root ::before, :root ::after {
+    scroll-behavior: auto !important;
+    transition-delay: 0s !important;
+    transition-duration: 1ms !important;
+    animation-delay: 0s !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  .js .reveal, .js .rise .line > span, .js .clip-reveal, .js .clip-reveal img { opacity: 1; transform: none; clip-path: none; -webkit-mask: none; mask: none; }
+  .js .track-in { opacity: 1; letter-spacing: var(--track-display, -0.03em); }
+  .js .cut { visibility: visible; }
+  .js .draw-in:not(.is-in) path, .js .draw-in:not(.is-in) line, .js .draw-in:not(.is-in) polyline,
+  .js .draw-in:not(.is-in) rect, .js .draw-in:not(.is-in) circle { stroke-dashoffset: 0; }
+  .marquee-track { animation: none; }
+  @view-transition { navigation: none; }
+}

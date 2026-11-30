@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en" data-temper="playful">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sundial — A to-do app that makes finishing feel good</title>
+<meta name="description" content="Four screens of Sundial, a mobile to-do app with colour-coded lists, swipe to complete, streaks and a focus timer.">
+<meta name="theme-color" content="#fbf9f2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%23e8573a'/%3E%3Cpath d='M8 20a8 8 0 0 1 16 0' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M16 7v3M7.5 11l2 2M24.5 11l-2 2' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=chillax@500,600,700&f[]=satoshi@400,500,700&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<link rel="stylesheet" href="assets/foundation.css">
+<link rel="stylesheet" href="assets/motion.css">
+<link rel="stylesheet" href="assets/interactions.css">
+<link rel="stylesheet" href="assets/devices.css">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="intro">
+  <h1><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="var(--accent)"/><path d="M8 20a8 8 0 0 1 16 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M16 7v3M7.5 11l2 2M24.5 11l-2 2" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>Sundial</h1>
+  <p>Four screens of one to-do app, sharing the same tasks. Swipe a task right to finish it, left to move it to tomorrow, or use its buttons. Finish them all and watch the streak.</p>
+</header>
+
+<main class="frames">
+
+  <!-- 1. Today -->
+  <section class="frame-wrap" aria-labelledby="today-h">
+    <div class="mk mk-phone"><div class="mk-screen">
+      <div class="screen" id="today">
+        <div class="mk-status" aria-hidden="true"><span>9:41</span><span>5G</span></div>
+        <div class="scroller">
+          <div class="big-title">
+            <div><h2 id="today-h">Today</h2><small>Saturday 29 Nov</small></div>
+            <div class="cluster" style="--cluster-gap: 8px">
+              <span class="streak-chip" title="Streak"><i class="ph-fill ph-flame" aria-hidden="true"></i><span id="streak-chip-num">12</span><span class="sr-only"> day streak</span></span>
+              <div class="ring" id="ring" role="img" aria-label="2 of 6 done today"><span>2/6</span></div>
+            </div>
+          </div>
+          <div id="groups"></div>
+          <div class="all-clear" id="all-clear" role="status" hidden><i class="ph-fill ph-sun-horizon" aria-hidden="true"></i><b>Today is clear</b><p>Enjoy the rest of it. Tomorrow has 3 tasks waiting.</p></div>
+          <details class="done-group">
+            <summary><i class="ph-bold ph-caret-right" aria-hidden="true"></i>Done · <span id="done-count">2</span></summary>
+            <div class="tasks" id="done-list" role="list" aria-label="Done"></div>
+          </details>
+        </div>
+        <button class="fab" id="fab" type="button" aria-label="Add a task"><i class="ph-bold ph-plus" aria-hidden="true"></i></button>
+        <div class="toast-host" id="toast"></div>
+        <nav class="tabbar" aria-label="Sundial">
+          <a href="#today-h" aria-current="page"><i class="ph-fill ph-sun" aria-hidden="true"></i>Today</a>
+          <a href="#lists-h"><i class="ph-bold ph-squares-four" aria-hidden="true"></i>Lists</a>
+          <a href="#streak-h"><i class="ph-bold ph-flame" aria-hidden="true"></i>Streak</a>
+          <a href="#focus-h"><i class="ph-bold ph-timer" aria-hidden="true"></i>Focus</a>
+        </nav>
+        <div class="backdrop" id="backdrop" hidden></div>
+        <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-h" tabindex="-1" hidden>
+          <button class="sheet-grab" type="button" aria-label="Resize sheet. Arrow keys change height."></button>
+          <form class="sheet-body" id="sheet-form">
+            <div class="sheet-head"><h3 id="sheet-h">New task</h3><button class="icon-btn" type="button" id="sheet-close" aria-label="Close"><i class="ph-bold ph-x" aria-hidden="true"></i></button></div>
+            <label class="sr-only" for="new-title">What needs doing?</label>
+            <textarea id="new-title" placeholder="What needs doing?" autofocus></textarea>
+            <fieldset><legend>List</legend>
+              <div class="pills">
+                <label class="pill l-sky"><input type="radio" name="list" value="work" checked><span>Work</span></label>
+                <label class="pill l-sun"><input type="radio" name="list" value="home"><span>Home</span></label>
+                <label class="pill l-coral"><input type="radio" name="list" value="errands"><span>Errands</span></label>
+                <label class="pill l-mint"><input type="radio" name="list" value="health"><span>Health</span></label>
+              </div>
+            </fieldset>
+            <fieldset><legend>When</legend>
+              <div class="pills">
+                <label class="pill"><input type="radio" name="due" value="Today" checked><span>Today</span></label>
+                <label class="pill"><input type="radio" name="due" value="This evening"><span>This evening</span></label>
+                <label class="pill"><input type="radio" name="due" value="Before lunch"><span>Before lunch</span></label>
+              </div>
+            </fieldset>
+            <button class="add-btn" type="submit">Add to today</button>
+          </form>
+        </div>
+      </div>
+    </div></div>
+    <p>1 · Today</p>
+  </section>
+
+  <!-- 2. Lists -->
+  <section class="frame-wrap" aria-labelledby="lists-h">
+    <div class="mk mk-phone"><div class="mk-screen">
+      <div class="screen" id="lists">
+        <div class="mk-status" aria-hidden="true"><span>9:41</span><span>5G</span></div>
+        <div class="scroller">
+          <div class="big-title"><div><h2 id="lists-h">Lists</h2><small>Press and hold a list for options</small></div></div>
+          <div class="list-grid">
+            <div class="list-tile l-sky" data-list="work" tabindex="0"><i class="ph-bold ph-briefcase ico" aria-hidden="true"></i><div><b>Work</b><small></small><div class="mini"><span></span></div></div><button class="more" type="button" aria-label="Work options"><i class="ph-bold ph-dots-three" aria-hidden="true"></i></button></div>
+            <div class="list-tile l-sun" data-list="home" tabindex="0"><i class="ph-bold ph-house-simple ico" aria-hidden="true"></i><div><b>Home</b><small></small><div class="mini"><span></span></div></div><button class="more" type="button" aria-label="Home options"><i class="ph-bold ph-dots-three" aria-hidden="true"></i></button></div>
+            <div class="list-tile l-coral" data-list="errands" tabindex="0"><i class="ph-bold ph-basket ico" aria-hidden="true"></i><div><b>Errands</b><small></small><div class="mini"><span></span></div></div><button class="more" type="button" aria-label="Errands options"><i class="ph-bold ph-dots-three" aria-hidden="true"></i></button></div>
+            <div class="list-tile l-mint" data-list="health" tabindex="0"><i class="ph-bold ph-heartbeat ico" aria-hidden="true"></i><div><b>Health</b><small></small><div class="mini"><span></span></div></div><button class="more" type="button" aria-label="Health options"><i class="ph-bold ph-dots-three" aria-hidden="true"></i></button></div>
+            <div class="list-tile l-lilac wide" data-list="reading" tabindex="0"><i class="ph-bold ph-book-open ico" aria-hidden="true"></i><div><b>Reading</b><small></small><div class="mini"><span></span></div></div><button class="more" type="button" aria-label="Reading options"><i class="ph-bold ph-dots-three" aria-hidden="true"></i></button></div>
+          </div>
+        </div>
+        <nav class="tabbar" aria-label="Sundial">
+          <a href="#today-h"><i class="ph-bold ph-sun" aria-hidden="true"></i>Today</a>
+          <a href="#lists-h" aria-current="page"><i class="ph-fill ph-squares-four" aria-hidden="true"></i>Lists</a>
+          <a href="#streak-h"><i class="ph-bold ph-flame" aria-hidden="true"></i>Streak</a>
+          <a href="#focus-h"><i class="ph-bold ph-timer" aria-hidden="true"></i>Focus</a>
+        </nav>
+      </div>
+    </div></div>
+    <p>2 · Lists</p>
+  </section>
+
+  <!-- 3. Streak -->
+  <section class="frame-wrap" aria-labelledby="streak-h">
+    <div class="mk mk-phone"><div class="mk-screen">
+      <div class="screen" id="streak">
+        <div class="mk-status" aria-hidden="true"><span>9:41</span><span>5G</span></div>
+        <div class="scroller">
+          <div class="big-title"><div><h2 id="streak-h">Streak</h2><small>Days in a row with today done</small></div></div>
+          <div class="streak-hero">
+            <div class="big"><span class="digits" id="streak-num">12</span><small>days</small></div>
+            <p id="streak-note" role="status">4 left today to keep it going.</p>
+            <div class="week" aria-label="This week">
+              <div class="day is-on"><span><i class="ph-bold ph-check" aria-hidden="true"></i></span>M</div>
+              <div class="day is-on"><span><i class="ph-bold ph-check" aria-hidden="true"></i></span>T</div>
+              <div class="day is-on"><span><i class="ph-bold ph-check" aria-hidden="true"></i></span>W</div>
+              <div class="day is-on"><span><i class="ph-bold ph-check" aria-hidden="true"></i></span>T</div>
+              <div class="day is-on"><span><i class="ph-bold ph-check" aria-hidden="true"></i></span>F</div>
+              <div class="day is-today" id="day-today"><span><i class="ph-bold ph-check" aria-hidden="true"></i></span>S</div>
+              <div class="day"><span></span>S</div>
+            </div>
+          </div>
+          <div class="card l-lilac">
+            <b>Fortnight badge</b>
+            <p>Keep going for 15 days in a row. <span id="badge-left">3 days to go</span></p>
+            <div class="bar" role="presentation"><span id="badge-bar"></span></div>
+          </div>
+          <div class="card l-mint">
+            <div class="switch-row"><span>Pause my streak<small>Holidays and sick days.</small></span><button class="switch" id="pause" type="button" role="switch" aria-checked="false" aria-label="Pause my streak"></button></div>
+          </div>
+        </div>
+        <nav class="tabbar" aria-label="Sundial">
+          <a href="#today-h"><i class="ph-bold ph-sun" aria-hidden="true"></i>Today</a>
+          <a href="#lists-h"><i class="ph-bold ph-squares-four" aria-hidden="true"></i>Lists</a>
+          <a href="#streak-h" aria-current="page"><i class="ph-fill ph-flame" aria-hidden="true"></i>Streak</a>
+          <a href="#focus-h"><i class="ph-bold ph-timer" aria-hidden="true"></i>Focus</a>
+        </nav>
+      </div>
+    </div></div>
+    <p>3 · Streak</p>
+  </section>
+
+  <!-- 4. Focus -->
+  <section class="frame-wrap" aria-labelledby="focus-h">
+    <div class="mk mk-phone"><div class="mk-screen">
+      <div class="screen" id="focus">
+        <div class="mk-status" aria-hidden="true"><span>9:41</span><span>5G</span></div>
+        <div class="scroller">
+          <div class="big-title"><div><h2 id="focus-h">Focus</h2><small>One task, no notifications</small></div></div>
+          <div class="focus">
+            <div class="seg" id="lengths" role="radiogroup" aria-label="Session length">
+              <button type="button" role="radio" aria-checked="false" data-min="15">15</button>
+              <button type="button" role="radio" aria-checked="true" data-min="25">25</button>
+              <button type="button" role="radio" aria-checked="false" data-min="45">45</button>
+            </div>
+            <div class="timer" id="timer" role="progressbar" aria-label="Focus session" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <span class="digits" id="time">25:00</span>
+              <p id="timer-note">Ready</p>
+            </div>
+            <span class="on-task l-sky"><i class="ph-bold ph-briefcase" aria-hidden="true"></i><span>Draft the grant reply</span></span>
+            <button class="play" id="play" type="button" aria-pressed="false" aria-label="Start focus timer"><span class="swap"><i class="ph-fill ph-play" aria-hidden="true"></i></span></button>
+          </div>
+        </div>
+        <nav class="tabbar" aria-label="Sundial">
+          <a href="#today-h"><i class="ph-bold ph-sun" aria-hidden="true"></i>Today</a>
+          <a href="#lists-h"><i class="ph-bold ph-squares-four" aria-hidden="true"></i>Lists</a>
+          <a href="#streak-h"><i class="ph-bold ph-flame" aria-hidden="true"></i>Streak</a>
+          <a href="#focus-h" aria-current="page"><i class="ph-fill ph-timer" aria-hidden="true"></i>Focus</a>
+        </nav>
+      </div>
+    </div></div>
+    <p>4 · Focus</p>
+  </section>
+
+</main>
+</body>
+</html>

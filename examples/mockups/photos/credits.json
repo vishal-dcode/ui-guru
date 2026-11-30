@@ -1,0 +1,26 @@
+[
+  {
+    "file": "road-1.webp",
+    "query": "mountain road landscape",
+    "provider": "openverse",
+    "alt": "Rural Road",
+    "width": 4288,
+    "height": 2848,
+    "credit": "\"Rural Road\" by Marcin Milewski (stocksnap)",
+    "source": "https://stocksnap.io/photo/rural-road-W11Y1VS4CT",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "file": "fluid-1.webp",
+    "query": "fluid abstract art colorful",
+    "provider": "openverse",
+    "alt": "Abstract Waves",
+    "width": 3000,
+    "height": 2000,
+    "credit": "\"Abstract Waves\" by HD Wallpapers (stocksnap)",
+    "source": "https://stocksnap.io/photo/abstract-waves-XYBLVEGDJM",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+]

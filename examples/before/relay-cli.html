@@ -1,0 +1,61 @@
+<!doctype html>
+<!-- Baseline for the README comparison: the same brief and copy as examples/relay-cli,
+     built the generic way (no UI Guru). It is meant to look generic. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relay - Preview Environments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', sans-serif; color: #e5e7eb; background: #0b0b1a; }
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 22px 64px; border-bottom: 1px solid rgba(139,92,246,.25); }
+  .logo { font-weight: 800; font-size: 22px; }
+  .logo span { color: #a78bfa; }
+  nav ul { display: flex; gap: 32px; list-style: none; font-size: 15px; color: #9ca3af; }
+  .btn { display: inline-block; padding: 13px 28px; border-radius: 12px; font-weight: 600; font-size: 15px; text-decoration: none; }
+  .btn-primary { background: linear-gradient(90deg,#8b5cf6,#3b82f6); color: #fff; box-shadow: 0 0 32px rgba(139,92,246,.6); }
+  .btn-ghost { color: #e5e7eb; border: 1px solid rgba(255,255,255,.2); }
+  .hero { position: relative; text-align: center; padding: 100px 24px 60px; overflow: hidden; }
+  .blob { position: absolute; width: 700px; height: 700px; border-radius: 50%; background: radial-gradient(circle,#7c3aed 0%,#2563eb 40%,transparent 70%); filter: blur(80px); opacity: .55; left: 50%; top: -260px; transform: translateX(-50%); }
+  .hero > *:not(.blob) { position: relative; }
+  .badge { display: inline-block; padding: 7px 16px; border-radius: 999px; background: rgba(139,92,246,.15); border: 1px solid rgba(139,92,246,.5); color: #c4b5fd; font-size: 13px; font-weight: 600; margin-bottom: 26px; }
+  h1 { font-size: 66px; font-weight: 800; line-height: 1.05; letter-spacing: -1.5px; max-width: 900px; margin: 0 auto 22px; }
+  h1 span { background: linear-gradient(90deg,#c084fc,#60a5fa,#34d399); -webkit-background-clip: text; color: transparent; }
+  .hero p { font-size: 19px; color: #9ca3af; max-width: 640px; margin: 0 auto 38px; line-height: 1.6; }
+  .actions { display: flex; gap: 16px; justify-content: center; }
+  .trust { margin-top: 44px; color: #6b7280; font-size: 14px; }
+  .trust b { color: #c4b5fd; }
+  .cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; padding: 40px 64px 80px; }
+  .card { padding: 32px; border-radius: 20px; background: rgba(255,255,255,.04); border: 1px solid rgba(139,92,246,.35); box-shadow: 0 0 40px rgba(139,92,246,.15), inset 0 0 20px rgba(139,92,246,.06); backdrop-filter: blur(12px); }
+  .card .ic { font-size: 30px; margin-bottom: 18px; }
+  .card h3 { font-size: 20px; margin-bottom: 10px; }
+  .card p { color: #9ca3af; font-size: 15px; line-height: 1.6; }
+</style>
+</head>
+<body>
+  <nav>
+    <div class="logo">⚡ Re<span>lay</span></div>
+    <ul><li>Features</li><li>Pricing</li><li>Docs</li><li>Blog</li></ul>
+    <a class="btn btn-primary" href="#">Get Started</a>
+  </nav>
+  <header class="hero">
+    <div class="blob"></div>
+    <div class="badge">🚀 Introducing Relay 2.0 — Now with AI</div>
+    <h1>Supercharge Your Workflow With <span>Next-Gen Previews</span></h1>
+    <p>Relay builds each branch with its own database and URL, posts the link on the pull request, and removes everything when it merges.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#">Start Free Trial →</a>
+      <a class="btn btn-ghost" href="#">Book a Demo</a>
+    </div>
+    <div class="trust">Trusted by <b>10,000+</b> developers worldwide ⭐⭐⭐⭐⭐</div>
+  </header>
+  <div class="cards">
+    <div class="card"><div class="ic">🌿</div><h3>Seamless Branching</h3><p>Relay sees the pull request open and reads the config for the services, the seed data and the build command.</p></div>
+    <div class="card"><div class="ic">🔒</div><h3>Blazing-Fast Isolation</h3><p>Each preview gets its own containers and a database copied from a snapshot of main.</p></div>
+    <div class="card"><div class="ic">✨</div><h3>Effortless Cleanup</h3><p>When the branch merges or closes, the environment and its data are deleted.</p></div>
+  </div>
+</body>
+</html>

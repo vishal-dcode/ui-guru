@@ -1,0 +1,244 @@
+/* ==========================================================================
+   UI Guru mockups/devices.css
+   Original CSS device frames. No device photos or vendor artwork.
+   Every frame: hairline edge, a bezel, --shadow-float (it floats), and a .mk-screen slot that
+   clips content with a concentric radius (inner = outer - bezel).
+   Rules and compositions: references/mockups.md. Preview: devices.html.
+   ========================================================================== */
+
+.mk {
+  --mk-bezel-color: color-mix(in oklch, var(--ink, #111) 92%, var(--ground, #fff));
+  --mk-edge: color-mix(in oklch, var(--ink, #111) 14%, transparent);
+  position: relative;
+  box-shadow: var(--shadow-float, 0 16px 32px -8px rgb(0 0 0 / 0.18));
+}
+.mk-screen {
+  position: relative;
+  overflow: clip;
+  background: var(--ground, #fff);
+  isolation: isolate;
+}
+.mk-screen > img, .mk-screen > video { inline-size: 100%; block-size: 100%; object-fit: cover; object-position: 50% 0; }
+
+/* ---------- Browser ---------- */
+.mk-browser {
+  --mk-r: 12px;
+  border-radius: var(--mk-r);
+  border: 1px solid var(--mk-edge);
+  background: var(--ground-2, #f4f4f2);
+  overflow: clip;
+}
+.mk-browser > .mk-bar {
+  height: 40px;
+  display: grid;
+  grid-template-columns: 72px 1fr 72px;
+  align-items: center;
+  padding-inline: 14px;
+  border-bottom: 1px solid var(--mk-edge);
+}
+.mk-dots { display: flex; gap: 8px; }
+.mk-dots > i { inline-size: 10px; aspect-ratio: 1; border-radius: 50%; background: color-mix(in oklch, var(--ink, #111) 16%, #0000); }
+.mk-playful .mk-dots > i:nth-child(1) { background: oklch(0.7 0.18 25); }
+.mk-playful .mk-dots > i:nth-child(2) { background: oklch(0.82 0.15 85); }
+.mk-playful .mk-dots > i:nth-child(3) { background: oklch(0.74 0.16 150); }
+.mk-url {
+  justify-self: center;
+  width: min(100%, 360px);
+  height: 24px;
+  border-radius: 999px;
+  background: var(--ground, #fff);
+  border: 1px solid var(--mk-edge);
+  font: 500 11px/22px var(--font-mono, monospace);
+  color: var(--ink-3, #888);
+  text-align: center;
+  padding-inline: 12px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.mk-browser > .mk-screen { aspect-ratio: var(--mk-ratio, 16 / 10); }
+
+/* ---------- Desktop app window ---------- */
+.mk-window {
+  --mk-r: 12px;
+  border-radius: var(--mk-r);
+  border: 1px solid var(--mk-edge);
+  background: var(--ground, #fff);
+  overflow: clip;
+}
+.mk-window > .mk-bar {
+  height: 36px;
+  display: grid;
+  grid-template-columns: 72px 1fr 72px;
+  align-items: center;
+  padding-inline: 12px;
+  background: var(--ground-2, #f4f4f2);
+  border-bottom: 1px solid var(--mk-edge);
+  font: 500 12px/1 var(--font-text, sans-serif);
+  color: var(--ink-2, #555);
+}
+.mk-window > .mk-bar > .mk-title { justify-self: center; }
+.mk-window > .mk-screen { aspect-ratio: var(--mk-ratio, 16 / 10); display: grid; grid-template-columns: var(--mk-sidebar, 0) 1fr; }
+.mk-window > .mk-screen > :only-child { grid-column: 1 / -1; }   /* no sidebar: the content takes the full width */
+
+/* ---------- Phone ---------- */
+.mk-phone {
+  --mk-w: 300px;
+  --mk-r: 46px;
+  --mk-bezel: 10px;
+  width: var(--mk-w);
+  aspect-ratio: 9 / 19.5;
+  padding: var(--mk-bezel);
+  border-radius: var(--mk-r);
+  background: var(--mk-bezel-color);
+  border: 1px solid color-mix(in oklch, var(--ink, #111) 40%, transparent);
+}
+.mk-phone > .mk-screen {
+  height: 100%;
+  border-radius: calc(var(--mk-r) - var(--mk-bezel));
+  container-type: inline-size;             /* size phone UI with cqi so it fits any frame width */
+}
+.mk-phone > .mk-screen::before {           /* status pill */
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  translate: -50% 0;
+  width: 30%;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--mk-bezel-color);
+  z-index: 10;
+}
+.mk-phone .mk-status {
+  height: 46px;
+  display: flex;
+  padding: 6px 24px 0;
+  align-items: center;
+  justify-content: space-between;
+  font: 600 13px/1 var(--font-text, sans-serif);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Tablet ---------- */
+.mk-tablet {
+  --mk-w: 560px;
+  --mk-r: 30px;
+  --mk-bezel: 14px;
+  width: var(--mk-w);
+  aspect-ratio: 4 / 3;
+  padding: var(--mk-bezel);
+  border-radius: var(--mk-r);
+  background: var(--mk-bezel-color);
+  border: 1px solid color-mix(in oklch, var(--ink, #111) 40%, transparent);
+}
+.mk-tablet > .mk-screen { height: 100%; border-radius: calc(var(--mk-r) - var(--mk-bezel)); }
+
+/* ---------- Laptop ---------- */
+.mk-laptop {
+  --mk-w: 880px;
+  width: var(--mk-w);
+  box-shadow: none;
+}
+.mk-laptop > .mk-lid {
+  --mk-r: 18px;
+  --mk-bezel: 12px;
+  padding: var(--mk-bezel) var(--mk-bezel) calc(var(--mk-bezel) + 8px);
+  border-radius: var(--mk-r) var(--mk-r) 6px 6px;
+  background: var(--mk-bezel-color);
+  border: 1px solid color-mix(in oklch, var(--ink, #111) 40%, transparent);
+  box-shadow: var(--shadow-float, 0 16px 32px -8px rgb(0 0 0 / 0.18));
+}
+.mk-laptop > .mk-lid > .mk-screen {
+  aspect-ratio: 16 / 10;
+  border-radius: calc(var(--mk-r) - var(--mk-bezel)) calc(var(--mk-r) - var(--mk-bezel)) 2px 2px;
+}
+.mk-laptop > .mk-base {
+  position: relative;
+  width: 116%;
+  margin-left: -8%;
+  height: 16px;
+  border-radius: 2px 2px 14px 14px;
+  background: linear-gradient(180deg, color-mix(in oklch, var(--ink, #111) 22%, var(--ground, #fff)), color-mix(in oklch, var(--ink, #111) 38%, var(--ground, #fff)));
+  border: 1px solid var(--mk-edge);
+  box-shadow: 0 18px 30px -14px rgb(0 0 0 / 0.35);
+}
+.mk-laptop > .mk-base::before {           /* finger notch */
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+  width: 16%;
+  height: 6px;
+  border-radius: 0 0 8px 8px;
+  background: color-mix(in oklch, var(--ink, #111) 45%, var(--ground, #fff));
+}
+
+/* ---------- Floating card fragment ---------- */
+.mk-card {
+  border-radius: var(--r-lg, 16px);
+  border: 1px solid var(--mk-edge);
+  background: var(--ground, #fff);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-pop, 0 24px 48px -12px rgb(0 0 0 / 0.22));
+}
+
+/* ---------- Terminal ---------- */
+.mk-terminal {
+  --mk-r: 12px;
+  border-radius: var(--mk-r);
+  background: oklch(0.16 0.006 260);
+  color: oklch(0.92 0.005 260);
+  border: 1px solid oklch(1 0 0 / 0.1);
+  overflow: clip;
+  font: 400 13px/1.7 var(--font-mono, monospace);
+}
+.mk-terminal > .mk-bar {
+  height: 34px;
+  padding-inline: 14px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  border-bottom: 1px solid oklch(1 0 0 / 0.08);
+}
+.mk-terminal > .mk-bar .mk-dots > i { background: oklch(1 0 0 / 0.18); }
+.mk-terminal > .mk-screen { background: transparent; padding: 16px 18px; }
+.mk-terminal .mk-prompt { color: oklch(0.65 0.01 260); user-select: none; }
+.mk-terminal .mk-ok { color: oklch(0.78 0.15 155); }
+
+/* ---------- Compositions ---------- */
+.mk-stage {                                /* parent for perspective compositions */
+  perspective: 2000px;
+  position: relative;
+}
+.mk-tilted { transform: rotateX(10deg); transform-origin: 50% 0%; }
+.mk-duo {                                  /* laptop + phone */
+  position: relative;
+  width: fit-content;
+  margin-inline: auto;
+}
+.mk-duo > .mk-phone {
+  --mk-w: clamp(150px, 26%, 260px);
+  position: absolute;
+  right: -6%;
+  bottom: -6%;
+}
+.mk-cascade { display: grid; }
+.mk-cascade > * { grid-area: 1 / 1; }
+.mk-cascade > :nth-child(1) { translate: 0 0; filter: brightness(0.94); opacity: 0.75; }
+.mk-cascade > :nth-child(2) { translate: 40px 32px; filter: brightness(0.97); opacity: 0.9; }
+.mk-cascade > :nth-child(3) { translate: 80px 64px; }
+.mk-row { display: flex; gap: 24px; align-items: end; justify-content: center; }
+.mk-row > .mk-phone:nth-child(2) { translate: 0 -24px; }
+.mk-iso { transform-style: preserve-3d; transform: rotateX(55deg) rotateZ(-45deg); }
+.mk-iso > * + * { transform: translateZ(calc(var(--layer, 1) * 40px)); }
+.mk-fade-bottom { mask-image: linear-gradient(to bottom, #000 60%, transparent); }
+
+/* Phones on small screens: swap compositions for the single frame */
+@media (max-width: 640px) {
+  .mk-duo > .mk-laptop { display: none; }
+  .mk-duo > .mk-phone { position: static; --mk-w: 260px; }
+  .mk-laptop { --mk-w: 100%; }
+  .mk-tablet { --mk-w: 100%; }
+}
