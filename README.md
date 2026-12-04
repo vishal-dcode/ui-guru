@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="#previews">Previews</a> · <a href="#install">Install</a> · <a href="#use">Use it</a> · <a href="#what-the-checks-catch">Checks</a> · <a href="#same-brief-before-and-after">Examples</a> · <a href="#sponsors">Sponsors</a> · <a href="#faq">FAQ</a>
+  <a href="#previews">Previews</a> · <a href="#install">Install</a> · <a href="#use">Use it</a> · <a href="#what-the-checks-catch">Checks</a> · <a href="#same-brief-before-and-after">Examples</a> · <a href="#sponsor">Sponsors</a> · <a href="#faq">FAQ</a>
 </p>
 
 <p align="center">
@@ -33,6 +33,10 @@ generic AI patterns, contrast failures and off-system values before it reports b
 
 ---
 
+## Sponsor
+
+<a href="https://autoshelf.site" target="_blank" rel="noopener"><img src="assets/readme/sponsor-shelf.webp" alt="Shelf sponsor: autoshelf.site" title="Shelf sponsor" width="240"></a>
+
 ## Previews
 
 Component sheets built with the skill, moving the way it tells an agent to move things: travelling
@@ -43,13 +47,6 @@ indicators, label morphs, rolling digits, drag and drop.
 
 <p align="center">
   <img src="assets/readme/cover.webp" alt="UI Guru: sites, apps and components built by a coding agent with the skill" width="100%">
-</p>
-
-## Sponsors
-
-<p align="center">
-  <a href="https://autoshelf.site"><img src="assets/readme/sponsor-shelf.webp" alt="Shelf, a tab manager for your browser" width="240"></a><br>
-  <sub><a href="https://autoshelf.site">autoshelf.site</a></sub>
 </p>
 
 ## What it kills

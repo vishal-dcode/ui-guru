@@ -4,7 +4,7 @@ description: Award-level website and web-app UI in any style, from Swiss minimal
 license: MIT. See LICENSE.txt in this folder.
 metadata:
   author: vishal-dcode
-  version: 1.3.0
+  version: 1.3.1
 hooks:
   Stop:
     - hooks:

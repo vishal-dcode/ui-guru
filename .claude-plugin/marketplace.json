@@ -3,7 +3,7 @@
   "owner": { "name": "vishal-dcode", "url": "https://github.com/vishal-dcode" },
   "metadata": {
     "description": "The anti-slop UI/UX skill for AI coding agents: award-level websites, dashboards and app screens in 16 styles, with built-in lint, contrast and design checks.",
-    "version": "1.3.0",
+    "version": "1.3.1",
     "repository": "https://github.com/vishal-dcode/ui-guru"
   },
   "plugins": [

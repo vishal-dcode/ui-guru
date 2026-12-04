@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.1 (2026-12-05)
+
+- README: the Shelf sponsor moves above the previews, left-aligned, as a linked logo with no URL line.
+
 ## 1.3.0 (2026-12-05)
 
 Found by building six fresh test pages (SaaS landing, ops dashboard, store, AI chat, pricing, docs) and
