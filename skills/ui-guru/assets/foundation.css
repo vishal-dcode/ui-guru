@@ -138,6 +138,11 @@ img, video { height: auto; }
 input, button, textarea, select { font: inherit; color: inherit; letter-spacing: inherit; }
 button { cursor: pointer; background: none; border: 0; padding: 0; touch-action: manipulation; }
 button:disabled, [aria-disabled="true"] { cursor: not-allowed; }
+/* Every button answers the press: a small scale-down, zero specificity so any rule can replace it. */
+:where(button, [role="button"], .btn):where(:active):not(:disabled, [aria-disabled="true"]) { transform: scale(0.97); }
+/* Edge fades: a scrolling row or list dissolves at its cut-off, so "more" reads as more, not as a clipped box. */
+.fade-x { mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); }
+.fade-y { mask-image: linear-gradient(180deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); }
 :where(a) { text-decoration: none; color: inherit; }
 p, li, figcaption, blockquote { text-wrap: pretty; overflow-wrap: break-word; }
 h1, h2, h3, h4, h5, h6 { text-wrap: balance; overflow-wrap: break-word; font-weight: var(--w-heading); }
@@ -145,7 +150,11 @@ h1, h2, h3, h4, h5, h6 { text-wrap: balance; overflow-wrap: break-word; font-wei
 .clamp-2, .clamp-3 { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
 .clamp-2 { -webkit-line-clamp: 2; line-clamp: 2; }
 .clamp-3 { -webkit-line-clamp: 3; line-clamp: 3; }
-ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
+/* Lists: every list is a layout until it sits in prose. Bullets and the 40px indent are removed
+   (the most common cause of rows sitting off the grid and squeezing on phones). Keep role="list" on
+   lists you style so Safari still announces them. Lists inside .prose keep bullets and numbers. */
+:where(ul, ol) { list-style: none; padding: 0; }
+.prose :where(ul, ol) { list-style: revert; padding-inline-start: 1.25em; }
 table { border-collapse: collapse; }
 [hidden] { display: none !important; }
 :target { scroll-margin-top: calc(var(--header-h) + 16px); }
@@ -165,6 +174,12 @@ h2, .h2 {
   font-family: var(--font-display);
 }
 h3, .h3 { line-height: 1.25; letter-spacing: var(--track-h3); font-size: var(--t-h3); }
+/* UI headings: a heading inside a sidebar, table of contents, card header, panel or footer column is a
+   label, not a section title. h1 to h3 above are the display scale, so size these on purpose: add
+   .h-ui (14px, 600) or .h-card (16px, 600). Tracking returns to 0 below 28px (see typography.md). */
+.h-ui, .h-card { font-family: var(--font-text); font-weight: 600; line-height: 1.3; letter-spacing: 0; text-wrap: balance; }
+.h-ui { font-size: var(--t-ui); }
+.h-card { font-size: 1rem; }
 .lead { max-width: 56ch; line-height: 1.5; font-size: var(--t-lead); color: var(--ink-2); }
 .muted { color: var(--ink-2); }
 .small { line-height: 1.45; font-size: var(--t-small); }

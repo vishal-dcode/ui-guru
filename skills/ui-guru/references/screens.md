@@ -66,6 +66,10 @@ it needs one, add it to the shared tokens and use it everywhere it applies.
   the empty and loading states in the build.
 - Forms in settings: label left and field right at ≥1024px (two-column settings layout), stacked below.
 - Keyboard: ⌘K command menu, shortcuts shown in menus, focus states everywhere.
+- Boards, calendars and planners: run the drag test (`interaction-patterns.md` section 12); items
+  laid out by a status, date or order the user changes move by drag, with keyboard and menu paths.
+- Toolbars, steppers and row actions: icon buttons where the icon is conventional, icon + label for
+  the page's own actions (`components.md` section 2). No boxed "Prev" / "Next" words.
 - No Lenis, no scroll reveals, motion intensity at most 2 inside the app.
 
 ## 5. Multi-screen deliverables (when the user asks for "multiple screens" or "mockups of the flow")

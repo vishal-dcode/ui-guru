@@ -1,21 +1,22 @@
 <p align="center">
-  <img src="assets/readme/cover.webp" alt="UI Guru: sites, apps and components built by a coding agent with the skill" width="100%">
+  <img src="assets/readme/banner.webp" alt="UI Guru: the anti-slop UI/UX skill for AI coding agents" width="100%">
 </p>
 
-<h1 align="center">UI Guru</h1>
-
 <p align="center">
-  <b>The anti-slop UI/UX skill for AI coding agents.</b><br>
   Websites, dashboards and app screens that look designed by a person, checked by scripts before you see them.
 </p>
 
 <p align="center">
+  <a href="#previews">Previews</a> · <a href="#install">Install</a> · <a href="#use">Use it</a> · <a href="#what-the-checks-catch">Checks</a> · <a href="#same-brief-before-and-after">Examples</a> · <a href="#sponsors">Sponsors</a> · <a href="#faq">FAQ</a>
+</p>
+
+<p align="center">
   <a href="https://skills.sh/vishal-dcode/ui-guru"><img src="https://skills.sh/b/vishal-dcode/ui-guru" alt="skills.sh"></a>
-  <img src="https://img.shields.io/badge/styles-16-111?style=flat-square" alt="16 styles">
-  <img src="https://img.shields.io/badge/references-24-111?style=flat-square" alt="24 references">
-  <img src="https://img.shields.io/badge/checks-lint%20%C2%B7%20contrast%20%C2%B7%20audit-111?style=flat-square" alt="Built-in checks">
-  <a href="https://github.com/vishal-dcode/ui-guru/actions/workflows/test.yml"><img src="https://img.shields.io/github/actions/workflow/status/vishal-dcode/ui-guru/test.yml?style=flat-square&label=tests" alt="tests"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-111?style=flat-square" alt="MIT"></a>
+  <img src="https://img.shields.io/badge/styles-16-C44728?style=flat-square&labelColor=161614" alt="16 styles">
+  <img src="https://img.shields.io/badge/references-25-C44728?style=flat-square&labelColor=161614" alt="25 references">
+  <img src="https://img.shields.io/badge/checks-lint%20%C2%B7%20contrast%20%C2%B7%20audit-C44728?style=flat-square&labelColor=161614" alt="Built-in checks">
+  <a href="https://github.com/vishal-dcode/ui-guru/actions/workflows/test.yml"><img src="https://img.shields.io/github/actions/workflow/status/vishal-dcode/ui-guru/test.yml?style=flat-square&label=tests&labelColor=161614" alt="tests"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-C44728?style=flat-square&labelColor=161614" alt="MIT"></a>
 </p>
 
 ```bash
@@ -26,23 +27,30 @@ npx skills add vishal-dcode/ui-guru
 
 **UI Guru is an open-source [Agent Skill](https://agentskills.io) that teaches AI coding agents to
 design and build website and app interfaces.** It gives the agent a design workflow, 16 visual
-styles, 24 reference guides and 6 check scripts. The agent picks a direction, builds a real design
+styles, 25 reference guides and 7 check scripts. The agent picks a direction, builds a real design
 system (colour, type scale, spacing grid, radius), writes the screens, then lints its own output for
 generic AI patterns, contrast failures and off-system values before it reports back.
 
 ---
 
-## Same brief. Before and after.
+## Previews
 
-```
-[ BEFORE ]  what a coding agent builds by default
-[ AFTER  ]  the same agent, same prompt, with UI Guru
-```
+Component sheets built with the skill, moving the way it tells an agent to move things: travelling
+indicators, label morphs, rolling digits, drag and drop.
 
-<img src="assets/readme/compare-mellow.webp" alt="Mellow: a generic purple gradient hero next to the UI Guru version with flat colour character cards" width="100%">
-<img src="assets/readme/compare-tessera.webp" alt="Tessera: a generic moodboard app next to the UI Guru dark version with a blue accent" width="100%">
-<img src="assets/readme/compare-switchyard.webp" alt="Switchyard: a generic feature-flag landing page next to the UI Guru version" width="100%">
-<img src="assets/readme/compare-relay.webp" alt="Relay CLI: a generic developer-tool landing page next to the UI Guru version" width="100%">
+<img src="assets/readme/kit-bento.gif" alt="Day widgets in motion: a day pill travels across the week, Join call morphs to Leave call, the focus timer rolls, a task completes, a message badge pops and an Up next item is dragged to the top" width="100%">
+<img src="assets/readme/kit-market.gif" alt="Print market in motion: the chart switches from week to month, a heart pops, a bid rolls from $420 to $440, Follow turns to Following, an upload finishes and the sold card and earnings update" width="100%">
+
+<p align="center">
+  <img src="assets/readme/cover.webp" alt="UI Guru: sites, apps and components built by a coding agent with the skill" width="100%">
+</p>
+
+## Sponsors
+
+<p align="center">
+  <a href="https://autoshelf.site"><img src="assets/readme/sponsor-shelf.webp" alt="Shelf, a tab manager for your browser" width="240"></a><br>
+  <sub><a href="https://autoshelf.site">autoshelf.site</a></sub>
+</p>
 
 ## What it kills
 
@@ -68,7 +76,8 @@ Every line above is a rule in the skill **and** a check one of its scripts runs.
                        grain atmosphere, bold kinetic, playful pop, luxury ...
   04  EVERY SCREEN     sites, dashboards, app flows, AI chat, mobile screens
   05  EVERY STATE      empty, loading skeleton, error, long data, 320px wide
-  06  MOTION           easing tokens, hero pointer effects, smooth scroll
+  06  MOTION           easing tokens, hero pointer effects, smooth scroll,
+                       drag and drop for boards, calendars and lists
   07  PLACEHOLDERS     local avatars, credited photos, device mockups
   08  CHECKS           ui_lint, copy_lint, contrast, design_audit, screenshots
   09  SECOND LOOK      re-scans every page and refines colour, type, radius,
@@ -79,19 +88,32 @@ Every line above is a rule in the skill **and** a check one of its scripts runs.
 
 | Script | What it flags |
 |---|---|
-| `ui_lint.py` | gradient text, glow blobs, emoji icons, mixed icon sets, eyebrow labels above headings, hover-only actions, missing focus styles |
+| `ui_lint.py` | gradient text, glow blobs, emoji icons, mixed icon sets, eyebrow labels above headings, hover-only actions, missing focus styles, icon buttons with no name, "Prev / Next" text steppers, boards and calendars nothing can be dragged on |
 | `copy_lint.py` | stock AI phrases ("unlock", "seamless", "in today's world"), shouty caps, filler CTAs |
 | `contrast.py` | colour token pairs below WCAG AA: 4.5:1 for all text, 3:1 for accent UI boundaries |
 | `design_audit.py` | more than 3 font families, 8 font sizes, 5 radius values or 4 hues; spacing off the 4px grid; a weak accent |
+| `layout_probe.py` | measures the rendered page at 1440 and 390: a page that scrolls sideways fails; squeezed columns, tables hiding their key columns, tight small text and oversized sidebar headings warn |
 | `snap.py` | screenshots at 1440px and 390px wide, so the agent looks at what it built |
 | `check.py` | runs all of the above as a stop hook and reports what it could not check |
 
 Python 3.9+ and the standard library only. No account, API key or network call.
 
-## Component kits
+## Built with UI Guru
 
-<img src="assets/readme/kit-bento.webp" alt="Shelf day widgets: a bento sheet with an agenda, week strip, focus timer and messages" width="100%">
-<img src="assets/readme/kit-market.webp" alt="Shelf Market: a print marketplace component sheet in blue and orange" width="100%">
+Same agents, same prompts. Everything below came out of a coding agent with the skill installed,
+first against what it builds without it, then as whole apps, device mockups and a full site.
+
+## Same brief. Before and after.
+
+```
+[ BEFORE ]  what a coding agent builds by default
+[ AFTER  ]  the same agent, same prompt, with UI Guru
+```
+
+<img src="assets/readme/compare-mellow.webp" alt="Mellow: a generic purple gradient hero next to the UI Guru version with flat colour character cards" width="100%">
+<img src="assets/readme/compare-tessera.webp" alt="Tessera: a generic moodboard app next to the UI Guru dark version with a blue accent" width="100%">
+<img src="assets/readme/compare-switchyard.webp" alt="Switchyard: a generic feature-flag landing page next to the UI Guru version" width="100%">
+<img src="assets/readme/compare-relay.webp" alt="Relay CLI: a generic developer-tool landing page next to the UI Guru version" width="100%">
 
 ## Apps and multi-screen flows
 
@@ -194,13 +216,14 @@ the stack your project already uses.
 ui-guru/
   skills/ui-guru/       the skill that gets installed
     SKILL.md            workflow and house rules
-    references/         24 guides (typography, colour, layout, components, motion, hero,
+    references/         25 guides (typography, colour, layout, components, motion, hero,
                         placeholders, mockups, screens, copy, icons, quality, refine pass,
                         anti-patterns, checklist ...) and 16 style files
     assets/             foundation.css, motion, skeletons, loaders, interactions,
-                        9 hero pointer effects, device mockup frames, component sheets
+                        drag and drop (drag.js), 9 hero pointer effects, device mockup
+                        frames, component sheets
     scripts/            ui_lint.py, copy_lint.py, contrast.py, design_audit.py,
-                        check.py, snap.py, avatars.mjs, photos.mjs
+                        layout_probe.py, check.py, snap.py, avatars.mjs, photos.mjs
   examples/             pages built with the skill, and the "before" versions
   tests/                unittest suite for the scripts
   .claude-plugin/       plugin and marketplace manifest

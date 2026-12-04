@@ -1,7 +1,9 @@
 # Icons
 
 One library per page, chosen for the style, drawn at one stroke weight that matches the type.
-Icons support words; they rarely replace them.
+Icons support words, and replace them only for controls with a conventional icon whose subject the
+context names (previous / next, close, more, add, refresh, view modes...). The decision rule for
+each button, icon only, icon + label or words: `components.md` section 2.
 
 ## 1. The approved libraries
 
@@ -102,7 +104,8 @@ selected state: `font-variation-settings: "FILL" 1`.
 ## 7. Accessibility
 
 - Decorative icons (next to a label): `aria-hidden="true"`.
-- Icon-only buttons: `aria-label` on the button, tooltip for sighted pointer users.
+- Icon-only buttons: `aria-label` on the button naming the action ("Previous month", not "caret
+  left"), tooltip for sighted pointer users (`components.md` section 2).
 - Status icons pair with text ("Paid", "Failed"), never colour or icon alone.
 - Icons inside links underline-free; the link text carries meaning.
 

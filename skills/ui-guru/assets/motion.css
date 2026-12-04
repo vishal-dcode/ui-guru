@@ -8,6 +8,7 @@
 :root {
   /* Interface curves: controls, menus, dialogs */
   --ease-out: cubic-bezier(0.2, 0.85, 0.3, 1);        /* default: anything that appears or answers a click */
+  --ease-strong: cubic-bezier(0.22, 1, 0.36, 1);      /* strong ease-out, 300 to 400ms: toggles, entrances, a thumb sliding to its stop */
   --ease-in-out: cubic-bezier(0.6, 0, 0.3, 1);        /* travel between two points on screen */
   --ease-sheet: cubic-bezier(0.28, 0.8, 0.12, 1);     /* drawers, bottom sheets */
   --ease-gentle: cubic-bezier(0.3, 0.65, 0.35, 1);    /* calm styles, long fades */

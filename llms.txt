@@ -1,6 +1,6 @@
 # UI Guru
 
-> UI Guru is an open-source Agent Skill (MIT) that teaches AI coding agents to design and build distinctive, accessible website and app UI, then check their own output with built-in scripts. It covers 16 visual styles, 24 reference guides and 6 check scripts, and works in any agent that reads Agent Skills (SKILL.md).
+> UI Guru is an open-source Agent Skill (MIT) that teaches AI coding agents to design and build distinctive, accessible website and app UI, then check their own output with built-in scripts. It covers 16 visual styles, 25 reference guides and 7 check scripts, and works in any agent that reads Agent Skills (SKILL.md).
 
 Install: `npx skills add vishal-dcode/ui-guru`
 

@@ -48,6 +48,11 @@ composition and typography carry most of the identity.
 - Inputs with placeholder-as-label; no focus states; outline removed.
 - Hover effects that move neighbours or change layout.
 - Tooltips on touch devices; hover-only content with no tap path.
+- Boxed words for controls that have a universal icon ("Prev", "Next", "Close", "Refresh" around a
+  month label or in a toolbar); or the reverse, mystery icons with no label or tooltip for actions
+  that have no convention.
+- A board with a column per status, or a calendar with posts in day cells, where nothing can be
+  dragged and every move means opening the item and editing a field.
 - A cookie wall covering half the page.
 
 ## Motion

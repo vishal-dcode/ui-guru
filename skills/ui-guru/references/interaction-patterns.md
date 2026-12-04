@@ -1,7 +1,8 @@
 # Interaction patterns (micro-interactions, app motion, agent states)
 
 Read this when a screen has controls that change state in place: buttons that confirm, tabs, lists
-that grow, toasts, number readouts, stacks of cards, AI replies in progress, theme switches. Hero and
+that grow, toasts, number readouts, stacks of cards, AI replies in progress, theme switches, and
+items people move by dragging (boards, calendars, ordered lists: section 12). Hero and
 page-scroll motion live in `motion.md` and `hero.md`; mobile gestures in `mobile-motion.md`.
 Ready-made CSS and JS for most patterns: `<skill>/assets/interactions.css` and
 `<skill>/assets/interactions.js` (preview in the three app examples).
@@ -142,7 +143,8 @@ Job: show where a row came from and where it went, without the layout jumping.
 - **Delete**: the content fades first (short clock), then the height closes on `--ease-in-out`. Rows
   below move up together; never one by one.
 - **Reorder** (drag or sort): rows move with FLIP on `--ease-in-out`; the dragged row lifts (scale
-  1.02, shadow because it is floating now) and the others make room on a soft spring.
+  1.02, shadow because it is floating now) and the others make room on a soft spring. When to make
+  something draggable, and the full anatomy: section 12.
 - **New item highlight**: a ground tint that fades over 1.2 to 2s, never a flashing border.
 - **Batch of rows arriving** (search results, an agent's output): cascade the first five
   (`cascade(i)`), the rest arrive together.
@@ -260,7 +262,98 @@ seconds; the log is a list; Stop is a real button with a keyboard shortcut (Esca
 Rules: celebrations scale with the size of the achievement (a saved setting gets a word, finishing
 onboarding can get a sprinkle); never block the next action; every confirmation also exists as text.
 
-## 12. Choosing a pattern (quick table)
+## 12. Drag and drop (boards, calendars, ordered lists)
+
+Job: let people move a thing to where it belongs by moving it, instead of opening it and editing a
+field. If a screen shows items laid out by a value the user changes, the layout is the editor.
+
+**The drag test.** Make items draggable when **all** of these hold:
+
+1. The item has a **status, date, order or group** that the user owns and changes often (a card's
+   column, a post's publish day, a task's priority, a file's folder, an assignee, a time slot).
+2. The screen **already lays items out by that value**: columns per status, cells per day, a list
+   whose order is the priority, folders in a sidebar.
+3. The move needs **no extra input** to be valid (or the drop can ask for it in a small popover).
+
+Signals that the test passes: a board with one column per status and a count in each header; a
+month or week grid with items in day cells; copy such as "edit status, date and notes"; a list
+with a manual "position" or "priority" field; a sidebar of folders next to a list of files.
+
+Not draggable: read-only data, a list whose order is computed (sorted by date, score or name: the
+sort control is the editor), table rows sorted by a column, items the user does not own, and moves
+with big side effects (publishing, sending, charging) unless the drop asks to confirm.
+
+| Screen | Drag what | Drop onto | The drop changes |
+|---|---|---|---|
+| Kanban / pipeline board | cards | another column, or a position inside one | status (and order) |
+| Month / week calendar | item chips or event blocks | another day cell or time slot | date (and time) |
+| Week planner, schedule | blocks; drag the bottom edge to resize | a slot | start and duration |
+| Priority list, playlist, nav editor, layers | rows by their handle | a position in the same list | order |
+| Files, notes, mail | rows | a folder or label in the sidebar | group |
+| Dashboard builder | widgets by their header | a grid position | layout |
+| Upload area | files from the desktop | the drop zone | adds files |
+
+**Anatomy (every part is required):**
+
+- **Grab affordance.** On pointer-fine devices the whole card can be dragged after a 4 to 6px move,
+  so a click still opens it; `cursor: grab` on hover, `grabbing` while held. A six-dot handle icon
+  appears on hover and focus where the card also has its own clickable parts (rows with buttons,
+  list editors). On touch, drag starts after a 250 to 400ms long press or straight away from a
+  handle; a plain swipe keeps scrolling the page.
+- **Lift.** The held item floats: shadow (it is a floating layer now, house rule 3), scale 1.02 to
+  1.03, and in fluid or playful temperaments a 1 to 2° tilt. It follows the pointer 1:1, never on a
+  curve.
+- **Slot.** The place the item will land is held open at the item's exact size: a ground-2 shape
+  with a dashed hairline in place of the card. Never a gap that collapses, never a thin line only.
+- **Make room.** Neighbours slide aside with FLIP on `--ease-in-out`, 160 to 220ms, all together.
+- **Target.** The column or day under the pointer tints its ground (accent at 5 to 8%) and its
+  hairline goes to the accent; a target that refuses the item shows `cursor: no-drop` and no slot.
+  Columns update their counts live. A day cell shows the new date in the slot or a small chip
+  ("Fri 5 Dec") so the user knows what will change before letting go.
+- **Edges.** Near the edge of a scrolling column, board or page (48 to 64px), it scrolls on its own,
+  faster the closer the pointer is.
+- **Drop.** The item glides from the pointer to the slot on `--ease-in-out` sized by `timeFor(px)`,
+  then the shadow fades. Escape, or a drop outside any target, sends it back the same way.
+- **After the drop.** Commit at once (optimistic), save in the background, show an undo toast with
+  what changed ("Moved to Review · Undo", section 4). If saving fails, the item glides back and
+  an inline error says why.
+- **Empty targets** stay a usable size (an empty column is at least one card tall), and say "Drop
+  here" only while a drag is on.
+
+**Never without the other paths** (WCAG 2.2 SC 2.5.7, Dragging Movements, asks for a way to do
+every drag with single clicks or taps):
+
+- **Keyboard:** every item is focusable; Space or Enter picks it up; arrow keys move it (up and down
+  inside a list or column, left and right across columns; in a calendar left and right move a day,
+  up and down a week); Space or Enter drops; Escape cancels and restores. Focus stays on the item.
+- **Menu:** the item's menu (the "More" button, or the detail view) has "Move to" with the columns,
+  a date picker, or "Move up / Move down / Move to top". On phones this is often the main path.
+- **Announcements:** a polite live region says what happens ("Picked up: Spring menu post. Review,
+  position 1 of 3." … "Dropped in Done, position 2 of 2." … "Move cancelled.").
+
+Temperaments: crisp (no tilt, scale 1.02, neighbours on `--ease-out` 160ms), quiet (no scale, a
+softer shadow, 240ms), fluid (tilt 1°, spring for the drop), playful (tilt 2 to 3°, a small
+overshoot when it lands). Reduced motion: no tilt or scale, neighbours and drops snap, the slot
+and target tint still show.
+
+Phone layouts: a month grid is too small to drag accurately at 390px; switch to an agenda or week
+list there, keep long-press drag for reordering, and lean on the "Move to" menu.
+
+Build it with:
+
+| Stack | Library | Licence |
+|---|---|---|
+| React / Next.js | dnd kit (`@dnd-kit/core` + `@dnd-kit/sortable`; `DragOverlay` for the lifted copy, its keyboard sensor and announcements) | MIT |
+| React, very large boards or files from the desktop | Pragmatic drag and drop (`@atlaskit/pragmatic-drag-and-drop`) | Apache 2.0 |
+| Vue / Nuxt | `vue-draggable-plus` | MIT |
+| Svelte | `svelte-dnd-action` | MIT |
+| Static HTML or vanilla JS | the kit: `<skill>/assets/drag.js` + `drag.css` (preview `assets/drag.html`) | the skill's licence |
+
+Use pointer events (all of the above do), not the HTML5 `draggable` API, for moving things inside
+the page: its drag image cannot be styled, it has no keyboard path and it behaves differently on
+touch. HTML5 drag events are right for one job only: files dropped from the desktop.
+
+## 13. Choosing a pattern (quick table)
 
 | You need to show… | Use |
 |---|---|
@@ -274,8 +367,9 @@ onboarding can get a sprinkle); never block the next action; every confirmation 
 | a theme change | circular reveal or cross-fade (8) |
 | more content inside a panel | scroll fade (9) |
 | an AI working | status line + log + composer state (10) |
+| items laid out by a status, date or order the user changes | drag and drop with keyboard and menu paths (12) |
 
-## 13. Checklist
+## 14. Checklist
 
 - One temperament for the whole product, written in the Direction Card.
 - Size changes and content changes on separate clocks; exits shorter than entrances.
@@ -283,3 +377,6 @@ onboarding can get a sprinkle); never block the next action; every confirmation 
 - Every gesture or hover reveal has a keyboard and a visible button path.
 - Every pattern has its reduced-motion fallback in the CSS, tested with the media feature emulated.
 - Live regions announce state changes that matter, never every frame.
+- Every board, calendar and manually ordered list passed the drag test (section 12): draggable
+  where it passes, with lift, slot, target tint, edge scroll, undo, and a keyboard and a "Move to"
+  menu path; not draggable where the order is computed.

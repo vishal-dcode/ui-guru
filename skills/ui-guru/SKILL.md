@@ -1,10 +1,10 @@
 ---
 name: ui-guru
-description: Award-level website and web-app UI in any style, from Swiss minimal to editorial serif, dark developer tool, glass, grain gradient, playful pop and luxury. Plans the direction, design system, screens, motion, hero hover effects, smooth scroll, skeletons, smart placeholders and device mockups, then builds and checks every detail (type, spacing, borders, easing, buttons, header, footer, selects). Use when the user asks to design, build, redesign, restyle, polish or review a website, landing page, homepage, portfolio, store, SaaS or AI product page, pricing page, dashboard, web app, AI chat or agent interface, mobile app screens, multi-screen flow, micro-interactions, UI mockup or component, or a page matching a reference screenshot, in HTML, React, Next.js, Vue, Svelte or Astro, or complains that a page looks generic, like a template, or AI-made. Not for backend-only work or native mobile code.
+description: Award-level website and web-app UI in any style, from Swiss minimal to editorial serif, dark developer tool, glass, grain gradient, playful pop and luxury. Plans the direction, design system, screens, motion, hero hover effects, smooth scroll, skeletons, smart placeholders and device mockups, then builds and checks every detail (type, spacing, borders, easing, buttons, header, footer, selects). Use when the user asks to design, build, redesign, restyle, polish or review a website, landing page, homepage, portfolio, store, SaaS or AI product page, pricing page, dashboard, web app, kanban board, calendar, AI chat or agent interface, mobile app screens, multi-screen flow, micro-interactions, drag and drop, icon buttons, UI mockup or component, or a page matching a reference screenshot, in HTML, React, Next.js, Vue, Svelte or Astro, or complains that a page looks generic, like a template, or AI-made. Not for backend-only work or native mobile code.
 license: MIT. See LICENSE.txt in this folder.
 metadata:
   author: vishal-dcode
-  version: 1.2.0
+  version: 1.3.0
 hooks:
   Stop:
     - hooks:
@@ -30,7 +30,7 @@ even where nobody looks, and motion that answers the hand. Never a template, nev
 5. `references/checklist.md`: what Step 8 checks, so you build to it from the start.
 
 Everything else (components, hero, motion, mockups, component sheets, copy, placeholders) is
-read at the step that points to it. Do not load all 24 guides up front.
+read at the step that points to it. Do not load all 25 guides up front.
 
 ## Step 0: the first question (always, before anything else)
 
@@ -119,6 +119,10 @@ Rules for each layer:
 | Icons: which library for the style, size, stroke, alignment | `references/icons.md` |
 | A trend the user names (neo-brutalism, liquid glass, dopamine...) as an accent on the style | `references/trends.md` |
 
+Two defaults in `foundation.css` to use on purpose: every list loses its bullets and indent unless it is inside `.prose` (`<ul class="rows" role="list">`), and
+`h1` to `h3` carry the display scale, so a heading inside a sidebar, table of contents, card header or footer column
+gets `class="h-ui"` or `class="h-card"`. Grid tracks are `minmax(0, 1fr)`, never a bare `1fr` (`references/layout.md` §10).
+
 One system per product, shared by every page and screen: one type scale, one spacing scale, one
 radius family, one border token, one button family, one card recipe, one icon library, one easing
 family and one motion temperament. Variety lives between products, never between pages.
@@ -135,7 +139,9 @@ shapes: never heading, subtitle, three cards on every section. Plan the hero wit
 Build each section with the components in `references/components.md`: header, nav, buttons,
 inputs, selects, tabs, cards, menus, dialogs, toasts, tables, pricing, FAQ, footer, every state
 (default, hover, focus-visible, active, disabled, loading, error, empty, success). Write the copy
-with `references/copy.md` before laying out a section. Placeholders and loading states:
+with `references/copy.md` before laying out a section. Forms, multi-step flows, lists and anything that can be
+disabled or empty: `references/ux-details.md` (one main action in one place, progress, reasons for disabled buttons,
+kept scroll position, two cues for a selected state, apart destructive actions, tap targets). Placeholders and loading states:
 `references/placeholders.md` (DiceBear avatars via `node <skill>/scripts/avatars.mjs`, image
 placeholders, animated skeletons, loaders and progress from `assets/loaders.css` +
 `assets/progress.js` (preview `assets/loaders.html`), never a "Loading..." text). Real photos:
@@ -158,6 +164,11 @@ Mockups when the page shows a product or the user asks for them: `references/moc
 tabs, stacks, undo, tickers, growing lists, AI and agent states): `references/interaction-patterns.md`
 with `<skill>/assets/interactions.css` + `interactions.js`. Phone app screens (gestures, sheets,
 streaks, success states): `references/mobile-motion.md` with `<skill>/assets/gestures.js`.
+Boards, calendars, planners and ordered lists: run the drag test in `references/interaction-patterns.md`
+section 12; where it passes, items move by drag with keyboard and "Move to" menu paths
+(`<skill>/assets/drag.js` + `drag.css`, preview `assets/drag.html`; dnd kit in React). Decide every
+button as icon only, icon + label or words with `references/components.md` section 2: steppers,
+close, more, refresh, view modes and row actions are icon buttons with an `aria-label` and a tooltip.
 
 ## Step 7: motion
 
@@ -175,7 +186,9 @@ comes from the style file (1 = almost still, 5 = expressive); never exceed it.
 Arm the finish check as soon as the first page file exists:
 `python <skill>/scripts/check.py --start index.html` (add `--root ..` when the page links to `../`
 files). From then on it runs by itself when you finish (Claude Code Stop hook): ui_lint, copy_lint,
-contrast on every token pair, screenshots at 1440 and 390 in `.ui-guru/shots`. While anything
+contrast on every token pair, `layout_probe.py` (measures the rendered page at 1440 and 390: a page that scrolls
+sideways fails; squeezed columns, tables hiding their key columns, tight small tracking and oversized sidebar
+headings warn), screenshots at 1440 and 390 in `.ui-guru/shots`. While anything
 fails, it sends the failures back and you keep working, three rounds at most. Run it by hand any
 time with `python <skill>/scripts/check.py`. If the user says to ship as it is:
 `python <skill>/scripts/check.py --done "<their words>"` and list what is open in the report.
@@ -184,6 +197,7 @@ Outside Claude Code (no hooks), run it yourself before reporting.
 1. `python <skill>/scripts/ui_lint.py <project or file>`: fix every ERROR, fix or justify each WARN.
    `python <skill>/scripts/copy_lint.py <page>`: placeholder text, greeting headlines, hype words,
    unverifiable claims, emoji badges, shouting labels. Fix every ERROR.
+   `python <skill>/scripts/layout_probe.py <page>`: fix the ERROR (the page scrolls sideways) and each WARN it prints.
 2. `python <skill>/scripts/contrast.py --pairs "<ink>:<ground>" ...` for every text and ground pair.
 3. Screenshots at 1440, 1024, 768 and 390 wide (`python <skill>/scripts/snap.py <url or file>`,
    needs Chrome or Edge; on claude.ai skip and say so). Look at every one.

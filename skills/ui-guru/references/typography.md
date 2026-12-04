@@ -177,6 +177,10 @@ Use a fluid scale with `clamp()`; desktop ratio about 1.25 to 1.333 for UI, up t
   84px, -0.045em at 120px+). Body text is never tracked. Uppercase text gets +0.04 to +0.12em,
   and uppercase is allowed only for mono labels, wordmarks and tiny navigation in luxury styles.
   Never for section eyebrows (house rule 1).
+- **Small headings get no tight tracking.** The tracking tokens in `foundation.css` are for display
+  sizes. Below about 24px (card titles, chat titles, sidebar headings, a logo wordmark) use 0 to
+  -0.01em; with a condensed serif such as Instrument Serif keep 0 to -0.01em at every size.
+  `layout_probe.py` warns on `tracking` when text under 24px is tighter than -0.02em.
 - **Line height falls as size rises** (body 1.6, h2 1.1, display 0.95).
 - Example fluid tokens:
 ```css

@@ -147,6 +147,25 @@ the outline. The ring follows the element's radius.
 - Use container queries (`@container`) for components that live in different widths.
 - Use `svh`/`dvh` for full-height heroes so mobile browser bars do not cut them.
 - Long words and URLs: `overflow-wrap: anywhere` in user content.
+- **Grid tracks are `minmax(0, 1fr)`, never a bare `1fr`.** A bare `1fr` is `minmax(auto, 1fr)`: it
+  will not shrink below its content, so one long line, a `pre` or a wide table makes the whole page
+  scroll sideways at 390px. Same for `repeat(3, 1fr)`: write `repeat(3, minmax(0, 1fr))`. Flex
+  children that hold text get `min-width: 0`. `ui_lint.py` warns on `grid-1fr`; `layout_probe.py`
+  fails the page when it is wider than the screen.
+- **Lists are layouts until they sit in prose.** `foundation.css` removes the bullets and the 40px
+  indent from every `ul` and `ol` (keep `role="list"` on the ones you style so Safari still announces
+  them). Real bulleted text goes inside `.prose`, which brings them back. Never rely on the browser
+  default list, and never leave a 40px indent in a card, sidebar or row.
+- **A row with a name, meta, badge and amount needs a phone layout.** At 480px or less, stack the
+  meta line under the name or drop it into a second row; never leave a text column under about 12
+  characters wide (the probe's `squeezed` finding: a date wrapping to eight lines).
+- **A table at 390px keeps its key columns in view.** The name, the status and the one number that
+  matters sit inside the first screen width. Either turn rows into cards (3 fields each), drop
+  low-priority columns, or scroll with a sticky first column and an edge fade and mark the box
+  `data-scroll-ok`. A table that hides more than a quarter of itself with no hint fails `hidden-cols`.
+- **Headings inside a sidebar, "on this page" list, card header or footer column are labels.**
+  `h1` to `h3` carry the display size in `foundation.css`, so give these `class="h-ui"` (14px) or
+  `class="h-card"` (16px). A 48px "On this page" in a docs sidebar is the classic miss.
 
 ## 11. Text overflow (long names, emails, URLs)
 

@@ -78,7 +78,7 @@ hairline border), **ghost** (no fill until hover), **link** (text with underline
   prefer explaining why (tooltip) over disabling silently.
 - Loading (`.ld-ring` in loaders.css): keep width fixed (the spinner takes the leading icon's place), the label
   stays or changes to a present-tense verb ("Saving"), `aria-busy="true"`; no "Loading...".
-- Icon-only buttons: square (36 or 40), `aria-label`, tooltip on hover after 400 to 600ms.
+- Icon-only buttons: see "Icon, icon + label, or words" below.
 - Arrow in CTA: a 12 to 16px arrow that moves 2px right on hover (transform). One per page section,
   not on every button.
 - Never: gradient fills, glowing shadows, two primary buttons side by side, all-caps labels in
@@ -86,6 +86,56 @@ hairline border), **ghost** (no fill until hover), **link** (text with underline
 - Two-button hero group: primary + secondary (ghost or text with arrow). Gap 8 to 12px.
 - Links in text: underline offset 0.2em, thickness 1px, underline colour at 40% → 100% on hover.
 - Magnetic buttons (pointer pulls the button 4 to 8px) only in styles with motion 4 or 5, hero only.
+
+### Icon, icon + label, or words (decide for every button)
+
+Text buttons for controls that have a universal icon make an app look unfinished ("Prev", "Next",
+"Close", "More", "Refresh" written out in boxes). Words on everything is wrong; icons on everything
+is also wrong. Decide per button:
+
+**Icon only** when both hold:
+1. The action has a **conventional icon** people read without a label: previous / next (carets or
+   chevrons), close (×), more (three dots), add (+), search, filter, refresh or sync, edit,
+   delete (in a row toolbar), copy, download, share, settings, play / pause, zoom, expand /
+   collapse, drag handle (six dots), view modes (board, list, calendar, grid).
+2. The **context names the subject**: the month label between the carets, the card the toolbar sits
+   on, the dialog the × closes, the column the + adds to.
+
+It is the right choice, not just allowed, for controls that repeat (every row and card), dense
+toolbars, steppers around a label (month, week, page, zoom level), and collapsed sidebars.
+
+**Icon + label** for actions that matter but have room: the page's own actions in its header
+(a "Sync now" that runs a job: refresh icon + label, collapsing to icon only below
+768px), view switchers with two to four views (board, list, calendar: icon + label on desktop,
+icon only on narrow screens), the sidebar nav, the toolbar's one main action ("New post" with +).
+
+**Words only**: the primary CTA, form submits ("Create account"), destructive confirmations
+("Delete 3 posts"), steps in a flow ("Continue", "Next" in a wizard where it is the main action),
+"Today" and other actions with no conventional icon, links in text. Never invent an icon metaphor
+for an action that has none: write the word.
+
+Worked example, an app header and a month calendar: "Prev / Next" become caret icon buttons
+grouped with the month label (`‹ December 2026 ›`); "Today" stays a short word in the same group;
+a "Sync now" job button becomes a refresh icon + label that spins while it runs; a three-way
+"Board / List / Calendar" switch becomes a segmented control with an icon beside each label.
+
+Rules for every icon button:
+
+- **Name the action, not the picture**: `aria-label="Previous month"`, never "caret left" or
+  "chevron". The SVG gets `aria-hidden="true"`; the button is a real `<button type="button">`.
+- **Tooltip** on hover and keyboard focus after 400 to 600ms (instant when moving between
+  neighbours), saying the same label plus its shortcut ("Previous month  ←"). Never the only place
+  the meaning lives: on touch there is no tooltip, so the icon must be conventional.
+- **Size**: square 32 (dense), 36 or 40 (default); on touch the hit area is at least 44px (extend
+  it with a pseudo-element if the visual stays 32). Icon 16 to 20px from the page's one library,
+  same weight as its other icons; `currentColor` in ink-2, ink on hover.
+- **Group** related icon buttons (‹ › around a label, a toolbar) in one hairline group or
+  segmented track with 2 to 4px between them; never a row of loose bordered squares.
+- **States**: hover ground-3, press scale 0.95 to 0.97, focus ring, disabled at 40% icon opacity
+  (and say why in the tooltip), busy (the refresh icon spins, `aria-busy="true"`), toggles with
+  `aria-pressed` and the filled icon weight when on.
+- **Keyboard**: give steppers their keys (← → for previous / next, T for today) and show them in the
+  tooltip.
 
 ## 3. Inputs, textarea, labels
 
@@ -203,8 +253,11 @@ hairline border), **ghost** (no fill until hover), **link** (text with underline
 - Sort indicator next to the header label; filter chips above; column visibility menu.
 - Empty: an Empty state (icon or small illustration, one-line explanation, one action).
 - Loading: skeleton rows with the final column widths (never a spinner over the table).
-- Mobile: becomes a list of cards with the 3 most important fields, or scrolls horizontally with a
-  sticky first column and an edge fade.
+- Mobile (390px): becomes a list of cards with the 3 most important fields, or scrolls horizontally with a
+  sticky first column and an edge fade. The status and the key number must be visible without
+  scrolling; a wrapper that hides over 25% of the table fails `layout_probe.py` unless it is marked
+  `data-scroll-ok` on purpose. Comparison tables (pricing) keep the feature column sticky and snap
+  to one plan column per swipe, or become one card per plan.
 - Long lists (500+ rows): virtualize (react-virtuoso / TanStack Virtual).
 
 ## 11. Badges, tags, avatars
@@ -261,8 +314,12 @@ hairline border), **ghost** (no fill until hover), **link** (text with underline
 
 ## 16. Pagination, breadcrumbs, steppers
 
-- Pagination: previous/next buttons with labels + page numbers (ellipsis for long ranges), current
-  page with a ground-2 fill; or "Load more" / infinite scroll with a skeleton row for feeds.
+- Pagination: previous/next as caret icon buttons (`aria-label="Previous page"`, section 2) around
+  the page numbers (ellipsis for long ranges), current page with a ground-2 fill; words ("Older
+  posts", "Newer posts") only on reading pages where the label carries meaning; or "Load more" /
+  infinite scroll with a skeleton row for feeds.
+- Date steppers (calendars, reports, timelines): `‹ label ›` with caret icon buttons, a "Today"
+  word in the same group, ← → and T as shortcuts.
 - Breadcrumbs: 13px ink-2, separators "/" or a chevron icon in ink-3, the current page in ink and not
   a link; collapse the middle on mobile.
 - Stepper: numbered circles 24px connected by a hairline; done = check, current = accent ring.
@@ -293,7 +350,8 @@ hairline border), **ghost** (no fill until hover), **link** (text with underline
   when dialogs lock scroll.
 - Hidden scrollbars only on horizontal rails that have visible edge fades and arrow buttons.
 - Selection: `::selection { background: color-mix(in oklch, var(--accent) 24%, transparent); }`.
-- Cursor: pointer on links and buttons only; `cursor: grab/grabbing` on draggable items; custom
+- Cursor: pointer on links and buttons only; `cursor: grab/grabbing` on draggable items
+  (`interaction-patterns.md` section 12); custom
   cursors only in expressive styles (motion 4 to 5), never hiding the system cursor on text.
 - Focus: see layout.md section 9. Test the whole page with the Tab key.
 - `-webkit-tap-highlight-color: transparent` and give touch feedback with `:active` styles instead.

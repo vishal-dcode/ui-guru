@@ -35,11 +35,26 @@ pass, fixed, or open (with a reason for the report).
 ## Components
 - [ ] Header: correct height, sticky blur + hairline after scroll, mobile menu with focus trap.
 - [ ] Buttons: one family; hover (pointer only), press scale 0.97, focus ring, disabled, loading with fixed width.
+- [ ] Every button decided as icon only, icon + label or words (`components.md` section 2): steppers, close,
+      more, add, refresh, view modes and row actions are icon buttons; no boxed "Prev" / "Next" / "×" words.
+- [ ] Icon-only buttons: `aria-label` names the action, tooltip on hover and focus, 44px touch target,
+      grouped in one hairline group, one icon library and weight (`ui_lint.py` icon-button-name clean).
 - [ ] Inputs and selects: labels, help/error text, focus, autofill styled, 16px on mobile.
 - [ ] Select/menu popups: origin-aware, keyboard complete, `data-lenis-prevent` or nested scroll handled.
 - [ ] Tabs/indicators glide with ease-in-out; closable tabs keep the close target stable.
 - [ ] Footer: link columns that exist, legal row with the current year, theme toggle if dark mode.
 - [ ] Selection colour, scrollbars on inner areas, `scrollbar-gutter: stable`.
+
+## Direct manipulation
+- [ ] Every board, calendar, planner and manually ordered list passed the drag test
+      (`interaction-patterns.md` section 12): draggable where items sit by a status, date or order the
+      user changes; not draggable where the order is computed.
+- [ ] Each drag has lift, a slot at the item's size, target tint, edge auto-scroll, a drop that glides,
+      Escape to cancel and an undo toast.
+- [ ] Each drag also works by keyboard (pick up, arrows, drop, Escape) and by a "Move to" menu, with
+      announcements; on touch it starts on a long press or a handle and the page still scrolls.
+- [ ] Other in-place patterns (morphs, stacks, undo, tickers, agent states) walked against
+      `interaction-patterns.md` section 14.
 
 ## Placeholders and states
 - [ ] No "Loading..." text; skeletons match final geometry, delayed 150 to 200ms, static under reduced motion.
@@ -65,9 +80,19 @@ pass, fixed, or open (with a reason for the report).
 - [ ] No invented numbers, logos, quotes, awards or names presented as real.
 - [ ] Microcopy written: errors, empty states, confirmations, 404.
 
+## Flows and details (`ux-details.md`)
+- [ ] The main action is in the same place on every step; a flow over two steps shows "Step n of N" and a `<progress>`.
+- [ ] Every disabled control says why; errors say how to fix and are tied to the field with `aria-describedby`.
+- [ ] A selected option has two cues (not colour alone); destructive actions sit apart and name what they delete.
+- [ ] Back, reload and return-from-detail keep scroll position and filters; reading text is 45 to 75 characters wide.
+- [ ] Small icon buttons have a 44px hit area; the common action is large, the risky one small and apart.
+
 ## Quality
 - [ ] Keyboard pass through the whole page; skip link; focus visible everywhere.
 - [ ] 44px touch targets; works at 320px; no horizontal scroll.
+- [ ] `layout_probe.py` is clean at 390 and 1440: no sideways overflow (grid tracks are `minmax(0, 1fr)`), no
+      table hiding its key columns, no column squeezed under 12 characters, no display-size heading in a sidebar.
+- [ ] No list sits indented by the browser default (40px) outside `.prose`; rows align to the grid at 390px.
 - [ ] Video with speech has captions, audio has a transcript, nothing plays sound on load, moving media can be paused.
 - [ ] Easy to understand: plain words, one main task per screen, predictable nav, errors that say how to fix them, no time limits.
 - [ ] Images sized (no CLS), hero image prioritised, others lazy.

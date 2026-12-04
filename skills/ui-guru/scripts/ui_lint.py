@@ -103,6 +103,8 @@ class Linter:
         self.icon_libs: dict[str, str] = {}
         self.uses_motion_lib = False
         self.has_js_reduced = False
+        self.board_hint: tuple[str, int, str] | None = None
+        self.has_drag = False
         self.files = 0
 
     def add(self, level: str, rule: str, path: Path, line: int, msg: str) -> None:
@@ -162,6 +164,7 @@ class Linter:
         if "prefers-reduced-motion" in css:
             self.has_reduced_motion = True
         shadow_count = 0
+        menu_scale_line = 0
         for sel, body, stack, off in self.css_rules(css):
             line = self.line_of(full, base_offset + off)
             sel_l = sel.lower()
@@ -189,6 +192,26 @@ class Linter:
                     self.add("WARN", "ellipsis-incomplete", path, line,
                              f"text-overflow in `{sel[:60]}` needs overflow: hidden + white-space: nowrap "
                              "(and min-width: 0 on flex children): use .truncate (references/layout.md §11)")
+            # a bare `1fr` track can grow past the viewport (min-width: auto): the grid blow-out
+            for gm in re.finditer(r"grid-template-columns\s*:\s*([^;]+)", body_l):
+                val = re.sub(r"minmax\([^()]*\)", "", gm.group(1))
+                if re.search(r"(?<![\w.-])\d*\.?\d+fr\b", val):
+                    self.add("WARN", "grid-1fr", path, line,
+                             f"bare `fr` track in `{sel[:60]}`: write minmax(0, 1fr) so long text, code or a wide "
+                             "table cannot push the page wider than the screen (references/layout.md §11)")
+            # an opaque grey hex border goes muddy on any other ground: borders are alpha (references/ux-details.md)
+            for bm in re.finditer(r"(?<![-\w])border(?:-(?:top|right|bottom|left))?(?:-color)?\s*:\s*([^;]+)", body_l):
+                for hx in re.findall(r"#([0-9a-f]{6}|[0-9a-f]{3})(?![0-9a-f])", bm.group(1)):
+                    h = hx if len(hx) == 6 else "".join(c * 2 for c in hx)
+                    r_, g_, b_ = (int(h[i:i + 2], 16) for i in (0, 2, 4))
+                    if max(r_, g_, b_) - min(r_, g_, b_) <= 12 and 150 <= (r_ + g_ + b_) / 3 <= 245:
+                        self.add("WARN", "border-grey-hex", path, line,
+                                 f"grey hex border #{hx} in `{sel[:60]}`: use var(--line) or an alpha colour "
+                                 "(oklch(0 0 0 / 0.12)) so it holds on any ground")
+                        break
+            # a menu or popover that scales needs transform-origin at its trigger
+            if not menu_scale_line and re.search(r"menu|popover|dropdown|tooltip|listbox", sel_l) and re.search(r"scale\(", body_l):
+                menu_scale_line = line
             # rings used as edges
             for sm in re.finditer(r"box-shadow\s*:\s*([^;]+)", body_l):
                 val = sm.group(1)
@@ -237,6 +260,10 @@ class Linter:
             for gm in re.finditer(r"(linear|radial|conic)-gradient\(([^;]+)", body_l):
                 if self.generic_gradient(gm.group(2)):
                     self.add("WARN", "generic-gradient", path, line, f"purple/blue/pink gradient in `{sel[:60]}`: house rule 5")
+        if menu_scale_line and "transform-origin" not in css.lower() and not self.ignored(full, menu_scale_line):
+            self.add("WARN", "popover-origin", path, menu_scale_line,
+                     "a menu or popover scales in but no transform-origin is set: grow it from the trigger "
+                     "(transform-origin: top left, or the side the trigger is on)")
         if shadow_count > 3:
             self.add("WARN", "shadow-overuse", path, 1, f"{shadow_count} resting elements have drop shadows: shadows only on floating layers")
 
@@ -304,6 +331,9 @@ class Linter:
             flag(r"from-(?:purple|violet|fuchsia|indigo)-\d+[^\"']*to-(?:blue|pink|cyan|sky|indigo|purple)-\d+", "WARN", "generic-gradient",
                  "purple/blue gradient utility: house rule 5", 0, src=visible)
             flag(r"<img\b(?![^>]*\balt=)[^>]*>", "WARN", "img-alt", "img without alt", src=visible)
+            # a disabled button with no stated reason is a dead end (references/ux-details.md)
+            flag(r"<button\b(?=[^>]*\bdisabled\b)(?![^>]*\b(?:aria-describedby|aria-busy|data-loading|title)\b)[^>]*>", "WARN", "disabled-no-reason",
+                 "disabled button with no reason: add aria-describedby pointing at a visible line that says what to do", src=visible)
             # media: no sound on load, captions for speech (references/quality.md, Video and audio)
             flag(r"<(?:video|audio)\b(?=[^>]*\bautoplay\b)(?![^>]*\bmuted\b)[^>]*>", "ERROR", "autoplay-sound",
                  "media autoplays with sound: add muted (decoration) or start paused with controls", src=visible)
@@ -332,6 +362,31 @@ class Linter:
             # 3D emoji / 3D icon packs used as pictures
             flag(r"<img\b[^>]*src=[\"'][^\"']*(?:/3d/|fluent|3d-icon|emoji)[^\"']*\.(?:png|webp)", "WARN", "icon-3d",
                  "3D emoji or 3D icon art: use a line icon from the page's icon set in a tinted tile (references/icons.md)", re.I, src=text)
+            # icon-only buttons need a name that says the action (references/components.md section 2)
+            flag(r"<button\b(?![^>]*\baria-label(?:ledby)?\s*=)(?![^>]*\btitle\s*=)[^>]*>\s*"
+                 r"(?:<i\b[^>]*>\s*</i>|<span\b[^>]*material-symbols[^>]*>[^<]*</span>|<svg\b.*?</svg>|<[A-Z]\w*\b[^<>]*/>)\s*</button>",
+                 "ERROR", "icon-button-name", "icon-only button without aria-label: name the action (\"Previous month\", not \"caret left\")",
+                 re.S, src=visible)
+            # boxed words for controls that have a conventional icon
+            prev_like = r"(?:prev|previous|‹|›|«|»|&lsaquo;|&rsaquo;|&laquo;|&raquo;|&lt;|&gt;|←|→|×|&times;|✕)"
+            has_prev = re.search(r"<(button|a)\b[^>]*>\s*(?:prev|previous)\s*</\1>", visible, re.I)
+            flag(r"<(button|a)\b[^>]*>\s*" + prev_like + r"\s*</\1>", "WARN", "text-stepper",
+                 "text or glyph used as a stepper or close button: use a caret or close (x) icon button with an aria-label (references/components.md section 2)",
+                 re.I, src=visible)
+            if has_prev:
+                flag(r"<(button|a)\b[^>]*>\s*next\s*</\1>", "WARN", "text-stepper",
+                     "\"Next\" beside \"Prev\": a stepper, so use caret icon buttons with aria-labels (references/components.md section 2)",
+                     re.I, src=visible)
+            # a board or calendar is a drag surface: remember it for the project check
+            if not self.board_hint:
+                m = re.search(r"class(?:Name)?=[\"'][^\"']*\b(kanban|board-col(?:umn)?|pipeline-col(?:umn)?|"
+                              r"cal(?:endar)?-(?:day|cell|grid|event)|day-cell|month-grid|week-grid)\b", visible, re.I)
+                if m and not self.ignored(text, self.line_of(visible, m.start())):
+                    self.board_hint = (str(path), self.line_of(visible, m.start()), m.group(1))
+        if re.search(r"data-drag-item|draggable\s*=|@dnd-kit|pragmatic-drag-and-drop|sortablejs|\bSortable\.create|"
+                     r"vuedraggable|vue-draggable-plus|svelte-dnd-action|@hello-pangea/dnd|react-beautiful-dnd|"
+                     r"\bdragDrop\s*\(|useDraggable|useSortable", text):
+            self.has_drag = True
 
         # icon libraries in use
         for lib, pat in ICON_LIBS.items():
@@ -389,6 +444,12 @@ class Linter:
             self.add("WARN", "icon-generic", Path(self.icon_libs["lucide"]), 0, "Lucide is the template default: prefer Phosphor or Hugeicons unless the project already standardised on it")
         if "font-awesome" in libs:
             self.add("WARN", "icon-generic", Path(self.icon_libs["font-awesome"]), 0, "Font Awesome free is generic: use Phosphor, Hugeicons, Iconoir or Tabler")
+        if self.board_hint and not self.has_drag:
+            f, line, what = self.board_hint
+            self.add("WARN", "drag-missing", Path(f), line,
+                     f"`{what}` looks like a board or calendar but nothing is draggable: items laid out by a status, date or order "
+                     "the user changes move by drag, with keyboard and menu paths (references/interaction-patterns.md section 12; "
+                     "a date picker or a read-only view: justify it)")
 
 
 def walk(paths: list[str]):

@@ -16,6 +16,8 @@ What it runs, from the page's folder:
   2. copy_lint.py   machine-written copy (ERROR fails)
   3. contrast.py    every --ground/--ink token pair in linked local CSS and the page (FAIL fails)
   3b. design_audit.py  colours, hues, fonts, sizes, radii, off-grid spacing (report only, for the refine pass)
+  3c. layout_probe.py  measures the rendered page at 1440 and 390: sideways overflow fails, squeezed columns,
+                       hidden table columns and tight tracking warn (a missing browser only warns)
   4. snap.py        screenshots at 1440 and 390 into .ui-guru/shots (a missing browser only warns)
 The hook blocks at most 3 rounds, then lets the turn end and says what is still open.
 State lives in .ui-guru/build.json next to where --start ran.
@@ -111,6 +113,16 @@ def check(page: Path, root: Path | None, widths: str, shots: bool) -> tuple[bool
     warns = [l for l in out.splitlines() if l.startswith(("WARN", "  "))]
     report.append("[AUDIT] design numbers for the refine pass (references/refine.md; report only):\n"
                   + ("\n".join(warns) or "no leaks found"))
+
+    probe_args = [str(HERE / "layout_probe.py"), str(page), "--widths", widths]
+    if root:
+        probe_args += ["--root", str(root)]
+    code, out = run(probe_args, folder)
+    if "no Chrome" in out or "not measured" in out:
+        report.append("[WARN] layout: not measured (no Chrome/Edge). Say so in the report.")
+    else:
+        report.append(f"[{'PASS' if code == 0 else 'FAIL'}] layout (measured in the browser)\n{tail(out, 10)}")
+        ok &= code == 0
 
     if shots:
         args = [str(HERE / "snap.py"), str(page), "--widths", widths, "--out", str(Path.cwd() / STATE_DIR / "shots")]

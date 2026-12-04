@@ -91,6 +91,62 @@ class UiLint(Tmp):
         out = run("ui_lint.py", str(f)).stdout
         self.assertEqual(out.count("ellipsis-incomplete"), 1, out)
 
+    def test_flags_bare_fr_tracks(self) -> None:
+        f = self.dir / "grid.html"
+        rules = ["grid-template-columns: 1fr;", "grid-template-columns: repeat(3, 1fr);",
+                 "grid-template-columns: minmax(0, 1fr) 200px;", "grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));",
+                 "grid-template-columns: 2fr repeat(3, 1fr);"]
+        css = "\n".join(f".r{i} {{ {r} }}" for i, r in enumerate(rules))
+        f.write_text(f'<html lang="en"><head><style>\n{css}\n</style></head><body></body></html>', encoding="utf-8")
+        out = run("ui_lint.py", str(f)).stdout
+        flagged = {int(m) for m in re.findall(r"grid-1fr\s+\S+?:(\d+)", out)}
+        self.assertEqual(flagged, {2, 3, 6}, out)  # r0, r1, r4 only; minmax(0, 1fr) and auto-fit are fine
+
+    def test_flags_disabled_button_without_reason(self) -> None:
+        f = self.dir / "disabled.html"
+        f.write_text('<html lang="en"><body><button disabled>Continue</button>'
+                     '<button disabled aria-describedby="why">Continue</button>'
+                     '<button disabled aria-busy="true">Saving</button></body></html>', encoding="utf-8")
+        out = run("ui_lint.py", str(f)).stdout
+        self.assertEqual(out.count("disabled-no-reason"), 1, out)
+
+    def test_flags_grey_hex_borders_and_unanchored_popovers(self) -> None:
+        f = self.dir / "details.html"
+        f.write_text('<html lang="en"><head><style>\n'
+                     '.a { border: 1px solid #ddd; }\n'
+                     '.b { border: 1px solid #000; }\n'
+                     '.c { border-bottom: 1px solid oklch(0 0 0 / 0.12); }\n'
+                     '.d { border: 1px solid #e5e5e5; }\n'
+                     '.menu { transform: scale(0.96); }\n'
+                     '</style></head><body></body></html>', encoding="utf-8")
+        out = run("ui_lint.py", str(f)).stdout
+        flagged = {int(m) for m in re.findall(r"border-grey-hex\s+\S+?:(\d+)", out)}
+        self.assertEqual(flagged, {2, 5}, out)  # #ddd and #e5e5e5; black outlines and alpha borders are fine
+        self.assertIn("popover-origin", out)
+        g = self.dir / "origin.html"
+        g.write_text('<html lang="en"><head><style>.menu { transform: scale(0.96); transform-origin: top left; }'
+                     '</style></head><body></body></html>', encoding="utf-8")
+        self.assertNotIn("popover-origin", run("ui_lint.py", str(g)).stdout)
+
+    def test_flags_unnamed_icon_buttons_and_text_steppers(self) -> None:
+        f = self.dir / "steppers.html"
+        f.write_text('<html lang="en"><body>'
+                     '<button class="ib"><i class="ph ph-caret-left"></i></button>'
+                     '\n<button class="ib" aria-label="Next month"><i class="ph ph-caret-right"></i></button>'
+                     '\n<button>Prev</button>\n<button>Next</button>\n<button>&times;</button>\n'
+                     '</body></html>', encoding="utf-8")
+        out = run("ui_lint.py", str(f)).stdout
+        self.assertEqual(out.count("icon-button-name"), 1, out)
+        self.assertEqual(out.count("text-stepper"), 3, out)
+
+    def test_flags_board_without_drag(self) -> None:
+        board = '<html lang="en"><body><div class="kanban"><ul class="board-col"><li>Task</li></ul></div></body></html>'
+        f = self.dir / "board.html"
+        f.write_text(board, encoding="utf-8")
+        self.assertIn("drag-missing", run("ui_lint.py", str(f)).stdout)
+        (self.dir / "app.js").write_text("dragDrop(document.querySelector('.kanban'));", encoding="utf-8")
+        self.assertNotIn("drag-missing", run("ui_lint.py", str(self.dir)).stdout)
+
     def test_shipped_examples_pass(self) -> None:
         for demo in ("mellow", "switchyard", "tessera", "components", "mockups"):
             with self.subTest(demo=demo):
@@ -146,6 +202,20 @@ b { font-family: "Outfit"; font-weight: 600; }
         self.assertEqual(rows["off_grid"]["value"], 1, res["detail"]["off_grid"])  # clamp() is a range, not counted
         self.assertEqual(rows["radii"]["value"], 2)
         self.assertEqual(rows["accent_chroma"]["status"], "OK")
+
+    def test_page_font_tokens_replace_foundation_defaults(self) -> None:
+        d = self.dir / "site"
+        (d / "assets").mkdir(parents=True)
+        shutil.copy(SKILL / "assets" / "foundation.css", d / "assets" / "foundation.css")
+        (d / "index.html").write_text(
+            '<html lang="en"><head><link rel="stylesheet" href="assets/foundation.css"><style>'
+            ':root { --font-display-stack: "Fraunces", serif; --font-text-stack: "Hanken Grotesk", sans-serif; '
+            '--font-mono-stack: "JetBrains Mono", monospace; }</style></head><body></body></html>', encoding="utf-8")
+        for target in (d / "index.html", d):
+            res = json.loads(run("design_audit.py", str(target), "--json").stdout)
+            fams = res["detail"]["families"]
+            self.assertNotIn("switzer", fams, fams)  # the kit default the page replaced is not a family in use
+            self.assertEqual(len(fams), 3, fams)
 
     def test_report_only_unless_strict(self) -> None:
         f = self.dir / "bad.html"
@@ -225,6 +295,76 @@ class SkillFile(unittest.TestCase):
     def test_no_dropped_demo_names(self) -> None:
         for f in [SKILL / "SKILL.md", *(SKILL / "references").rglob("*.md")]:
             self.assertNotIn("lumen", f.read_text(encoding="utf-8").lower(), str(f))
+
+
+class Foundation(unittest.TestCase):
+    def test_lists_lose_bullets_and_indent_except_in_prose(self) -> None:
+        css = (SKILL / "assets" / "foundation.css").read_text(encoding="utf-8")
+        self.assertRegex(css, r":where\(ul, ol\)\s*\{[^}]*list-style:\s*none[^}]*padding:\s*0")
+        self.assertRegex(css, r"\.prose :where\(ul, ol\)\s*\{[^}]*list-style:\s*revert")
+        self.assertIn(".h-ui", css)  # label headings that do not inherit the display scale
+
+    def test_kit_ships_the_small_details(self) -> None:
+        css = (SKILL / "assets" / "foundation.css").read_text(encoding="utf-8")
+        self.assertRegex(css, r":active\)[^{]*\{\s*transform:\s*scale\(0\.97\)")  # every button answers the press
+        self.assertIn(".fade-x", css)
+        self.assertIn("mask-image", css)
+        motion = (SKILL / "assets" / "motion.css").read_text(encoding="utf-8")
+        self.assertIn("--ease-strong: cubic-bezier(0.22, 1, 0.36, 1)", motion)
+
+
+sys.path.insert(0, str(SCRIPTS))
+from snap import find_browser  # noqa: E402
+
+
+@unittest.skipUnless(find_browser(), "no Chrome, Edge or Chromium")
+class LayoutProbe(Tmp):
+    def probe(self, name: str, body: str, css: str = "", widths: str = "390") -> subprocess.CompletedProcess:
+        f = self.dir / name
+        f.write_text(f'<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width, initial-scale=1">'
+                     f'<style>body{{margin:0;font:16px/1.5 sans-serif}}{css}</style></head><body>{body}</body></html>', encoding="utf-8")
+        return run("layout_probe.py", str(f), "--widths", widths, "--wait", "2000")
+
+    def test_wide_content_in_a_bare_fr_grid_fails(self) -> None:
+        p = self.probe("wide.html", '<div class="g"><main><pre>' + "x" * 300 + '</pre></main></div>',
+                       ".g{display:grid;grid-template-columns:1fr}pre{white-space:pre}")
+        self.assertEqual(p.returncode, 1, p.stdout)
+        self.assertIn("overflow", p.stdout)
+
+    def test_minmax_zero_grid_passes(self) -> None:
+        p = self.probe("ok.html", '<div class="g"><main><pre>' + "x" * 300 + '</pre></main></div>',
+                       ".g{display:grid;grid-template-columns:minmax(0,1fr)}pre{overflow-x:auto}")
+        self.assertEqual(p.returncode, 0, p.stdout)
+        self.assertNotIn("overflow  ", p.stdout)
+
+    def test_table_that_hides_columns_warns(self) -> None:
+        cells = "".join(f"<td>column {i} value</td>" for i in range(8))
+        p = self.probe("table.html", f'<div class="tw"><table><tr>{cells}</tr></table></div>',
+                       ".tw{overflow-x:auto}td{white-space:nowrap;padding:8px}")
+        self.assertEqual(p.returncode, 0, p.stdout)
+        self.assertIn("hidden-cols", p.stdout)
+        self.assertNotIn("hidden-cols", self.probe("scrollok.html", f'<div class="tw" data-scroll-ok><table><tr>{cells}</tr></table></div>',
+                                                   ".tw{overflow-x:auto}td{white-space:nowrap;padding:8px}").stdout)
+
+    def test_squeezed_text_and_tight_small_tracking_warn(self) -> None:
+        p = self.probe("squeeze.html",
+                       '<div class="row"><small>INV-0142 due 14 Mar 2026</small><b>12 days late and counting</b></div><h3>Small heading here</h3>',
+                       ".row{display:flex;width:110px}.row small{width:44px}h3{font-size:14px;letter-spacing:-0.03em}")
+        self.assertIn("squeezed", p.stdout)
+        self.assertIn("tracking", p.stdout)
+
+    def test_nav_heading_at_display_size_warns(self) -> None:
+        p = self.probe("leak.html", '<aside><h2>On this page</h2></aside>', "aside h2{font-size:44px}", widths="1440")
+        self.assertIn("heading-leak", p.stdout)
+
+    def test_check_runs_the_probe(self) -> None:
+        (self.dir / "wide.html").write_text(
+            '<!doctype html><html lang="en"><head><style>:root{--ground:#fff;--ink:#111}.g{display:grid;grid-template-columns:1fr}'
+            'pre{white-space:pre}</style></head><body><h1>Title here</h1><div class="g"><main><pre>' + "x" * 400 +
+            '</pre></main></div></body></html>', encoding="utf-8")
+        p = run("check.py", "wide.html", "--no-shots", "--widths", "390", cwd=self.dir)
+        self.assertIn("[FAIL] layout", p.stdout, p.stdout)
+        self.assertEqual(p.returncode, 1)
 
 
 @unittest.skipUnless(shutil.which("node"), "node not installed")

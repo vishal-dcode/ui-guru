@@ -1,5 +1,36 @@
 # Changelog
 
+## 1.3.0 (2026-12-05)
+
+Found by building six fresh test pages (SaaS landing, ops dashboard, store, AI chat, pricing, docs) and
+reading them at 1440 and 390 px.
+
+- New `layout_probe.py`: measures the rendered page in headless Chrome or Edge. Sideways overflow fails the
+  check; squeezed columns, tables that hide their key columns, tight tracking on small text and oversized
+  headings in sidebars warn. `check.py` runs it with the other checks.
+- `ui_lint.py`: warns on a bare `1fr` grid track (the cause of the docs page scrolling sideways on a phone).
+- `foundation.css`: every list loses its bullets and the 40px indent unless it sits in `.prose`; new `.h-ui` and `.h-card` for
+  headings that are labels, not display titles.
+- `design_audit.py`: font tokens the page redefines no longer count the kit's default family.
+- New `references/ux-details.md` (25 guides now): flows, forms, disabled buttons, kept scroll position, tap targets,
+  surface and motion details. `ui_lint.py` warns on `disabled-no-reason`.
+- From three UI/UX tip videos (30 before and after pairs, transcribed and read frame by frame): a do and
+  don't table in `ux-details.md`; `foundation.css` now presses every button to 0.97 and ships `.fade-x` and
+  `.fade-y` edge fades; `motion.css` adds `--ease-strong`; `ui_lint.py` warns on `border-grey-hex` and
+  `popover-origin`.
+- Rules: grid tracks, class lists, narrow rows, tables at 390 px, label headings (`layout.md`), tracking by size
+  (`typography.md`), phone tables (`components.md`), two new checklist lines.
+- Drag and drop: `interaction-patterns.md` section 12 (the drag test for boards, calendars and ordered lists, the
+  anatomy, keyboard moves and a "Move to" menu path for WCAG 2.2 SC 2.5.7, libraries per stack). New
+  `assets/drag.js` + `drag.css` (ghost, slot, FLIP, edge auto-scroll, long press on touch, keyboard, live
+  region) with a preview, `assets/drag.html`. Pointers in `mobile-motion.md`, `stacks.md`, `screens.md`.
+- Icon buttons: `components.md` section 2 decides icon only, icon + label or words; steppers, close, more,
+  refresh and view modes are icon buttons with an `aria-label` and a tooltip. Pagination and date steppers
+  use caret icon buttons.
+- `ui_lint.py`: `icon-button-name` (error), `text-stepper` and `drag-missing` (warnings), with tests.
+- README: UI Guru logo and palette, animated component previews (GIFs), table of contents, sponsors.
+  Shelf branding removed from the component sheets and the laptop mockup icon.
+
 ## 1.2.0 (2026-11-30)
 
 - Public release.

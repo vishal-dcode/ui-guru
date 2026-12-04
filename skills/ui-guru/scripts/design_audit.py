@@ -88,6 +88,8 @@ def collect(target: Path) -> list[tuple[Path, str]]:
             css = "\n".join(re.findall(r"<style\b[^>]*>(.*?)</style>", text, re.S | re.I))
             css += "\n" + "\n".join(f"x{{{s}}}" for s in re.findall(r'\sstyle="([^"]*)"', text))
             out.append((f, css))
+    # foundation.css holds the kit's default tokens: read it last so the page's own tokens win
+    out.sort(key=lambda fc: fc[0].name == "foundation.css")
     return out
 
 
@@ -101,6 +103,7 @@ def audit(target: Path, hue_limit: int = LIMITS["hues"]) -> dict:
     colours: dict[str, int] = {}
     raw_colour_uses: dict[str, int] = {}
     families: set[str] = set()
+    font_tokens_seen: set[str] = set()
     sizes: set[str] = set()
     weights: set[str] = set()
     radii: set[str] = set()
@@ -114,6 +117,10 @@ def audit(target: Path, hue_limit: int = LIMITS["hues"]) -> dict:
                 if not is_token and prop not in ("box-shadow", "text-shadow", "filter", "mask", "mask-image")                         and is_palette_colour(key):
                     raw_colour_uses[key] = raw_colour_uses.get(key, 0) + 1
             if prop == "font-family" or re.fullmatch(r"--font[\w-]*", prop):
+                if is_token and prop in font_tokens_seen:
+                    continue  # a default token the page already redefined (kit default stacks)
+                if is_token:
+                    font_tokens_seen.add(prop)
                 first = val.split(",")[0].strip().strip("'\"").lower()
                 if first and "var(" not in first and first not in GENERIC_FAMILIES:
                     families.add(first)
@@ -129,7 +136,7 @@ def audit(target: Path, hue_limit: int = LIMITS["hues"]) -> dict:
                 weights.add(val)
             if (prop.startswith("border") and prop.endswith("radius")) and "var(" not in val:
                 v = val.lower()
-                if v not in ("0", "0px", "50%", "999px", "9999px", "100vmax", "inherit", "100%")                         and not re.search(r"%|/|cqw|em|vw", v):  # blob shapes and container-scaled radii
+                if v not in ("0", "0px", "50%", "999px", "9999px", "100vmax", "inherit", "100%")                         and not re.search(r"%|/|cqw|em\b|vw", v):  # blob shapes and container-scaled radii
                     radii.add(v)
             if re.fullmatch(r"(margin|padding|gap|row-gap|column-gap)(-[a-z-]+)?", prop):
                 fixed = re.sub(r"(clamp|calc|min|max)\([^()]*(\([^()]*\)[^()]*)*\)", "", val)  # fluid values are ranges

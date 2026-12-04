@@ -101,7 +101,7 @@ Transitions via the router's support or `document.startViewTransition`.
 | Route progress bar (if not using the kit's `.topbar`) | nextjs-toploader / NProgress | MIT |
 | Lottie / Rive loaders | `@lottiefiles/dotlottie-web`, `@rive-app/canvas` (each animation file needs its own licence) | MIT runtimes |
 | Charts | Recharts (shadcn charts) | MIT |
-| Drag and drop | dnd kit | MIT |
+| Drag and drop | dnd kit (Vue: vue-draggable-plus, Svelte: svelte-dnd-action, vanilla: the kit's `drag.js`; when to use it: `interaction-patterns.md` section 12) | MIT |
 | Virtual lists | TanStack Virtual / react-virtuoso | MIT |
 | State | Zustand (only if needed) | MIT |
 | Class helpers | clsx, tailwind-merge, class-variance-authority | MIT / Apache 2.0 |

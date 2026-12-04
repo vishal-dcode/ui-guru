@@ -29,7 +29,7 @@ shared with desktop (morphs, stacks, tickers) are in `interaction-patterns.md`.
 | **Tap** | the main way to do anything | press scale 0.97, release spring | keyboard Enter/Space |
 | **Long press** | a secondary menu, preview, multi-select | 350 to 500ms hold; the item scales to 1.03 and lifts as the threshold nears; a subtle haptic tick on success where supported | a visible "More" button |
 | **Swipe on a row** | complete, archive, snooze, delete | content follows the finger; an action colour and icon reveal underneath; past 40% width the action commits with a snap; a light haptic at the threshold | a checkbox or menu with the same actions |
-| **Drag to reorder** | ordering lists, boards | hold to pick up (lift shadow, scale 1.02), siblings make room on a soft spring | "Move up / Move down" in the item menu |
+| **Drag to reorder or move** | ordering lists, boards, moving to a day or folder | hold 250 to 400ms to pick up (lift shadow, scale 1.02), siblings make room on a soft spring; full rules in `interaction-patterns.md` section 12 | "Move up / Move down / Move to" in the item menu |
 | **Pull to refresh** | refreshing a feed | rubber-band resistance (the content moves at ~0.5x the finger, less as it stretches); the indicator fills as you pull and spins once released | a refresh button, and auto-refresh |
 | **Pan / drag a sheet** | bottom sheets, cards, maps | 1:1 while held, snap to the nearest detent using release velocity | a close button and Escape |
 | **Flick / fling** | dismissing cards, carousels | velocity over ~0.5px/ms commits even a short drag | arrows or buttons |
@@ -39,7 +39,8 @@ shared with desktop (morphs, stacks, tickers) are in `interaction-patterns.md`.
 Thresholds: commit a swipe at 40% of width or 0.5px/ms release speed; snap back below. Rubber-band
 past limits with `offset * 0.55 / (1 + offset / 400)` style easing so the edge feels soft.
 Haptics on the web: `navigator.vibrate(8)` on Android only; never rely on it; never on iOS Safari.
-Implementation helpers: `<skill>/assets/gestures.js` (`swipeRow`, `bottomSheet`, `longPress`).
+Implementation helpers: `<skill>/assets/gestures.js` (`swipeRow`, `bottomSheet`, `longPress`);
+drag to reorder or move: `<skill>/assets/drag.js` (`dragDrop`).
 
 ## 3. Bottom sheets and modals
 
