@@ -1,6 +1,6 @@
 # Editorial Warm
 
-**Feel:** a beautifully set magazine on warm paper. A big serif sets the voice, photographs
+**Feel:** a beautifully set magazine on bright white stock. A big serif sets the voice, photographs
 overlap the type, italics carry emphasis, and the page reads slowly. Dials C4 Co2 D2 M3 O2.
 **For:** culture, non-profits and reports, publishing, restaurants, hotels, studios, portfolios,
 craft brands. **Not for:** dense dashboards, developer tools.
@@ -27,12 +27,14 @@ craft brands. **Not for:** dense dashboards, developer tools.
 
 ## Colour
 ```
---ground: oklch(0.975 0.008 85);  /* warm paper */   --ground-2: oklch(0.95 0.012 85);
---ink: oklch(0.2 0.012 60);       --ink-2: oklch(0.42 0.014 60);
---line: oklch(0.2 0.012 60 / 0.14);
---accent: oklch(0.55 0.13 40);    /* terracotta; or forest oklch(0.42 0.06 150), or ink only */
-dark (evening): ground oklch(0.17 0.01 60), ink oklch(0.94 0.012 85)
+--ground: oklch(0.99 0.002 250);  /* clean white */   --ground-2: oklch(0.955 0.01 255);
+--ink: oklch(0.2 0.05 265);       --ink-2: oklch(0.4 0.04 265);
+--line: oklch(0.2 0.05 265 / 0.14);
+--accent: oklch(0.47 0.22 264);   /* cobalt; or tomato oklch(0.55 0.2 30), forest oklch(0.45 0.11 155) */
+dark (evening): ground oklch(0.19 0.03 265), ink oklch(0.97 0.004 250)
 ```
+The warmth comes from the serif and the photographs. No cream paper (house rule 14).
+
 Optional paper grain: SVG noise at 3 to 5% opacity over the ground (`assets/foundation.css`
 `.grain`).
 
@@ -50,7 +52,7 @@ Square photographs or radius 2 to 4. Buttons: text links with a drawn underline,
   a menu or programme set like a printed list, an index of works.
 
 ## Imagery and placeholders
-Real photographs lead. Without them: warm-toned placeholder frames (ground-2 + a subtle
+Real photographs lead. Without them: placeholder frames in two to four strong colours (a subtle
 duotone noise + the subject named for the client in a code comment), never AI people.
 Avatars: DiceBear **Notionists** or **Lorelei** (CC0), in ink on paper.
 

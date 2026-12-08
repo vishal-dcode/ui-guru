@@ -1,5 +1,28 @@
 # Changelog
 
+## Unreleased
+
+- First looks: new `references/attention.md` (28 guides now). Every screen gets one main thing and a planned order
+  of first looks. After the refine pass the agent estimates where attention goes, changes one thing, measures
+  again and keeps only what helped at 1440 and 390. Existing sites are measured before anything is touched.
+- New `attention_map.py` (9 check scripts now): renders a page or a running localhost app, gives every element a share
+  of the screen's attention, lists the likely first looks, draws a heatmap, and compares versions or before and
+  after. It runs locally and is an estimate, not eye tracking. `check.py` reports it.
+- Signature patterns: new `references/signature-patterns.md` (29 guides now). Ten service and project lists, ten menus and
+  six hero entrances, each with when to use it and what to watch for. One per page, and only if it shows content.
+- House rule 13, "Attention follows intent". No preloader for show.
+- House rule 14, "No cream". No cream, beige or pastel-paper backgrounds unless the user asks. `ui_lint.py` warns
+  (`cream-ground`). The style guides and examples now use clean white, deep dark or strong colour instead.
+- Relay has a lighter slate dark theme, so its terminal is easy to read. Atelier Noor is white and cobalt.
+  Sundial sits on tomato red.
+- Four more micro-interactions with ready code: cards that expand (`expandCard`), icon morphs (`.ico-swap`),
+  buttons that grow (`.btn-expand`) and slides that follow the direction you went (`showPanel`).
+- New example, `examples/neap`: a tide clock in Technical Line with fold-out rows. Tessera and Atelier Noor went
+  through the attention loop: one clear main button each.
+- `attention_map.py` counts a photo collage as one picture, so one card no longer takes four of the first looks.
+- Codex plugin marketplace file at `.agents/plugins/marketplace.json`.
+- README: new logo and banner, shorter page in a new order, sponsor table, fold-out install steps, attention showcases.
+
 ## 1.4.0: File structure (2026-12-08)
 
 - Organised files: new `references/project-structure.md`. The agent plans the folder tree before the first

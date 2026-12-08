@@ -18,10 +18,14 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
 import sys
 from dataclasses import dataclass, asdict
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from contrast import parse as parse_colour  # noqa: E402
 
 EXTS = {".html", ".htm", ".css", ".scss", ".js", ".jsx", ".ts", ".tsx", ".mjs", ".vue", ".svelte", ".astro"}
 MARKUP = {".html", ".htm", ".jsx", ".tsx", ".vue", ".svelte", ".astro"}
@@ -29,6 +33,34 @@ STYLE = {".css", ".scss"}
 SKIP_DIRS = {"node_modules", "dist", "build", ".next", ".nuxt", ".svelte-kit", ".astro", "out", "coverage",
              "vendor", ".git", ".turbo", ".vercel", ".output", "__pycache__"}
 SKIP_FILES = {"lenis.css"}
+
+# Cream page grounds (house rule 14). Named colours that are cream by definition:
+CREAM_NAMES = {"antiquewhite", "beige", "bisque", "blanchedalmond", "cornsilk", "floralwhite", "ivory", "lemonchiffon",
+               "linen", "moccasin", "navajowhite", "oldlace", "papayawhip", "seashell", "wheat"}
+# Custom properties that paint the page or its panels.
+GROUND_TOKEN = re.compile(r"(?<![\w-])(--(?:ground|bg|background|surface|paper|cream|canvas|page)[\w-]*)\s*:\s*([^;]+)")
+COLOUR = re.compile(r"#[0-9a-f]{3,8}\b|(?:oklch|rgba?|hsla?)\([^()]*\)|(?<![\w-])(?:%s)(?![\w-])" % "|".join(sorted(CREAM_NAMES)))
+
+
+def is_cream(value: str) -> bool:
+    """A light, warm, low-to-mid chroma colour: cream, beige, ivory, parchment, peach paper."""
+    if value in CREAM_NAMES:
+        return True
+    try:
+        red, green, blue, alpha = parse_colour(value)
+    except (ValueError, IndexError):
+        return False
+    if alpha < 0.5:
+        return False
+    r, g, b = (c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in (red, green, blue))
+    l, m, n = ((0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b) ** (1 / 3),
+               (0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b) ** (1 / 3),
+               (0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b) ** (1 / 3))
+    light = 0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * n
+    a_ = 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * n
+    b_ = 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * n
+    chroma, hue = math.hypot(a_, b_), math.degrees(math.atan2(b_, a_)) % 360
+    return light >= 0.88 and 0.0055 <= chroma <= 0.09 and 35 <= hue <= 115
 
 BANNED_FONTS = {"inter", "inter tight", "inter variable", "roboto", "open sans", "poppins", "montserrat", "lato",
                 "arial", "helvetica", "helvetica neue", "system-ui", "-apple-system", "blinkmacsystemfont",
@@ -172,6 +204,18 @@ class Linter:
             body_l = body.lower()
             if self.ignored(full, line):
                 continue
+            # cream / beige page ground
+            grounds = [(gm.group(1), gm.group(2)) for gm in GROUND_TOKEN.finditer(body_l)]
+            if re.search(r"(?:^|,)\s*(?::root|html|body)(?![\w-])[^,\s>]*\s*(?:,|$)", sel_l):
+                grounds += [("background", gm.group(1)) for gm in
+                            re.finditer(r"(?<![-\w])background(?:-color)?\s*:\s*([^;]+)", body_l)]
+            for name, value in grounds:
+                hit = next((c for c in COLOUR.findall(value) if is_cream(c)), None)
+                if hit:
+                    self.add("WARN", "cream-ground", path, line,
+                             f"cream ground {hit} ({name}) in `{sel[:60]}`: use a near-white (chroma under 0.005), a deep "
+                             "colour or a saturated field, unless the user asked for cream (house rule 14)")
+                    break
             # transition: all
             if re.search(r"transition(-property)?\s*:\s*all\b", body_l):
                 self.add("ERROR", "transition-all", path, line, f"`transition: all` in `{sel[:60]}`: list the properties")

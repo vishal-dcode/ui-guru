@@ -30,7 +30,7 @@ even where nobody looks, and motion that answers the hand. Never a template, nev
 5. `references/checklist.md`: what Step 8 checks, so you build to it from the start.
 
 Everything else (components, hero, motion, mockups, component sheets, copy, placeholders) is
-read at the step that points to it. Do not load all 27 guides up front.
+read at the step that points to it. Do not load all 29 guides up front.
 
 **Coming back to a project?** If it has a `.ui-guru/` folder, read `decisions.md` (what the user has
 confirmed) and `map.md` (where things are) before searching or planning. A change to something already
@@ -102,6 +102,7 @@ Motion: <intensity 1-5>, smooth scroll <on/off>, hero effect: <name>
 Icons: <library and weight>
 Screens: <list>
 Placeholders: <DiceBear style> avatars, <image placeholder kind>
+Attention: <main thing>; first looks <1st> > <2nd> > <3rd>
 ```
 
 In Manual mode wait for "go" or changes. In Auto mode continue at once.
@@ -138,6 +139,11 @@ one idea and its visual (product UI, photograph, illustration, type, data, mocku
 shapes: never heading, subtitle, three cards on every section. Plan the hero with
 `references/hero.md` (composition and the one hover/pointer effect it gets).
 
+For every screen decide what must be seen first, second and third, and the one main thing
+(`references/attention.md` section 1). Mark that element `data-attention="main"`.
+A services list, project index, menu or hero entrance that deserves a signature move: choose one from
+`references/signature-patterns.md`, one per page, and only if it shows content or state.
+
 Then plan the files with `references/project-structure.md`: write the folder tree for this stack and
 size before the first component. A file used by one screen sits beside that screen, a file used by two
 or more goes to the shared folder, and tokens, images and repeated copy each have one home. A one-page
@@ -170,7 +176,7 @@ DiceBear Glyphs avatars, Glass covers, count badges, big numbers, day pills, rin
 Mockups when the page shows a product or the user asks for them: `references/mockups.md` and
 `<skill>/assets/mockups/`. For a product-shot look, use the studio frames (`mk-punch`, `mk-slim`,
 `mk-pro`, `mk-display`) inside a scene (`is-soft`, `is-studio`, `is-plinth`, `is-desk`). Controls that change state in place (morphs,
-tabs, stacks, undo, tickers, growing lists, AI and agent states): `references/interaction-patterns.md`
+tabs, stacks, undo, tickers, growing lists, expanding cards, icon morphs, growing buttons, directional slides, AI and agent states): `references/interaction-patterns.md`
 with `<skill>/assets/interactions.css` + `interactions.js`. Phone app screens (gestures, sheets,
 streaks, success states): `references/mobile-motion.md` with `<skill>/assets/gestures.js`.
 Boards, calendars, planners and ordered lists: run the drag test in `references/interaction-patterns.md`
@@ -188,7 +194,8 @@ most text cut on, one signature device). Helpers: `<skill>/assets/motion.js` (cu
 `cascade`, springs) and `<skill>/assets/reveal.js`. Smooth scroll: `references/smooth-scroll.md` and
 `<skill>/assets/smooth-scroll.js` (Lenis; marketing on, apps off). Hero pointer effects:
 `references/hero.md` and `<skill>/assets/hero-effects/` (preview: `demo.html`). Motion intensity
-comes from the style file (1 = almost still, 5 = expressive); never exceed it.
+comes from the style file (1 = almost still, 5 = expressive); never exceed it. No preloader for show:
+a loading moment only covers a real wait, and the headline is readable anyway.
 
 ## Step 8: verify (never skip)
 
@@ -229,12 +236,19 @@ column, numbers right) and all screens (every page, state and width). Fix in tok
 rounds at most. The target is modern, minimal and bold: quiet structure, generous space, one
 confident move per screen.
 
+Then run the **attention loop** (`references/attention.md`): `python <skill>/scripts/attention_map.py <page or
+localhost URL> --save before` estimates what people look at first and draws a heatmap. If the main thing or the
+headline is not where you planned it, change one thing, measure again with `--against before`, and keep the change
+only if it helped at 1440 and 390. Three changes at most, inside the style. Improving an existing site: measure it
+before you touch it, and show before and after. It is an estimate, never call it eye tracking.
+
 ## Step 9: report
 
 Lead with what was built and where (paths, how to run it, the folder tree in 15 lines at most). Then: the Direction Card as built, the
 fonts with their licence (and the paid upgrade), the icon library, the libraries installed, every
 placeholder or assumed fact the client must replace, lint and contrast results, the refine pass
-(what changed per screen, audit numbers before and after), what you could not
+(what changed per screen, audit numbers before and after), the attention loop (the main thing's place in the
+first looks before and after), what you could not
 check. Keep it short.
 
 ## Follow-up changes (after the first version)
@@ -266,7 +280,7 @@ When the user attaches screenshots or links of a design to match, the reference 
    the reference's mood, and fonts from the allowed list that match its voice. Never copy a real
    brand's name, logo, illustrations or exact layout pixel for pixel.
 4. House rules bend only where the reference clearly breaks them, and only as far as it does
-   (for example a soft-gradient card colour, a pill badge, a glow from above). Rules 8 to 12 never
+   (for example a soft-gradient card colour, a pill badge, a glow from above). Rules 8 to 13 never
    bend: no lorem, no invented logos or figures presented as real, real copy, accessible, fast.
 5. In the report, list every house rule you relaxed and the part of the reference that asked for it.
 
@@ -301,12 +315,18 @@ When the user attaches screenshots or links of a design to match, the reference 
     no layout shift, works at 320px wide. Colour never carries meaning alone (colour-blind safe),
     video has captions and audio a transcript, nothing plays sound on load, and screens are easy to
     understand: plain words, one main task, predictable navigation (`references/quality.md`).
+13. **Attention follows intent.** Every screen has one main thing and a clear reading path that still works with
+    motion off. An estimated heatmap is never presented as what real people did.
+14. **No cream.** No cream, beige, ivory or pastel-paper grounds: it is a default AI look. Use a clean
+    near-white (chroma under 0.005), a deep dark or one saturated colour field, and vary the palette from
+    project to project. Cream only when the user or their brand asks for it (`references/color.md` §3).
 
 ## Never (the AI-slop tells, full list in `references/anti-patterns.md`)
 
 - A centred hero with a gradient blob, a pill badge, two buttons and three icon cards below.
 - Inter or Poppins everywhere; tracked capitals for every label; 14px grey body text.
 - Purple-blue gradients, glassmorphism on every card, drop shadows on everything, glowing borders.
+- A cream or beige page with a serif and a terracotta accent.
 - A row of four stat figures under the hero with invented numbers.
 - `transition: all`, `scale(0)` entrances, bounce on everything, fade-up on every element.
 - Emoji bullets, "Loading...", lorem ipsum, "Trusted by 10,000+ teams" without a source.
@@ -315,8 +335,8 @@ When the user attaches screenshots or links of a design to match, the reference 
 
 **Example 1.** User: "Build a landing page for my ceramics studio." Step 0 question; they choose
 Select best. Brief: a place people visit and a small web shop. Direction: Editorial Warm (serif
-display, warm paper ground, photographs lead, motion 2, Lenis on). Screens: home, shop, a class
-booking. Placeholders: photo placeholders with warm tones, DiceBear Glyphs for reviewers'
+display, clean white ground, one strong glaze colour, photographs lead, motion 2, Lenis on). Screens: home, shop, a class
+booking. Placeholders: photo placeholders in strong glaze colours, DiceBear Glyphs for reviewers'
 avatars marked as stand-ins. Verify, report.
 
 **Example 2.** User: "Redesign our dashboard, it looks generic" (a Next.js repo with shadcn). Step 0;

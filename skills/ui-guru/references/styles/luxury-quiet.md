@@ -22,7 +22,7 @@ with one material colour, slow fades, photographs that breathe. Dials C4 Co1 D1 
 
 ## Colour
 ```
---ground: oklch(0.985 0.004 80) /* bone */ or oklch(0.14 0.004 80) /* night */;
+--ground: oklch(0.985 0.004 80) /* white */ or oklch(0.14 0.004 80) /* night */;
 --ink: oklch(0.15 0.004 80); --ink-2: oklch(0.45 0.006 80); --line: oklch(0.15 0.004 80 / 0.12);
 --material: the product's colour (gold oklch(0.75 0.09 85), oxblood oklch(0.38 0.1 25), sage)
 ```
@@ -36,7 +36,7 @@ Full-bleed photography, asymmetric placement, one product per screen, very large
 8 to 12vw), split screens (photo | text). Navigation hidden behind a menu or 3 to 5 words.
 
 ## Imagery and placeholders
-Photography only; placeholder frames in bone/night with a fine grain and the subject noted for the
+Photography only; placeholder frames in white/night with a fine grain and the subject noted for the
 client. Avatars rarely used; DiceBear **Initials** in serif style if needed.
 
 ## Icons

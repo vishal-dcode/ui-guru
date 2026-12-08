@@ -43,7 +43,7 @@ Use the table in `styles/index.md`. Rules:
 Pick exactly one **signature move** and execute it perfectly; everything else stays quiet:
 
 - A type move: a headline set huge, a serif italic word inside a sans heading, two offset lines.
-- A material move: grain, frosted glass, paper, halftone, a lit glow behind the product.
+- A material move: grain, frosted glass, paper texture on a white or deep ground (never cream), halftone, a lit glow behind the product.
 - An object move: one 3D object or line drawing that answers the pointer.
 - A layout move: photographs overlapping giant type, an asymmetric split, a full-bleed product.
 - A motion move: a hero that assembles once, a scroll scene, a cursor spotlight on a grid.

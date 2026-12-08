@@ -1,0 +1,12 @@
+{
+  "name": "ui-guru",
+  "interface": { "displayName": "UI Guru" },
+  "plugins": [
+    {
+      "name": "ui-guru",
+      "source": { "source": "url", "url": "https://github.com/vishal-dcode/ui-guru.git" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Design"
+    }
+  ]
+}

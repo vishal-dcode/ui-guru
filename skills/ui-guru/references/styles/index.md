@@ -9,7 +9,7 @@ Dials: Contrast / Colour / Density / Motion / Ornament (1 to 5).
 |---|---|---|---|---|---|
 | Swiss Minimal | `swiss-minimal.md` | Grid, grotesk, hairlines, nothing extra | B2B SaaS, agencies, docs, studios, tools | kids, food, nightlife | 3/1/3/2/1 |
 | Dark Precision | `dark-precision.md` | Near-black, mono labels, real product UI, quiet glow | developer tools, AI infra, security, pro apps | warm local brands | 3/1/3/2/2 |
-| Editorial Warm | `editorial-warm.md` | Big serif, warm paper, photographs and type collide | culture, non-profits, food, hospitality, publishing, studios | dense dashboards | 4/2/2/3/2 |
+| Editorial Warm | `editorial-warm.md` | Big serif on white, photographs and type collide | culture, non-profits, food, hospitality, publishing, studios | dense dashboards | 4/2/2/3/2 |
 | Warm Glow | `warm-glow.md` | Dark ground lit by an ember glow, product mock in perspective | AI products, launches, creator tools | banks, medical | 4/3/2/3/3 |
 | Glass Depth | `glass-depth.md` | Frosted layers, inner highlights, light through colour | consumer apps, music, OS-like products, wallets | text-heavy sites, legal | 3/3/2/3/4 |
 | Grain Atmosphere | `grain-atmosphere.md` | Grainy mesh light fields, cinematic, few words | brands, studios, events, AI art, launches | data-heavy apps | 4/3/1/3/4 |

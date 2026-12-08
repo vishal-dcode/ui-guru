@@ -255,6 +255,34 @@
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 .vt-freeze, .vt-freeze *, .vt-freeze *::before, .vt-freeze *::after { transition: none !important; }
 
+/* ---------- Icon morph: two icons in one place, the second shows when the control is on ---------- */
+.ico-swap { display: inline-grid; place-items: center; }
+.ico-swap > * { grid-area: 1 / 1; transition: opacity var(--ix-fast) var(--ease-out), transform var(--ix-time) var(--ix-spring), filter var(--ix-fast) var(--ease-out); }
+.ico-swap > :last-child { opacity: 0; transform: rotate(45deg) scale(var(--swap-scale)); filter: blur(var(--swap-blur)); }
+:is([aria-pressed="true"], [aria-expanded="true"], .is-on) .ico-swap > :first-child { opacity: 0; transform: rotate(-45deg) scale(var(--swap-scale)); filter: blur(var(--swap-blur)); }
+:is([aria-pressed="true"], [aria-expanded="true"], .is-on) .ico-swap > :last-child { opacity: 1; transform: none; filter: none; }
+
+/* ---------- Button that grows: icon first, the label opens on hover or focus ----------
+   <button class="btn-expand"><span aria-hidden="true">icon</span><span><span>Label</span></span></button> */
+.btn-expand { display: inline-grid; grid-template-columns: 44px minmax(0, 0fr); align-items: center; min-height: 44px; transition: grid-template-columns var(--ix-time) var(--ix-spring); }
+.btn-expand > :first-child { display: grid; place-items: center; }
+.btn-expand > :last-child { min-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; transition: opacity var(--ix-fast) var(--ease-out); }
+.btn-expand > :last-child > * { display: block; padding-inline-end: 16px; }
+.btn-expand:is(:focus-visible, .is-open) { grid-template-columns: 44px minmax(0, 1fr); }
+.btn-expand:is(:focus-visible, .is-open) > :last-child { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .btn-expand:hover { grid-template-columns: 44px minmax(0, 1fr); }
+  .btn-expand:hover > :last-child { opacity: 1; }
+}
+@media (hover: none) { /* nothing to hover on touch: the label is simply there */
+  .btn-expand { grid-template-columns: 44px minmax(0, 1fr); }
+  .btn-expand > :last-child { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-expand, .btn-expand > :last-child, .ico-swap > * { transition: none; }
+  .ico-swap > * { transform: none !important; filter: none !important; }
+}
+
 /* ---------- 13. Reduced motion ----------
    motion.css makes every animation finish in 1ms. Two things here must keep their real clocks:
    the undo countdown (it is a time limit, not decoration; it ticks in steps instead of sliding) and

@@ -8,6 +8,13 @@ pass, fixed, or open (with a reason for the report).
 - [ ] One signature move is visible and done well; nothing else competes with it.
 - [ ] The Direction Card in the report matches what was built.
 
+## Attention (`attention.md`)
+- [ ] Every screen has one main thing, marked `data-attention="main"`, and a planned order of first looks.
+- [ ] At most one signature pattern per page (`signature-patterns.md`), same content by keyboard, touch and reduced motion.
+- [ ] `attention_map.py` at 1440 and 390: the headline is in the first three looks, the main thing in the first five.
+- [ ] Only one filled action per group; navigation, badges and decoration are quieter than the main thing.
+- [ ] Changes that did not help were undone; the report says "estimate", not "eye tracking".
+
 ## Typography
 - [ ] 2 font families (3 at most); none from the banned list; loaded fast with fallbacks.
 - [ ] Display tracking negative and line height tight; body 16 to 18px at 1.55 to 1.7, never tracked.
@@ -20,6 +27,7 @@ pass, fixed, or open (with a reason for the report).
 - [ ] Partner colours chosen by a harmony scheme from the accent (`color.md` section 9); one leads.
 - [ ] Colour-blind safe: no meaning carried by colour alone; the screenshots still read in greyscale.
 - [ ] All text pairs pass contrast (`contrast.py` output pasted in the report).
+- [ ] No cream, beige or pastel-paper ground unless the user asked for it (house rule 14).
 - [ ] No generic gradient; any gradient is eased or the style's field, with grain.
 - [ ] Edges are 1px hairlines; no outline or spread-shadow rings except the focus ring.
 - [ ] Shadows only on floating layers (menus, dialogs, toasts, mockups, cards on a composed widget sheet).

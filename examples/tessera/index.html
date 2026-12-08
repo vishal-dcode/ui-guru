@@ -50,6 +50,13 @@
   <main id="main" class="board">
     <h1>Describe the mood.<br>We'll <em>pin</em> the board.</h1>
 
+    <form class="composer" action="#" onsubmit="return false">
+      <label class="sr-only" for="mood">Describe a mood</label>
+      <input id="mood" type="text" placeholder="A seaside café in late September, salt and linen">
+      <button class="chip" type="button"><i class="ph ph-image" aria-hidden="true"></i>Add a photo</button>
+      <button class="go" type="submit" data-attention="main">Make the board</button>
+    </form>
+
     <ul class="cards" aria-label="Recent boards">
       <li class="card" style="--r:-5deg; --y:22px">
         <div class="collage"><img src="photos/retro-vintage-car-1.webp" alt="A vintage car"><img src="photos/retro-vinyl-record-1.webp" alt="A vinyl record"><img src="photos/retro-old-camera-1.webp" alt="An old camera"><img src="photos/retro-jukebox-1.webp" alt="Jukebox keys"></div>
@@ -76,13 +83,6 @@
         <p>Candy colours, neon and street walls.</p>
       </li>
     </ul>
-
-    <form class="composer" action="#" onsubmit="return false">
-      <label class="sr-only" for="mood">Describe a mood</label>
-      <input id="mood" type="text" placeholder="A seaside café in late September, salt and linen">
-      <button class="chip" type="button"><i class="ph ph-image" aria-hidden="true"></i>Add a photo</button>
-      <button class="go" type="submit" aria-label="Make the board"><i class="ph ph-arrow-up"></i></button>
-    </form>
   </main>
 </div>
 

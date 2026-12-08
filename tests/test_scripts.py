@@ -4,12 +4,15 @@ Run from the repo root:  python -m unittest discover -s tests -v
 """
 from __future__ import annotations
 
+import functools
+import http.server
 import json
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import unittest
 from pathlib import Path
 
@@ -66,6 +69,19 @@ class UiLint(Tmp):
     def test_good_page_passes(self) -> None:
         p = run("ui_lint.py", str(self.dir / "good.html"))
         self.assertEqual(p.returncode, 0, p.stdout)
+
+    def test_flags_cream_grounds(self) -> None:
+        for i, css in enumerate((":root{--ground:oklch(0.975 0.008 85)}", "body{background:#f8f4ec}",
+                                 ":root{--bg:beige}", "body{background-color:hsl(40 40% 95%)}")):
+            f = self.dir / f"cream{i}.css"
+            f.write_text(css, encoding="utf-8")
+            self.assertIn("cream-ground", run("ui_lint.py", str(f)).stdout, css)
+
+    def test_allows_white_dark_and_coloured_grounds(self) -> None:
+        f = self.dir / "fine.css"
+        f.write_text(":root{--ground:oklch(0.985 0.004 80);--ground-2:#0b1020;--bg:#fafafa;--surface:oklch(0.55 0.2 30);"
+                     "--ink:oklch(0.95 0.02 90)} body{background:#eef2fb} .chip{background:#fdf6e3}", encoding="utf-8")
+        self.assertNotIn("cream-ground", run("ui_lint.py", str(f)).stdout)
 
     def test_flags_3d_icon_art(self) -> None:
         f = self.dir / "icons.html"
@@ -488,6 +504,88 @@ class ProjectMap(Tmp):
             with self.subTest(example=d.name):
                 p = run("project_map.py", str(d), "--strict")
                 self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+
+
+class AttentionMap(Tmp):
+    PAGE = ('<!doctype html><html lang="en"><head><style>body{margin:0;font:16px/1.5 sans-serif;background:#fff;color:#111}'
+            'main{padding:80px}h1{font-size:56px;line-height:1.1;margin:0 0 24px}.b{display:inline-block;padding:12px 24px;'
+            'background:#eee;color:#111}.go{%s}.alt{%s}</style></head><body><main><h1>Invoices for small studios</h1>'
+            '<p>Send an invoice in two minutes.</p><a class="b go" href="#a">Start now</a> <a class="b alt" href="#b">See a demo</a>'
+            '<p class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden">Hidden words</p></main></body></html>')
+
+    def page(self, name: str, go: str = "background:#c22a10;color:#fff", alt: str = "") -> str:
+        (self.dir / name).write_text(self.PAGE % (go, alt), encoding="utf-8")
+        return name
+
+    def look(self, *args: str) -> list[dict]:
+        p = run("attention_map.py", *args, "--widths", "1440", "--json", "--out", "att", cwd=self.dir)
+        if "no Chrome" in p.stdout:
+            self.skipTest("no browser")
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        return json.loads(p.stdout)
+
+    def test_clear_page_has_headline_then_action(self) -> None:
+        r = self.look(self.page("a.html"))[0]
+        self.assertEqual(r["items"][r["looks"][0]]["tag"], "H1")
+        self.assertEqual(r["items"][r["main"]]["text"], "Start now")
+        self.assertEqual(r["found"], [])
+        self.assertNotIn("Hidden words", [i["text"] for i in r["items"]])
+        self.assertTrue((self.dir / "att" / "a-1440.jpg").read_bytes().startswith(b"\xff\xd8"))
+
+    def test_stronger_higher_and_lower_versions_rank_as_expected(self) -> None:
+        pages = [self.page("a.html"), self.page("pale.html", go="background:#f4f4f4;color:#999"),
+                 self.page("low.html", go="background:#c22a10;color:#fff;margin-top:420px")]
+        strong, pale, low = (r["main_share"] for r in self.look(*pages, "--target", ".go"))
+        self.assertGreater(strong, pale * 1.5)
+        self.assertGreater(strong, low)
+
+    def test_covered_and_folded_away_elements_are_not_counted(self) -> None:
+        pic = '<div role="img" aria-label="%s" style="width:300px;height:100px;background:#e0e"></div>'
+        page = (self.PAGE % ("background:#c22a10;color:#fff", "")).replace("</main>", (
+            '<div style="position:relative">' + pic % "Under" + '<div style="position:absolute;inset:0;background:#fff">Row</div></div>'
+            '<details><summary>More</summary>' + pic % "Folded" + "</details>" + pic % "Shown" + "</main>"))
+        (self.dir / "c.html").write_text(page, encoding="utf-8")
+        seen = [i["text"] for i in self.look("c.html")[0]["items"]]
+        self.assertIn("Shown", seen)
+        self.assertNotIn("Under", seen)
+        self.assertNotIn("Folded", seen)
+
+    def test_a_photo_collage_counts_once(self) -> None:
+        tile = '<div role="img" aria-label="%s" style="width:100px;height:100px;background:#07a"></div>'
+        page = (self.PAGE % ("background:#c22a10;color:#fff", "")).replace("</main>", (
+            '<div aria-label="Mood" style="display:grid;grid-template-columns:100px 100px;gap:4px">' + tile % "A" + tile % "B" + "</div>"
+            '<div style="display:flex;gap:80px">' + tile % "Left" + tile % "Right" + "</div></main>"))
+        (self.dir / "g.html").write_text(page, encoding="utf-8")
+        seen = [i["text"] for i in self.look("g.html")[0]["items"]]
+        self.assertIn("Mood", seen)
+        self.assertNotIn("B", seen)
+        self.assertIn("Left", seen)
+        self.assertIn("Right", seen)
+
+    def test_rival_button_and_missing_target(self) -> None:
+        r = self.look(self.page("two.html", alt="background:#c22a10;color:#fff"), "--target", ".go")[0]
+        self.assertIn("rival", [f["kind"] for f in r["found"]])
+        r = self.look("two.html", "--target", ".nope")[0]
+        self.assertIn("no-action", [f["kind"] for f in r["found"]])
+
+    def test_save_then_against_and_a_served_page(self) -> None:
+        self.look(self.page("p.html", go=""), "--target", ".go", "--save", "before")
+        self.page("p.html")
+        p = run("attention_map.py", "p.html", "--target", ".go", "--widths", "1440", "--out", "att", "--against", "before", cwd=self.dir)
+        self.assertRegex(p.stdout, r"was [\d.]+% \(\+")
+        handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(self.dir))
+        srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        try:
+            r = self.look(f"http://127.0.0.1:{srv.server_port}/p.html", "--target", ".go")[0]
+        finally:
+            srv.shutdown()
+            srv.server_close()
+        self.assertEqual(r["items"][r["main"]]["text"], "Start now")
+
+    def test_bad_input(self) -> None:
+        self.assertEqual(run("attention_map.py", "gone.html", cwd=self.dir).returncode, 2)
+        self.assertEqual(run("attention_map.py", "good.html", "--save", "../x", cwd=self.dir).returncode, 2)
 
 
 @unittest.skipUnless(shutil.which("node"), "node not installed")

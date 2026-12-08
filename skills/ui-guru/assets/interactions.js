@@ -4,7 +4,7 @@
   plain thing under prefers-reduced-motion. Patterns and numbers: references/interaction-patterns.md
 
   import { swapText, segmented, insertRow, removeRow, scrollFade, rollNumber, undoToast,
-           burst, themeReveal, streamWords, announce } from "./interactions.js";
+           burst, themeReveal, streamWords, showPanel, expandCard, announce } from "./interactions.js";
 */
 
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -280,4 +280,71 @@ export function streamWords(el, text, { chunk = [1, 4], pace = [28, 70], signal 
     };
     tick();
   });
+}
+
+/**
+ * Tabs and steps that slide the way you went: forward enters from the right, back from the left.
+ * `host` holds the panels; all but one are [hidden]. Safe to call again mid-slide.
+ */
+export function showPanel(host, index, { distance = 24, time = 260 } = {}) {
+  const panels = [...host.children];
+  const from = panels.findIndex((p) => !p.hidden && !p.dataset.leaving);
+  const next = panels[index], old = panels[from];
+  if (!next || index === from) return next;
+  panels.forEach((p) => {
+    p.getAnimations().forEach((a) => a.cancel());
+    delete p.dataset.leaving;
+    p.inert = false;
+    if (p !== old) p.hidden = true;
+  });
+  next.hidden = false;
+  if (!old || reduced()) { if (old) old.hidden = true; return next; }
+  const dir = index > from ? 1 : -1, easing = "cubic-bezier(0.2, 0.85, 0.3, 1)";
+  Object.assign(host.style, { display: "grid", overflowX: "clip" });
+  old.style.gridArea = next.style.gridArea = "1 / 1";
+  const turn = String((host.ixTurn = (host.ixTurn || 0) + 1));
+  old.dataset.leaving = turn;
+  old.inert = true;
+  next.animate([{ opacity: 0, transform: `translateX(${dir * distance}px)` }, { opacity: 1, transform: "none" }], { duration: time, easing });
+  const out = old.animate([{ opacity: 1 }, { opacity: 0, transform: `translateX(${-dir * distance}px)` }], { duration: time * 0.6, easing, fill: "forwards" });
+  const leave = () => {
+    if (old.dataset.leaving !== turn) return; // a newer call already took over
+    old.hidden = true; old.inert = false; delete old.dataset.leaving; out.cancel();
+  };
+  out.finished.then(leave).catch(() => {});
+  setTimeout(leave, time); // a background tab may never finish the animation
+  return next;
+}
+
+/**
+ * Open a <dialog> that grows out of the card that was pressed, and shrinks back into it.
+ * Any [data-close] inside the dialog, and Escape, close it. Returns the close function.
+ */
+export function expandCard(card, dialog, { time = 380 } = {}) {
+  if (dialog.open) return () => {};
+  dialog.showModal();
+  let anim = null;
+  if (!reduced()) {
+    const a = card.getBoundingClientRect(), b = dialog.getBoundingClientRect();
+    anim = dialog.animate([
+      { transform: `translate(${a.left - b.left}px, ${a.top - b.top}px)`,
+        clipPath: `inset(0 ${Math.max(0, b.width - a.width)}px ${Math.max(0, b.height - a.height)}px 0 round ${getComputedStyle(card).borderRadius})` },
+      { transform: "none", clipPath: `inset(0 0 0 0 round ${getComputedStyle(dialog).borderRadius})` },
+    ], { duration: time, easing: "cubic-bezier(0.6, 0, 0.3, 1)", fill: "both" });
+  }
+  const stop = new AbortController();
+  const done = () => {
+    if (stop.signal.aborted) return;
+    stop.abort(); anim?.cancel(); if (dialog.open) dialog.close(); card.focus?.();
+  };
+  const close = () => {
+    if (!anim) return done();
+    anim.onfinish = done;
+    if (anim.playbackRate > 0) anim.reverse(); // reverses from wherever it is, so it can be interrupted
+    setTimeout(done, time + 60); // a background tab may never finish the animation
+  };
+  dialog.addEventListener("cancel", (e) => { e.preventDefault(); close(); }, { signal: stop.signal });
+  dialog.addEventListener("click", (e) => { if (e.target.closest("[data-close]")) close(); }, { signal: stop.signal });
+  dialog.addEventListener("close", done, { signal: stop.signal });
+  return close;
 }

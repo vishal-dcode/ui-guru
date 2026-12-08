@@ -1,16 +1,16 @@
 /* Sundial — Dopamine Play (references/styles/dopamine-play.md), playful temperament.
    One stylesheet for all four screens; every screen reads the same task state. */
 :root {
-  --ground: oklch(0.985 0.006 95);
-  --ground-2: oklch(0.96 0.01 95);
-  --ground-3: oklch(0.93 0.012 95);
+  --ground: oklch(0.995 0.002 280);
+  --ground-2: oklch(0.962 0.008 280);
+  --ground-3: oklch(0.928 0.012 280);
   --ink: oklch(0.22 0.03 280);
   --ink-2: oklch(0.42 0.03 280);
   --ink-3: oklch(0.5 0.03 280);
   --line: oklch(0.22 0.03 280 / 0.1);
   --line-strong: oklch(0.22 0.03 280 / 0.18);
   --accent: oklch(0.56 0.2 30);
-  --accent-ink: oklch(0.99 0.005 95);
+  --accent-ink: oklch(0.995 0.002 280);
   --focus: oklch(0.5 0.2 280);
   --hue-sun: oklch(0.86 0.16 90);
   --hue-coral: oklch(0.76 0.15 30);
@@ -28,9 +28,9 @@
 .l-mint { --hue: var(--hue-mint); --deep: oklch(0.45 0.1 160); }
 .l-sky { --hue: var(--hue-sky); --deep: oklch(0.46 0.11 240); }
 .l-lilac { --hue: var(--hue-lilac); --deep: oklch(0.46 0.12 305); }
-[class*="l-"] { --tint: color-mix(in oklch, var(--hue) 24%, var(--ground)); }
+[class*="l-"] { --tint: color-mix(in oklab, var(--hue) 30%, var(--ground)); }
 
-body { background: var(--ground-2); color: var(--ink); font-size: 1rem; line-height: 1.5; }
+body { background: oklch(0.54 0.19 30); color: var(--ink); font-size: 1rem; line-height: 1.5; }
 [class^="ph-"], [class*=" ph-"] { line-height: 1; flex: none; }
 .num { font-variant-numeric: tabular-nums; }
 
@@ -38,10 +38,12 @@ body { background: var(--ground-2); color: var(--ink); font-size: 1rem; line-hei
 .intro { width: min(1400px, 100% - 2 * var(--gutter)); margin: 0 auto; padding: var(--s-12) 0 var(--s-8); display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s-6); flex-wrap: wrap; }
 .intro h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.2rem, 1.6rem + 2vw, 3.4rem); letter-spacing: -0.03em; line-height: 1; display: flex; align-items: center; gap: 14px; }
 .intro h1 svg { width: 0.9em; height: 0.9em; }
-.intro p { color: var(--ink-2); max-width: 46ch; }
+.intro { color: oklch(0.99 0 0); }
+.intro h1 svg rect { stroke: oklch(0.99 0 0); stroke-width: 2; }
+.intro p { max-width: 46ch; }
 .frames { width: min(1400px, 100% - 2 * var(--gutter)); margin: 0 auto var(--s-16); display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-8) 22px; }
 .frame-wrap { display: grid; justify-items: center; gap: var(--s-4); }
-.frame-wrap > p { font-weight: 600; color: var(--ink-2); }
+.frame-wrap > p { font-weight: 600; color: oklch(0.99 0 0); }
 .mk-phone { --mk-w: 312px; --mk-bezel: 9px; --mk-r: 48px; }
 
 /* ---------- Inside a screen ---------- */
@@ -59,7 +61,7 @@ body { background: var(--ground-2); color: var(--ink); font-size: 1rem; line-hei
 .ring::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: var(--ground); }
 .ring span { position: relative; font-family: var(--font-display); font-weight: 700; font-size: 13px; }
 @property --p { syntax: "<number>"; inherits: true; initial-value: 0; }
-.streak-chip { display: inline-flex; align-items: center; gap: 4px; height: 30px; padding: 0 10px; border-radius: 15px; background: color-mix(in oklch, var(--hue-coral) 22%, var(--ground)); color: oklch(0.45 0.15 30); font-weight: 700; font-family: var(--font-display); font-size: 14px; }
+.streak-chip { display: inline-flex; align-items: center; gap: 4px; height: 30px; padding: 0 10px; border-radius: 15px; background: color-mix(in oklab, var(--hue-coral) 22%, var(--ground)); color: oklch(0.45 0.15 30); font-weight: 700; font-family: var(--font-display); font-size: 14px; }
 .streak-chip i { font-size: 16px; }
 
 /* task groups and rows */
@@ -166,7 +168,7 @@ body { background: var(--ground-2); color: var(--ink); font-size: 1rem; line-hei
 @keyframes fade { from { opacity: 0; } }
 
 /* ---------- Streak screen ---------- */
-.streak-hero { margin-top: 10px; border-radius: 28px; padding: 22px 20px; background: color-mix(in oklch, var(--hue-coral) 26%, var(--ground)); box-shadow: var(--highlight); display: grid; gap: 4px; }
+.streak-hero { margin-top: 10px; border-radius: 28px; padding: 22px 20px; background: color-mix(in oklab, var(--hue-coral) 26%, var(--ground)); box-shadow: var(--highlight); display: grid; gap: 4px; }
 .streak-hero .big { font-family: var(--font-display); font-weight: 700; font-size: 84px; line-height: 0.95; letter-spacing: -0.04em; color: oklch(0.42 0.15 30); display: flex; align-items: flex-end; gap: 10px; }
 .streak-hero .big small { font-size: 20px; letter-spacing: 0; margin-bottom: 12px; }
 .streak-hero p { color: oklch(0.4 0.1 30); font-weight: 600; font-size: 14px; }
@@ -195,7 +197,7 @@ body { background: var(--ground-2); color: var(--ink); font-size: 1rem; line-hei
 /* ---------- Focus screen ---------- */
 .focus { display: grid; justify-items: center; gap: 14px; padding-top: 2px; }
 .timer { --t: 1; position: relative; width: 204px; height: 204px; border-radius: 50%; display: grid; place-items: center;
-  background: conic-gradient(var(--hue-sky) calc(var(--t) * 1turn), color-mix(in oklch, var(--hue-sky) 22%, var(--ground)) 0); }
+  background: conic-gradient(var(--hue-sky) calc(var(--t) * 1turn), color-mix(in oklab, var(--hue-sky) 22%, var(--ground)) 0); }
 .timer::before { content: ""; position: absolute; inset: 16px; border-radius: 50%; background: var(--ground); box-shadow: var(--highlight); }
 .timer .digits { position: relative; font-family: var(--font-display); font-weight: 700; font-size: 46px; letter-spacing: -0.02em; color: var(--ink); }
 .timer p { position: absolute; bottom: 52px; font-size: 13px; font-weight: 700; color: var(--ink-3); }
@@ -220,6 +222,7 @@ body { background: var(--ground-2); color: var(--ink); font-size: 1rem; line-hei
 /* ---------- Without frames on small screens: the screens stack ---------- */
 @media (max-width: 720px) {
   body { background: var(--ground); }
+  .intro { color: var(--ink); }
   .intro { padding-top: var(--s-8); }
   .frames { width: 100%; gap: 0; margin-bottom: 0; }
   .frame-wrap { width: 100%; gap: 0; }

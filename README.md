@@ -3,122 +3,140 @@
 </p>
 
 <p align="center">
-  Websites, dashboards and app screens that look designed by a person, checked by scripts before you see them.
+  Helps your AI coding agent design better websites and apps. It builds them, checks them, and maps where visitors will likely look.
 </p>
 
 <p align="center">
-  <a href="#previews">Previews</a> · <a href="#install">Install</a> · <a href="#use">Use it</a> · <a href="#what-the-checks-catch">Checks</a> · <a href="#same-brief-before-and-after">Examples</a> · <a href="#sponsor">Sponsors</a> · <a href="#faq">FAQ</a>
+  <a href="#install">Install</a> · <a href="#what-people-see-first">First looks</a> · <a href="#previews">Previews</a> · <a href="#what-you-get">What you get</a> · <a href="#what-the-checks-catch">Checks</a> · <a href="#sponsors">Sponsors</a> · <a href="#use">Use it</a> · <a href="#faq">FAQ</a>
 </p>
 
-<p align="center">
-  <a href="https://skills.sh/vishal-dcode/ui-guru"><img src="https://skills.sh/b/vishal-dcode/ui-guru" alt="skills.sh"></a>
-  <img src="https://img.shields.io/badge/styles-16-C44728?style=flat-square&labelColor=161614" alt="16 styles">
-  <img src="https://img.shields.io/badge/references-27-C44728?style=flat-square&labelColor=161614" alt="27 references">
-  <img src="https://img.shields.io/badge/checks-lint%20%C2%B7%20contrast%20%C2%B7%20audit-C44728?style=flat-square&labelColor=161614" alt="Built-in checks">
-  <a href="https://github.com/vishal-dcode/ui-guru/actions/workflows/test.yml"><img src="https://img.shields.io/github/actions/workflow/status/vishal-dcode/ui-guru/test.yml?style=flat-square&label=tests&labelColor=161614" alt="tests"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-C44728?style=flat-square&labelColor=161614" alt="MIT"></a>
-</p>
+## Sponsors
+
+<table>
+  <tr>
+    <td width="120" align="center" valign="middle"><a href="https://autoshelf.site"><img src="assets/readme/sponsor-shelf.svg" alt="Shelf" width="56"></a></td>
+    <td valign="middle">
+      <a href="https://autoshelf.site"><b>Shelf</b></a> · A browser extension that tidies your open tabs.<br>
+      Save all your tabs in one click, sort them into shelves, close them, and find any of them again fast.<br>
+      Free to start, on Chrome and Firefox. No account needed, works offline, no tracking.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+**UI Guru is a free [Agent Skill](https://agentskills.io) that teaches AI coding agents to design websites and apps.**
+Your agent picks a style, sets the colours, fonts and spacing, and builds the screens. Then it checks its own work
+and draws a heatmap of where visitors will likely look, to catch a main button that people may miss.
+
+## Install
+
+Run this in your project:
 
 ```bash
 npx skills add vishal-dcode/ui-guru
 ```
 
-<p align="center"><sub>Claude Code · Codex · Cursor · Grok Build · Gemini CLI · Copilot · Windsurf · Antigravity · Kiro · any agent that reads <code>SKILL.md</code></sub></p>
+It adds the skill to every AI agent it finds, using the [`skills`](https://github.com/vercel-labs/skills) tool.
+Add `-g` to use it in all your projects.
 
-**UI Guru is an open-source [Agent Skill](https://agentskills.io) that teaches AI coding agents to
-design and build website and app interfaces.** It gives the agent a design workflow, 16 visual
-styles, 27 reference guides and 8 check scripts. The agent picks a direction, builds a real design
-system (colour, type scale, spacing grid, radius), writes the screens, then lints its own output for
-generic AI patterns, contrast failures and off-system values before it reports back.
+You also need:
 
----
+- **Python 3.9 or newer** to run the checks.
+- **Chrome, Edge or Chromium** to take screenshots and draw heatmaps.
+- **Node 22 or newer**, only for avatars and photos.
 
-## Sponsor
+No account or API key is needed.
 
-<a href="https://autoshelf.site" target="_blank" rel="noopener"><img src="assets/readme/sponsor-shelf.webp" alt="Shelf sponsor: autoshelf.site" title="Shelf sponsor" width="240"></a>
+<details>
+<summary>Claude Code plugin</summary>
+
+Type these inside Claude Code:
+
+```
+/plugin marketplace add vishal-dcode/ui-guru
+/plugin install ui-guru@ui-guru
+```
+
+</details>
+
+<details>
+<summary>Codex plugin</summary>
+
+First, add the plugin list:
+
+```bash
+codex plugin marketplace add vishal-dcode/ui-guru
+```
+
+Then open Plugins in the ChatGPT desktop app, choose **UI Guru** and install it.
+
+</details>
+
+<details>
+<summary>Just one agent: Cursor, Grok, Gemini CLI, Copilot, Windsurf and others</summary>
+
+| Agent | Command |
+|---|---|
+| Claude Code | `npx skills add vishal-dcode/ui-guru -a claude-code` |
+| OpenAI Codex | `npx skills add vishal-dcode/ui-guru -a codex` |
+| Cursor | `npx skills add vishal-dcode/ui-guru -a cursor` |
+| Grok Build | `npx skills add vishal-dcode/ui-guru -a grok` |
+| Gemini CLI | `npx skills add vishal-dcode/ui-guru -a gemini-cli` |
+| GitHub Copilot | `npx skills add vishal-dcode/ui-guru -a github-copilot` |
+| Windsurf | `npx skills add vishal-dcode/ui-guru -a windsurf` |
+| Any other agent | `npx skills add vishal-dcode/ui-guru -a universal` |
+
+Using a chat app that accepts skills? Zip the `skills/ui-guru` folder, upload it, and turn on code execution.
+
+</details>
+
+<details>
+<summary>Download it and link it</summary>
+
+```bash
+git clone https://github.com/vishal-dcode/ui-guru
+```
+
+Then link the skill folder to your agent. For Claude Code on macOS or Linux:
+
+```bash
+ln -s "$PWD/ui-guru/skills/ui-guru" ~/.claude/skills/ui-guru
+```
+
+On Windows PowerShell:
+
+```powershell
+New-Item -ItemType Junction -Path "$HOME\.claude\skills\ui-guru" -Target "$PWD\ui-guru\skills\ui-guru"
+```
+
+Run `git pull` to get updates.
+
+</details>
+
+To update later, run the install command again.
+
+## What people see first
+
+People do not read a whole page. They look at a few things first.
+
+1. The skill decides what visitors should see first, such as the main button.
+2. It makes a heatmap that shows where their eyes will probably go.
+3. It changes one thing, checks again, and keeps the change only if it helped.
+
+The heatmap is a smart guess made on your computer. It does not record real visitors.
+You can see two before and after examples in [Previews](#previews).
 
 ## Previews
 
-Component sheets built with the skill, moving the way it tells an agent to move things: travelling
-indicators, label morphs, rolling digits, drag and drop.
+<img src="assets/readme/cover.webp" alt="Four builds: Relay developer tool, Atelier Noor studio site, Orrery app and Sundial mobile app" width="100%">
 
-<img src="assets/readme/kit-bento.gif" alt="Day widgets in motion: a day pill travels across the week, Join call morphs to Leave call, the focus timer rolls, a task completes, a message badge pops and an Up next item is dragged to the top" width="100%">
 <img src="assets/readme/kit-market.gif" alt="Print market in motion: the chart switches from week to month, a heart pops, a bid rolls from $420 to $440, Follow turns to Following, an upload finishes and the sold card and earnings update" width="100%">
 
-<p align="center">
-  <img src="assets/readme/cover.webp" alt="UI Guru: sites, apps and components built by a coding agent with the skill" width="100%">
-</p>
+<img src="assets/readme/attention-tessera.webp" alt="Tessera heatmaps: before, the Make the board button is not in the first five looks on desktop; after, it is the fourth look on desktop and the first on a phone" width="100%">
+<img src="assets/readme/attention-atelier.webp" alt="Atelier Noor phone heatmaps: before, no main button on the first screen; after, Find a class is the first look" width="100%">
 
-## What it kills
-
-```
- x  purple-to-blue gradients, glowing blobs, gradient text
- x  Inter / Poppins / Montserrat as the brand face
- x  emoji as icons, 3D clip-art, icons in coloured circles on every card
- x  three centred stacks in a row (the template look)
- x  ten greys of text, five accents, a new radius per component
- x  labels stacked above every heading, shouty marketing copy
- x  text that breaks the layout when the name is long
- x  grey text below 4.5:1, hover-only actions, no focus ring
-```
-
-Every line above is a rule in the skill **and** a check one of its scripts runs.
-
-## What you get
-
-```
-  01  ONE QUESTION     "Manual control or select best?" then a Direction Card
-  02  A REAL SYSTEM    OKLCH colour, a type scale, a 4px grid, one radius family
-  03  16 STYLES        Swiss minimal, editorial warm, dark precision, glass,
-                       grain atmosphere, bold kinetic, playful pop, luxury ...
-  04  EVERY SCREEN     sites, dashboards, app flows, AI chat, mobile screens
-  05  EVERY STATE      empty, loading skeleton, error, long data, 320px wide
-  06  MOTION           easing tokens, hero pointer effects, smooth scroll,
-                       drag and drop for boards, calendars and lists
-  07  PLACEHOLDERS     local avatars, credited photos, device mockups
-  08  CHECKS           ui_lint, copy_lint, contrast, design_audit,
-                       layout_probe, project_map, screenshots
-  09  SECOND LOOK      re-scans every page and refines colour, type, radius,
-                       layout and alignment before it reports
-  10  TIDY FILES       a folder tree sized to the project: each screen's files
-                       beside it, shared parts shared, one home for tokens
-  11  ONE CORRECTION   change one thing and it finds the same thing on every
-                       screen, asks, then applies it and remembers why
-```
-
-## What the checks catch
-
-| Script | What it flags |
-|---|---|
-| `ui_lint.py` | gradient text, glow blobs, emoji icons, mixed icon sets, eyebrow labels above headings, hover-only actions, missing focus styles, icon buttons with no name, "Prev / Next" text steppers, boards and calendars nothing can be dragged on |
-| `copy_lint.py` | stock AI phrases ("unlock", "seamless", "in today's world"), shouty caps, filler CTAs |
-| `contrast.py` | colour token pairs below WCAG AA: 4.5:1 for all text, 3:1 for accent UI boundaries |
-| `design_audit.py` | more than 3 font families, 8 font sizes, 5 radius values or 4 hues; spacing off the 4px grid; a weak accent |
-| `layout_probe.py` | measures the rendered page at 1440 and 390: a page that scrolls sideways fails; squeezed columns, tables hiding their key columns, tight small text and oversized sidebar headings warn |
-| `project_map.py` | links and images with nothing behind them, pages that do not exist, import loops, files in the wrong folder; also finds every other place a change applies to |
-| `snap.py` | screenshots at 1440px and 390px wide, so the agent looks at what it built |
-| `check.py` | runs all of the above as a stop hook and reports what it could not check |
-
-Python 3.9+ and the standard library only. No account, API key or network call.
-
-## Built with UI Guru
-
-Same agents, same prompts. Everything below came out of a coding agent with the skill installed,
-first against what it builds without it, then as whole apps, device mockups and a full site.
-
-## Same brief. Before and after.
-
-```
-[ BEFORE ]  what a coding agent builds by default
-[ AFTER  ]  the same agent, same prompt, with UI Guru
-```
-
-<img src="assets/readme/compare-mellow.webp" alt="Mellow: a generic purple gradient hero next to the UI Guru version with flat colour character cards" width="100%">
-<img src="assets/readme/compare-tessera.webp" alt="Tessera: a generic moodboard app next to the UI Guru dark version with a blue accent" width="100%">
-<img src="assets/readme/compare-switchyard.webp" alt="Switchyard: a generic feature-flag landing page next to the UI Guru version" width="100%">
-<img src="assets/readme/compare-relay.webp" alt="Relay CLI: a generic developer-tool landing page next to the UI Guru version" width="100%">
-
-## Apps and multi-screen flows
+### Apps and multi-screen flows
 
 <img src="assets/readme/app-orrery-home.webp" alt="Orrery: an AI agent dashboard" width="100%">
 
@@ -130,11 +148,8 @@ first against what it builds without it, then as whole apps, device mockups and 
 </table>
 
 <img src="assets/readme/app-sundial.webp" alt="Sundial: four screens of one to-do app" width="100%">
-<img src="assets/readme/mobile-new.webp" alt="Mobile screens built with the skill" width="100%">
 
-## Device mockups
-
-<img src="assets/readme/mockups.webp" alt="Laptop, tablet, phone, desk and display mockups" width="100%">
+### Mockups
 
 <table>
   <tr>
@@ -149,126 +164,88 @@ first against what it builds without it, then as whole apps, device mockups and 
   </tr>
 </table>
 
-## A full site
+## What you get
 
-<details>
-<summary>Relay CLI landing page, full length</summary>
-<img src="assets/readme/site-relay.webp" alt="Relay CLI: a full landing page for a developer tool" width="100%">
-</details>
-
-## Install
-
-One command installs into every agent the [`skills`](https://github.com/vercel-labs/skills) CLI finds
-on your machine:
-
-```bash
-npx skills add vishal-dcode/ui-guru
+```
+  01  ONE QUESTION     You choose: answer a few questions, or let it decide
+  02  ONE DESIGN       Colours, fonts and spacing that match on every screen
+  03  16 STYLES        Clean, magazine, dark, glass, playful, luxury and more
+  04  EVERY SCREEN     Websites, dashboards, apps, AI chat and phone screens
+  05  EVERY CASE       Empty, loading, error, very long text, small phones
+  06  MOVEMENT         Smooth animation and drag and drop
+  07  STAND-INS        Avatars, photos with credit, phone and laptop mockups
+  08  CHECKS           Finds design mistakes before you see them
+  09  SECOND LOOK      Goes over every page again and improves it
+  10  TIDY FILES       Puts each file in a sensible place
+  11  FIX IT ONCE      Change one thing, and it asks about the same thing
+                       on your other screens
+  12  FIRST LOOKS      Shows where visitors will likely look
 ```
 
-Add `-g` to install for all your projects instead of the current one.
+## What the checks catch
 
-| Tool | Install |
+| Check | What it finds |
 |---|---|
-| **Claude Code** | `/plugin marketplace add vishal-dcode/ui-guru` then `/plugin install ui-guru@ui-guru`, or `npx skills add vishal-dcode/ui-guru -a claude-code` |
-| **OpenAI Codex** | `npx skills add vishal-dcode/ui-guru -a codex` (installs to `.agents/skills`) |
-| **Cursor** | `npx skills add vishal-dcode/ui-guru -a cursor` |
-| **Grok Build** | `npx skills add vishal-dcode/ui-guru -a grok` (installs to `.grok/skills`; Grok also reads the plugin marketplace above) |
-| **Gemini CLI** | `npx skills add vishal-dcode/ui-guru -a gemini-cli` |
-| **GitHub Copilot** | `npx skills add vishal-dcode/ui-guru -a github-copilot` |
-| **Windsurf** | `npx skills add vishal-dcode/ui-guru -a windsurf` |
-| **Any other harness** | `npx skills add vishal-dcode/ui-guru -a universal` (the shared `.agents/skills` folder) |
-| **Chat apps with skill upload** | zip `skills/ui-guru` and upload it; turn code execution on so the checks can run |
+| `ui_lint.py` | Signs of a generic AI design, such as gradient text, cream backgrounds or emoji used as icons. Buttons that are hard to use. |
+| `copy_lint.py` | Empty marketing words, such as "unlock" and "seamless". Text in all capitals. |
+| `contrast.py` | Text that is too faint to read. |
+| `design_audit.py` | Too many fonts, sizes, corner shapes or colours. Uneven spacing. |
+| `layout_probe.py` | Pages that scroll sideways or get squeezed on a phone. |
+| `project_map.py` | Broken links, missing images and files in the wrong place. |
+| `attention_map.py` | A main button that people may miss, or two buttons fighting for attention. |
+| `snap.py` | Takes desktop and phone screenshots, so the agent can see its work. |
+| `check.py` | Runs the checks together and says what it could not check. |
 
-<details>
-<summary>Manual install</summary>
-
-Copy `skills/ui-guru` into your agent's skills folder: `.agents/skills/ui-guru` in a project, or
-`~/.agents/skills/ui-guru` for all projects. Grok Build also reads `.grok/skills/`, Claude Code
-`.claude/skills/`.
-
-</details>
+The checks run on your computer. They need no account.
 
 ## Use
 
-Just ask. The skill picks itself up when the request is about UI.
+Just ask in plain words. For example:
 
 ```
 Build a landing page for my ceramics studio
-Redesign our dashboard, it looks generic
-Make the onboarding flow for our fitness app, four screens
-Polish this pricing page, it looks AI-made
-Put our app in a phone and laptop mockup for the hero
+Redesign our dashboard, it looks boring
+Make four welcome screens for our fitness app
+This pricing page looks AI-made. Fix it
+Show our app on a phone and a laptop
 ```
 
-It always starts with one question:
+It starts by asking one question:
 
 ```
 How do you want to work?
-  1. Manual control   at least six questions: screens, stack, audience, feeling, tone, style
-  2. Select best      it decides, shows its Direction Card, then builds
-```
-
-## Stacks
-
-HTML and CSS, React, Next.js, Vue, Svelte and Astro, with Tailwind or plain CSS. UI Guru builds in
-the stack your project already uses.
-
-## Repository layout
-
-```
-ui-guru/
-  skills/ui-guru/       the skill that gets installed
-    SKILL.md            workflow and house rules
-    references/         27 guides (typography, colour, layout, components, motion, hero,
-                        placeholders, mockups, screens, copy, icons, quality, refine pass,
-                        anti-patterns, checklist ...) and 16 style files
-    assets/             foundation.css, motion, skeletons, loaders, interactions,
-                        drag and drop (drag.js), 9 hero pointer effects, device mockup
-                        frames, component sheets
-    scripts/            ui_lint.py, copy_lint.py, contrast.py, design_audit.py,
-                        layout_probe.py, project_map.py, check.py, snap.py, avatars.mjs, photos.mjs
-  examples/             pages built with the skill, and the "before" versions
-  tests/                unittest suite for the scripts
-  .claude-plugin/       plugin and marketplace manifest
-  .codex-plugin/        Codex plugin manifest
-  .cursor-plugin/       Cursor plugin manifest
-  AGENTS.md             instructions for agents working in this repo
-  llms.txt              short index for language models
+  1. Manual control   you answer a few questions first
+  2. Select best      it decides, shows you the plan, then builds
 ```
 
 ## FAQ
 
 ### What is UI Guru?
-UI Guru is a free, MIT-licensed Agent Skill that makes AI coding agents produce distinctive,
-accessible website and app UI instead of the generic template look. It is a folder of instructions,
-references and Python check scripts that the agent reads and runs.
+> A free skill that helps AI coding agents make websites and apps that do not all look the same.
+> It is a folder of design guides and checks that your agent reads and runs.
 
-### Which AI tools does UI Guru work with?
-UI Guru works with any tool that reads the Agent Skills format: Claude Code, OpenAI Codex, Cursor,
-Grok Build, Gemini CLI, GitHub Copilot, Windsurf, Antigravity, Kiro and others. The install table
-above has the command for each.
+### Which AI tools does it work with?
+> Claude Code, OpenAI Codex, Cursor, Grok Build, Gemini CLI, GitHub Copilot, Windsurf, Antigravity,
+> Kiro and other tools that support Agent Skills. See [Install](#install).
 
-### Does UI Guru need anything installed?
-The checks need Python 3.9+ and nothing else. Screenshots need Chrome, Edge or Chromium; without
-one, the skill says what it could not check. Node 22+ is needed only for local avatars and photos.
+### Do I need to install anything else?
+> Python for the checks, and Chrome or Edge for screenshots. Without a browser, the skill tells you
+> what it could not check. Node is needed only for avatars and photos.
 
 ### Will every site look the same?
-No. UI Guru picks one of 16 styles from your product and audience. Its last test is the swap test:
-if a competitor's name would fit the page unchanged, it pushes the direction further.
+> No. It chooses one of 16 styles to fit your product and the people who use it.
 
 ### Are the fonts, icons and photos free to use?
-Yes. It recommends Fontshare and Google fonts, Phosphor icons, DiceBear avatars generated on your
-machine and openly licensed photos, and it names the licence of each in its report.
+> It suggests free ones and tells you the licence of each.
 
-### Does UI Guru work on an existing project?
-Yes. Point it at a page, a component or a screenshot and ask for a redesign or a polish pass.
+### Can I use it on a project I already have?
+> Yes. Show it a page or a screenshot and ask it to redesign or improve it.
 
 ## Contributing
 
-Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) and
-[CHANGELOG.md](CHANGELOG.md). Credits for inspiration and third-party assets are in
-[CREDITS.md](CREDITS.md).
+Ideas, bug reports and changes are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) to start.
+See what changed in [CHANGELOG.md](CHANGELOG.md), and who we thank in [CREDITS.md](CREDITS.md).
 
 ## Licence
 
-[MIT](LICENSE). What you build with it is yours.
+[MIT](LICENSE). It is free to use, and what you build with it is yours.

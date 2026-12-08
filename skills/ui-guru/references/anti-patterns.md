@@ -29,6 +29,7 @@ composition and typography carry most of the identity.
 - Default line heights (1.5 on 72px headings), no negative tracking on large type.
 
 ## Colour and surface
+- Cream, beige, ivory or pastel-paper page grounds, usually with a serif and terracotta (house rule 14).
 - Purple-to-blue or pink-to-orange gradients as the brand.
 - Indigo-500 / violet primary by default.
 - Glassmorphism on every card; blur everywhere.

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Neap: a wall clock for the tide</title>
+<meta name="description" content="Neap is a wall clock with one hand. It shows how long until high or low water, with no app and no screen.">
+<meta name="theme-color" content="#f3f6f7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23fff' stroke='%23141a1d' stroke-width='2'/%3E%3Cpath d='M16 16l8 5' stroke='%230a7fa6' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/foundation.css">
+<link rel="stylesheet" href="assets/motion.css">
+<link rel="stylesheet" href="styles.css">
+<script src="neap.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="top container">
+  <a class="logo" href="#main" aria-label="Neap, home"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M12 12l6 3.6"/></svg>Neap</a>
+  <nav aria-label="Main"><a href="#parts">Parts</a><a href="#specs">Specs</a></nav>
+</header>
+
+<main id="main">
+  <section class="hero container">
+    <div class="words">
+      <h1>The sea has its own clock.</h1>
+      <p class="lead">Neap hangs on your wall and shows how long until high or low water. One hand, no app, no screen.</p>
+      <div class="buy">
+        <a class="btn pressable" href="#reserve" data-attention="main">Reserve one</a>
+        <p><b class="num">€180</b> Ships in spring. Pay then.</p>
+      </div>
+    </div>
+
+    <div class="clock">
+      <svg class="dial" viewBox="0 0 600 600" role="img" aria-label="The Neap dial: high water at the top, low water at the bottom, hours left around the edge">
+        <circle class="rim" cx="300" cy="300" r="296"/><circle class="plate" cx="300" cy="300" r="282"/>
+        <path class="minor" d="M333.1 559.9L334.3 569.8M365.6 553.7L368.1 563.3M397.1 543.4L400.8 552.6M454.9 511.3L460.8 519.4M480.3 490.1L487.2 497.3M502.9 465.8L510.6 472.1M537.9 409.8L547.0 413.9M549.9 378.9L559.4 381.9M557.8 346.7L567.6 348.5M561.3 280.7L571.3 279.9M556.8 247.9L566.6 245.9M548.1 215.9L557.6 212.7M519.2 156.5L527.5 151.0M499.3 129.9L506.9 123.5M476.3 106.2L483.0 98.8M422.1 68.2L426.8 59.4M391.9 54.7L395.4 45.3M360.2 45.0L362.5 35.3M327.6 39.5L328.6 29.5M266.9 40.1L265.7 30.2M234.4 46.3L231.9 36.7M202.9 56.6L199.2 47.4M145.1 88.7L139.2 80.6M119.7 109.9L112.8 102.7M97.1 134.2L89.4 127.9M62.1 190.2L53.0 186.1M50.1 221.1L40.6 218.1M42.2 253.3L32.4 251.5M38.7 319.3L28.7 320.1M43.2 352.1L33.4 354.1M51.9 384.1L42.4 387.3M80.8 443.5L72.5 449.0M100.7 470.1L93.1 476.5M123.7 493.8L117.0 501.2M177.9 531.8L173.2 540.6M208.1 545.3L204.6 554.7M239.8 555.0L237.5 564.7M272.4 560.5L271.4 570.5"/><path class="major" d="M421.2 518.7L431.8 537.9M512.0 432.5L530.6 444.2M549.7 313.2L571.6 314.3M524.7 190.5L544.5 180.9M443.5 95.3L456.1 77.3M178.8 81.3L168.2 62.1M88.0 167.5L69.4 155.8M50.3 286.8L28.4 285.7M75.3 409.5L55.5 419.1M156.5 504.7L143.9 522.7M300.0 60.0L300.0 28.0M300.0 540.0L300.0 572.0"/>
+        <g class="hours"><text x="429.7" y="114.9">5</text><text x="503.2" y="201.0">4</text><text x="525.7" y="311.9">3</text><text x="491.6" y="419.8">2</text><text x="409.5" y="497.7">1</text><text x="170.3" y="485.1">5</text><text x="96.8" y="399.0">4</text><text x="74.3" y="288.1">3</text><text x="108.4" y="180.2">2</text><text x="190.5" y="102.3">1</text></g>
+        <text class="end" x="300" y="98">High</text><text class="end" x="300" y="516">Low</text>
+        <g class="hand" id="hand"><path d="M300 352V84"/><circle cx="300" cy="300" r="11"/></g>
+      </svg>
+      <div class="tide">
+        <output id="say" for="turn">Falling. Low water in 4 h 35 min</output>
+        <div class="wave">
+          <svg viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L6.2 6.1L12.5 6.2L18.8 6.5L25.0 6.9L31.2 7.4L37.5 8.0L43.8 8.7L50.0 9.5L56.2 10.4L62.5 11.4L68.8 12.5L75.0 13.6L81.2 14.9L87.5 16.2L93.8 17.6L100.0 19.0L106.2 20.5L112.5 22.1L118.8 23.6L125.0 25.3L131.2 26.9L137.5 28.6L143.8 30.3L150.0 32.0L156.2 33.7L162.5 35.4L168.8 37.1L175.0 38.7L181.2 40.4L187.5 41.9L193.8 43.5L200.0 45.0L206.2 46.4L212.5 47.8L218.8 49.1L225.0 50.4L231.2 51.5L237.5 52.6L243.8 53.6L250.0 54.5L256.2 55.3L262.5 56.0L268.8 56.6L275.0 57.1L281.2 57.5L287.5 57.8L293.8 57.9L300.0 58.0L306.2 57.9L312.5 57.8L318.8 57.5L325.0 57.1L331.2 56.6L337.5 56.0L343.8 55.3L350.0 54.5L356.2 53.6L362.5 52.6L368.8 51.5L375.0 50.4L381.2 49.1L387.5 47.8L393.8 46.4L400.0 45.0L406.2 43.5L412.5 41.9L418.8 40.4L425.0 38.7L431.2 37.1L437.5 35.4L443.8 33.7L450.0 32.0L456.2 30.3L462.5 28.6L468.8 26.9L475.0 25.3L481.2 23.6L487.5 22.1L493.8 20.5L500.0 19.0L506.2 17.6L512.5 16.2L518.8 14.9L525.0 13.6L531.2 12.5L537.5 11.4L543.8 10.4L550.0 9.5L556.2 8.7L562.5 8.0L568.8 7.4L575.0 6.9L581.2 6.5L587.5 6.2L593.8 6.1L600.0 6.0"/></svg>
+          <span class="dot" id="dot" aria-hidden="true"></span>
+          <input id="turn" type="range" min="0" max="745" step="5" value="100" aria-label="Time since high water">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="parts" id="parts">
+    <div class="container parts-grid">
+      <div class="parts-copy">
+        <h2>Five parts. You can replace every one.</h2>
+        <ul class="rows" role="list">
+        <li class="row">
+          <h3><button type="button" aria-expanded="true" aria-controls="p-glass" data-for="glass"><span>Glass</span><span class="dim mono">3 mm</span><i aria-hidden="true"></i></button></h3>
+          <div class="fold" id="p-glass"><p>Mineral glass, held by a friction ring. Twist it off with two hands to clean it or reach the hand.</p></div>
+        </li>
+        <li class="row">
+          <h3><button type="button" aria-expanded="false" aria-controls="p-hand" data-for="hand"><span>Hand</span><span class="dim mono">11 g</span><i aria-hidden="true"></i></button></h3>
+          <div class="fold" id="p-hand"><p>One aluminium hand. It goes round once every 12 hours and 25 minutes, the usual time from one high water to the next.</p></div>
+        </li>
+        <li class="row">
+          <h3><button type="button" aria-expanded="false" aria-controls="p-dial" data-for="dial"><span>Dial</span><span class="dim mono">1 mm</span><i aria-hidden="true"></i></button></h3>
+          <div class="fold" id="p-dial"><p>Printed steel. The right half counts down to low water, the left half counts down to high.</p></div>
+        </li>
+        <li class="row">
+          <h3><button type="button" aria-expanded="false" aria-controls="p-movement" data-for="movement"><span>Movement</span><span class="dim mono">56 mm</span><i aria-hidden="true"></i></button></h3>
+          <div class="fold" id="p-movement"><p>A quartz tide movement on one AA battery. It lifts out with a coin, and any standard 56 mm one fits back in.</p></div>
+        </li>
+        <li class="row">
+          <h3><button type="button" aria-expanded="false" aria-controls="p-case" data-for="case"><span>Case</span><span class="dim mono">240 mm</span><i aria-hidden="true"></i></button></h3>
+          <div class="fold" id="p-case"><p>Turned ash, oiled, with a keyhole slot in the back. One screw in the wall is enough.</p></div>
+        </li>
+        </ul>
+      </div>
+      <svg class="figure" viewBox="56 0 472 700" role="img" aria-label="Exploded drawing of the clock: glass, hand, dial, movement and case on one axis">
+        <path class="axis" d="M280 20V690"/><g class="part" data-part="case"><path class="face" d="M80 556v44a200 84.0 0 0 0 400 0v-44"/><ellipse class="face" cx="280" cy="556" rx="200" ry="84.0"/><ellipse cx="280" cy="556" rx="184" ry="77.3"/><path d="M98 562a184 77 0 0 0 364 0"/></g><g class="part" data-part="movement"><path class="face" d="M176 446v26a104 43.7 0 0 0 208 0v-26"/><ellipse class="face" cx="280" cy="446" rx="104" ry="43.7"/><path class="face" d="M250.0 426.4L255.0 422.7L259.9 423.0L262.2 427.1L266.1 427.7L274.0 425.1L278.3 426.2L276.6 430.4L279.7 431.5L289.4 430.4L292.4 432.1L287.0 435.7L288.8 437.2L298.8 437.8L300.0 439.8L291.8 442.3L292.0 444.0L300.8 446.1L300.0 448.2L290.2 449.1L288.8 450.8L295.0 454.1L292.4 455.9L282.5 455.2L279.7 456.5L282.4 460.6L278.3 461.8L269.8 459.6L266.1 460.3L264.8 464.5L259.9 465.0L254.1 461.6L250.0 461.6L245.0 465.3L240.1 465.0L237.8 460.9L233.9 460.3L226.0 462.9L221.7 461.8L223.4 457.6L220.3 456.5L210.6 457.6L207.6 455.9L213.0 452.3L211.2 450.8L201.2 450.2L200.0 448.2L208.2 445.7L208.0 444.0L199.2 441.9L200.0 439.8L209.8 438.9L211.2 437.2L205.0 433.9L207.6 432.1L217.5 432.8L220.3 431.5L217.6 427.4L221.7 426.2L230.2 428.4L233.9 427.7L235.2 423.5L240.1 423.0L245.9 426.4Z"/><path class="face" d="M333.0 440.6L338.0 437.0L342.9 437.6L343.0 441.7L345.9 442.6L355.2 441.2L358.1 442.9L351.8 446.1L352.7 447.5L362.0 449.0L361.6 451.1L351.8 451.9L350.3 453.2L355.2 456.8L351.6 458.3L343.0 456.3L339.8 456.9L338.0 461.0L333.0 461.2L329.5 457.3L326.2 456.9L318.5 459.5L314.4 458.3L317.7 454.4L315.7 453.2L305.7 453.2L304.4 451.1L313.0 449.0L313.3 447.5L305.7 444.8L307.9 442.9L317.7 443.6L320.1 442.6L318.5 438.5L323.1 437.6L329.5 440.7Z"/><ellipse cx="250" cy="444" rx="8" ry="3.4"/><ellipse cx="333" cy="449" rx="6" ry="2.5"/></g><g class="part" data-part="dial"><path class="face" d="M80 330v5a200 84.0 0 0 0 400 0v-5"/><ellipse class="face" cx="280" cy="330" rx="200" ry="84.0"/><path d="M280.0 259.4L280.0 253.6M323.5 261.8L327.1 256.2M364.0 268.9L371.0 263.8M398.8 280.1L408.7 275.9M425.5 294.7L437.6 291.8M442.3 311.7L455.8 310.2M448.0 330.0L462.0 330.0M442.3 348.3L455.8 349.8M425.5 365.3L437.6 368.2M398.8 379.9L408.7 384.1M364.0 391.1L371.0 396.2M323.5 398.2L327.1 403.8M280.0 400.6L280.0 406.4M236.5 398.2L232.9 403.8M196.0 391.1L189.0 396.2M161.2 379.9L151.3 384.1M134.5 365.3L122.4 368.2M117.7 348.3L104.2 349.8M112.0 330.0L98.0 330.0M117.7 311.7L104.2 310.2M134.5 294.7L122.4 291.8M161.2 280.1L151.3 275.9M196.0 268.9L189.0 263.8M236.5 261.8L232.9 256.2"/><ellipse cx="280" cy="330" rx="12" ry="5.0"/></g><g class="part" data-part="hand"><path class="thick" d="M244.8 220.0L419.1 249.6"/><ellipse class="face" cx="280" cy="226" rx="13" ry="5.5"/></g><g class="part" data-part="glass"><path class="face" d="M80 100v7a200 84.0 0 0 0 400 0v-7"/><ellipse class="face" cx="280" cy="100" rx="200" ry="84.0"/><ellipse cx="280" cy="100" rx="188" ry="79.0"/><path d="M228.0 87.4L150.1 68.5M209.1 76.7L161.8 61.2"/></g>
+      </svg>
+    </div>
+  </section>
+
+  <section class="specs container" id="specs">
+    <h2>Set it once. Check it at the next full moon.</h2>
+    <dl><div><dt>Diameter</dt><dd>240 mm</dd></div><div><dt>Depth</dt><dd>48 mm</dd></div><div><dt>Weight</dt><dd>690 g</dd></div><div><dt>Battery</dt><dd>One AA, about a year</dd></div><div><dt>Setting</dt><dd>Once, at a high water near a full or new moon</dd></div><div><dt>Suits</dt><dd>Coasts with two tides a day</dd></div></dl>
+    <p class="note">A tide clock follows the moon, so wind and air pressure can move the real tide by half an hour or more. Use official tide tables for boating and swimming.</p>
+  </section>
+
+  <section class="reserve" id="reserve">
+    <div class="container reserve-grid">
+      <h2>Hang the sea in the hall.</h2>
+      <form id="form" novalidate>
+        <label for="email">Email</label>
+        <div class="field"><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="msg" required><button class="btn pressable" type="submit">Reserve one</button></div>
+        <p id="msg" role="status">We write once, when yours is ready. €180, paid then.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot container"><p>Neap is a demo product. Names, prices and measurements are illustrative.</p></footer>
+</body>
+</html>

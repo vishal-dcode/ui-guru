@@ -149,7 +149,7 @@ the user wants options.
 | Calm pro | swiss-minimal | crisp | sustainable | dense lists, hairlines, one citrus accent |
 | Night studio | cinematic-dark | fluid | liquid glass | dark atmospheric ground, glass composer, serif italic titles |
 | Daily joy | dopamine-play | playful | gamified | colour per list, springy checks, streaks |
-| Paper desk | editorial-warm | quiet | collage | serif headings, paper texture, photos of the work |
+| Paper desk | editorial-warm | quiet | collage | serif headings, paper grain on white, photos of the work |
 
 Build only the variant chosen; when asked for options, build each as its own small set of screens
 sharing nothing but the content.

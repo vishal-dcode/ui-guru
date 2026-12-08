@@ -20,6 +20,7 @@ What it runs, from the page's folder:
                        hidden table columns and tight tracking warn (a missing browser only warns)
   3d. project_map.py  broken links, dead pages, import loops, files in the wrong folder (report only); while a
                        build is armed it also refreshes .ui-guru/map.md
+  3e. attention_map.py  estimate of the first looks: does the headline and the main action win (report only)
   4. snap.py        screenshots at 1440 and 390 into .ui-guru/shots (a missing browser only warns)
 The hook blocks at most 3 rounds, then lets the turn end and says what is still open.
 State lives in .ui-guru/build.json next to where --start ran.
@@ -142,6 +143,14 @@ def check(page: Path, root: Path | None, widths: str, shots: bool, base: Path | 
     report.append("[MAP] project structure (references/project-structure.md; report only):\n"
                   + ("\n".join(found[:12] + ([f"+{len(found) - 12} more: run project_map.py"] if len(found) > 12 else []))
                      or (tail(out, 3) if code else "every file is linked and in its place")))
+
+    att = [str(HERE / "attention_map.py"), str(page), "--widths", widths, "--no-image"]
+    if root:
+        att += ["--root", str(root)]
+    code, out = run(att, folder)
+    keep = [l for l in out.splitlines() if l.startswith(("UI GURU", "  first looks", "  main thing", "WARN", "NOTE"))]
+    report.append("[LOOKS] what people likely see first (references/attention.md; an estimate, report only):\n"
+                  + ("\n".join(keep) or tail(out, 3)))
 
     if shots:
         args = [str(HERE / "snap.py"), str(page), "--widths", widths, "--out", str(Path.cwd() / STATE_DIR / "shots")]

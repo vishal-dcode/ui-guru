@@ -23,9 +23,9 @@ that drift with the pointer, colour used like a stage light. Confident and fun. 
   Body 16 to 18px, weight 400 to 500.
 
 ## Colour
-Dark stage + cream ink + one electric accent (or the reverse):
+Dark stage + white ink + one electric accent (or the reverse):
 ```
---ground: oklch(0.15 0.008 150); --ink: oklch(0.98 0.03 100) /* cream */;
+--ground: oklch(0.15 0.008 150); --ink: oklch(0.98 0.004 100) /* white */;
 --accent: oklch(0.88 0.24 140) /* electric green */ or oklch(0.7 0.25 30) /* hot orange */;
 3D objects: glossy gradients in 2 hues (orange + pink, violet + magenta) - the style's allowed
 gradient, ONLY on the objects.

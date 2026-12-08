@@ -21,13 +21,13 @@ over a card, solid colour fields, everything a little squishy. Dials C4 Co5 D2 M
 - Display 64 to 120px, weight 700 to 800, tracking -0.04em, line height 0.95. Body 17 to 18px.
 
 ## Colour
-Two or three saturated colours used as fields, one dark ink, one cream:
+Two or three saturated colours used as fields, one dark ink, one white:
 ```
---cream: oklch(0.97 0.03 95); --ink: oklch(0.2 0.02 270);
+--white: oklch(0.99 0.003 95); --ink: oklch(0.2 0.02 270);
 --pop-1: oklch(0.88 0.18 100) /* sunny yellow */; --pop-2: oklch(0.68 0.2 25) /* tomato */;
 --pop-3: oklch(0.75 0.15 155) /* mint */; --pop-4: oklch(0.64 0.19 265) /* violet, only if not the brand */
 ```
-Text on colour fields must still pass 4.5:1: ink on every pop colour (5.2:1 or more); cream or white on none of them.
+Text on colour fields must still pass 4.5:1: ink on every pop colour (5.2:1 or more); white on none of them.
 
 ## Shape
 Radius 20 / 28 / 999 (pills). Buttons 52 to 56px tall pills with a 2px ink border and a hard offset

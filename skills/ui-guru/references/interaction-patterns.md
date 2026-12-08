@@ -262,6 +262,52 @@ seconds; the log is a list; Stop is a real button with a keyboard shortcut (Esca
 Rules: celebrations scale with the size of the achievement (a saved setting gets a word, finishing
 onboarding can get a sprinkle); never block the next action; every confirmation also exists as text.
 
+## 11b. Cards that expand
+
+Job: open the detail of a card without losing your place. The panel grows out of the pressed card and shrinks back
+into it, so people see where it came from.
+
+- Grow on `--ease-in-out`, 320 to 420ms; close on the same path, a little faster. Reveal by clipping, never by
+  stretching the text.
+- The card is a real button or link. The detail is a `<dialog>` (or a page with its own address when people will
+  share it). Escape, a visible close button and Back all close it; focus returns to the card.
+- Closing mid-way reverses from where it is.
+
+Reduced motion: the dialog just opens. JS: `expandCard(card, dialog)`; across pages use View Transitions
+(`view-transition-name`) or Motion `layoutId`.
+
+## 11c. Icon morph
+
+Job: one button, two meanings: play and pause, menu and close, plus and check, show and hide.
+
+- Both icons sit in the same spot; one turns and fades out while the other turns in. Same size, same stroke weight.
+- Only when the two are opposite states of one control. Different actions get different buttons.
+- The accessible name says what pressing does now; `aria-pressed` or `aria-expanded` carries the state.
+
+Reduced motion: plain swap. CSS: `.ico-swap` (no JS; follows `aria-pressed`, `aria-expanded` or `.is-on`).
+
+## 11d. Buttons that grow
+
+Job: keep a row quiet as icons, and show the words when someone is about to press.
+
+- The label opens on hover and keyboard focus. On touch it is always shown, because there is no hover.
+- The icon stays where it is; only the far side grows. The label is real text, so it is also the button's name.
+- For secondary actions only, never the main action, and never where growing would push a neighbour under the pointer.
+- A button that grows into a field or a progress bar is a morph (1).
+
+Reduced motion: the label appears at once. CSS: `.btn-expand`.
+
+## 11e. Slide in the direction you went
+
+Job: make tabs, steps, dates and pages feel like places side by side.
+
+- Forward: the new panel comes from the right and the old one leaves to the left. Back: the other way round.
+- Short travel (16 to 32px) with a fade, 220 to 300ms; the old panel leaves faster. A full-width slide is for phones.
+- Match the order people see: left to right for tabs, up and down for a vertical list, mirrored in right-to-left languages.
+- A quick second press must not queue: jump to the newest panel.
+
+Reduced motion: swap at once. JS: `showPanel(host, index)`, with `segmented(el, { onChange: (_, i) => showPanel(host, i) })`.
+
 ## 12. Drag and drop (boards, calendars, ordered lists)
 
 Job: let people move a thing to where it belongs by moving it, instead of opening it and editing a
@@ -360,6 +406,10 @@ touch. HTML5 drag events are right for one job only: files dropped from the desk
 | the same control in a new state | morph (1) |
 | which option is selected | shared indicator (2) |
 | something opened on top of something | stack (3) |
+| the detail of a card | expanding card (11b) |
+| one control with two opposite states | icon morph (11c) |
+| a quiet row of secondary actions | button that grows (11d) |
+| the next or previous tab, step or date | directional slide (11e) |
 | a destructive action that can be undone | undo window (4) |
 | a value changing | rolling digits (5) |
 | items added, removed or sorted | grow and shrink rows (6) |

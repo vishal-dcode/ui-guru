@@ -55,7 +55,7 @@
 Offer the 3 styles from `styles/index.md` that best fit Q1 to Q5, plus "Choose for me".
 Each option's description = the style's one-line feel + one signature move. Example options:
 - Dark Precision (near-black, hairlines, mono labels, real product UI in the hero)
-- Editorial Warm (big serif, warm paper, photographs lead, slow elegant motion)
+- Editorial Warm (big serif, photographs lead, slow elegant motion)
 - Choose for me (I pick the best fit and show you the Direction Card)
 
 When the question tool supports previews, show a tiny ASCII sketch of each style's hero.

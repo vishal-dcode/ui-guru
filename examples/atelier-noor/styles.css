@@ -1,17 +1,17 @@
-/* Atelier Noor — Editorial Warm (references/styles/editorial-warm.md) */
+/* Atelier Noor — Editorial Warm layout and type, cobalt glaze palette (references/styles/editorial-warm.md) */
 :root {
-  --ground: oklch(0.975 0.008 85);
-  --ground-2: oklch(0.95 0.012 85);
-  --ground-3: oklch(0.93 0.014 85);
-  --ink: oklch(0.2 0.012 60);
-  --ink-2: oklch(0.42 0.014 60);
-  --ink-3: oklch(0.55 0.014 60);
-  --line: oklch(0.2 0.012 60 / 0.14);
-  --line-strong: oklch(0.2 0.012 60 / 0.28);
-  --accent: oklch(0.52 0.13 40);
-  --accent-hover: oklch(0.47 0.13 40);
-  --accent-ink: oklch(0.98 0.008 85);
-  --focus: oklch(0.52 0.13 40);
+  --ground: oklch(0.99 0.002 250);
+  --ground-2: oklch(0.955 0.01 255);
+  --ground-3: oklch(0.92 0.018 258);
+  --ink: oklch(0.2 0.05 265);
+  --ink-2: oklch(0.4 0.04 265);
+  --ink-3: oklch(0.5 0.035 265);
+  --line: oklch(0.2 0.05 265 / 0.14);
+  --line-strong: oklch(0.2 0.05 265 / 0.28);
+  --accent: oklch(0.47 0.22 264);
+  --accent-hover: oklch(0.41 0.2 264);
+  --accent-ink: oklch(0.99 0.002 250);
+  --focus: oklch(0.47 0.22 264);
 
   --font-display-stack: "Instrument Serif", "Times New Roman", serif;
   --font-text-stack: "Hanken Grotesk", ui-sans-serif, sans-serif;
@@ -83,34 +83,37 @@ h3 { font-family: var(--font-text); font-weight: 500; letter-spacing: -0.01em; }
 }
 
 /* ---------- Hero ---------- */
-.hero { position: relative; padding-block: clamp(48px, 9vw, 120px) clamp(200px, 22vw, 320px); overflow: clip; }
+.hero { position: relative; padding-block: clamp(48px, 9vw, 120px) clamp(64px, 7vw, 104px); overflow: clip; }
 .hero-copy { position: relative; z-index: 2; pointer-events: none; }
 .hero-title { font-size: var(--t-display); line-height: 0.9; }
 .hero-title .line:nth-child(2) { padding-left: 0.9em; }
 .hero-title em { font-style: italic; color: var(--accent); }
+.hero-title .line { padding-bottom: 0.16em; margin-bottom: -0.16em; } /* room for the y and the comma */
+.hero-offer { pointer-events: auto; margin-top: clamp(28px, 4vw, 56px); max-width: 23.5rem; display: grid; gap: 24px; justify-items: start; }
+.hero-offer p { font-size: var(--t-lead); line-height: 1.45; color: var(--ink-2); }
 
 .collage { position: absolute; inset: 0; z-index: 1; }
 .collage .img-ph { position: absolute; margin: 0; }
-/* The collage keeps clear of the headline: one tall frame in the right column, three in the band below */
+/* The collage keeps clear of the words: one tall frame in the right column, three in the band right of the offer */
 .c1 { width: clamp(120px, 15vw, 240px); aspect-ratio: 4 / 5; right: 4%; top: 6%; }
-.c2 { width: clamp(110px, 13vw, 200px); aspect-ratio: 1; left: 40%; bottom: 9%; }
-.c3 { width: clamp(100px, 12vw, 190px); aspect-ratio: 4 / 5; left: 9%; bottom: 3%; }
-.c4 { width: clamp(90px, 10vw, 160px); aspect-ratio: 1; right: 17%; bottom: 2%; }
+.c2 { width: clamp(110px, 13vw, 200px); aspect-ratio: 1; left: 41%; bottom: 10%; }
+.c3 { width: clamp(100px, 12vw, 190px); aspect-ratio: 4 / 5; left: 61%; bottom: 4%; }
+.c4 { width: clamp(90px, 10vw, 160px); aspect-ratio: 1; right: 7%; bottom: 13%; }
 @media (max-width: 760px) {
   .c2, .c4 { display: none; }
   .c1 { right: 4%; top: auto; bottom: 2%; }
-  .c3 { left: auto; right: 38%; bottom: 0; }
+  .c3 { left: auto; right: 42%; bottom: 0; }
   .hero { padding-bottom: 200px; }
 }
 
-/* Designed photo placeholders: warm tones + a vessel silhouette + a caption for the client */
+/* Designed photo placeholders: strong glaze colours + a vessel silhouette + a caption for the client */
 .img-ph svg { position: absolute; inset: 14% 18% 18%; width: 64%; height: 68%; }
-.img-ph svg path { fill: color-mix(in oklch, var(--tone) 70%, var(--ink) 18%); opacity: 0.55; }
-.tone-clay { --tone: oklch(0.72 0.08 45); background: radial-gradient(80% 70% at 30% 20%, oklch(0.86 0.05 60), transparent 70%), oklch(0.78 0.07 45); }
-.tone-sand { --tone: oklch(0.82 0.04 80); background: radial-gradient(80% 70% at 30% 20%, oklch(0.93 0.02 85), transparent 70%), oklch(0.85 0.035 80); }
-.tone-sage { --tone: oklch(0.72 0.04 140); background: radial-gradient(80% 70% at 30% 20%, oklch(0.88 0.025 130), transparent 70%), oklch(0.76 0.035 140); }
-.tone-ochre { --tone: oklch(0.78 0.08 75); background: radial-gradient(80% 70% at 30% 20%, oklch(0.9 0.05 85), transparent 70%), oklch(0.8 0.075 75); }
-.img-ph > figcaption { color: oklch(0.3 0.02 60 / 0.72); font-size: 10px; right: 10px; }
+.img-ph svg path { fill: color-mix(in oklch, var(--tone) 40%, white 60%); opacity: 0.7; }
+.tone-clay { --tone: oklch(0.6 0.2 32); background: radial-gradient(80% 70% at 30% 20%, oklch(0.7 0.18 40), transparent 70%), oklch(0.56 0.2 30); }
+.tone-sand { --tone: oklch(0.5 0.21 264); background: radial-gradient(80% 70% at 30% 20%, oklch(0.62 0.18 255), transparent 70%), oklch(0.45 0.21 264); }
+.tone-sage { --tone: oklch(0.55 0.13 162); background: radial-gradient(80% 70% at 30% 20%, oklch(0.66 0.13 168), transparent 70%), oklch(0.5 0.12 160); }
+.tone-ochre { --tone: oklch(0.8 0.17 85); background: radial-gradient(80% 70% at 30% 20%, oklch(0.88 0.16 95), transparent 70%), oklch(0.78 0.17 78); }
+.img-ph > figcaption { color: oklch(0.99 0 0); background: oklch(0.2 0.05 265 / 0.78); padding: 2px 6px; border-radius: 4px; font-size: 10px; right: 10px; }
 
 /* ---------- Opening ---------- */
 .opening { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 40px; align-items: end; padding-block: 24px 40px; border-top: 1px solid var(--line); padding-top: 40px; }
@@ -170,7 +173,7 @@ h3 { font-family: var(--font-text); font-weight: 500; letter-spacing: -0.01em; }
 .final { text-align: left; border-top: 1px solid var(--line); }
 .final-line { font-family: var(--font-display); font-size: clamp(2.4rem, 1.4rem + 4vw, 5.5rem); line-height: 1; letter-spacing: -0.02em; max-width: 16ch; margin-bottom: 40px; text-wrap: balance; }
 .btn-solid {
-  display: inline-flex; align-items: center; gap: 12px; height: 52px; padding: 0 26px;
+  display: inline-flex; align-items: center; gap: 12px; height: 60px; padding: 0 38px; font-size: 1.125rem;
   border-radius: var(--r-pill); background: var(--accent); color: var(--accent-ink); font-weight: 500;
 }
 @media (hover: hover) and (pointer: fine) {

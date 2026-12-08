@@ -7,7 +7,7 @@ gentle photography, rounded but not bubbly, slow breathing motion. Dials C2 Co2 
 
 ## Signature moves (pick one)
 - Arched photo frames (top radius 50%) and pill-shaped image crops.
-- A paper-like ground with a sage or clay colour band and one botanical line drawing.
+- A clean pale ground with a sage or clay colour band and one botanical line drawing.
 - Large soft serif headline with generous line height and a calm sentence below.
 
 ## Type
@@ -19,7 +19,7 @@ gentle photography, rounded but not bubbly, slow breathing motion. Dials C2 Co2 
 
 ## Colour
 ```
---ground: oklch(0.97 0.012 95) /* oat */; --ground-2: oklch(0.93 0.02 120) /* sage mist */;
+--ground: oklch(0.98 0.006 150) /* mist */; --ground-2: oklch(0.93 0.02 120) /* sage mist */;
 --ink: oklch(0.27 0.02 140); --ink-2: oklch(0.47 0.02 140);
 --accent: oklch(0.6 0.07 150) /* sage */ or oklch(0.62 0.1 45) /* clay */;
 --line: oklch(0.27 0.02 140 / 0.14)

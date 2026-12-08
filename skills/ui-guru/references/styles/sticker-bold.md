@@ -22,9 +22,9 @@ Dials C5 Co5 D3 M4 O4.
   line height 0.95.
 
 ## Colour
-Dark navy or cream ground, 2 to 3 loud colours, white for sticker borders:
+Dark navy or white ground, 2 to 3 loud colours, white for sticker borders:
 ```
---ground: oklch(0.24 0.04 270) or oklch(0.96 0.03 90); --ink: oklch(0.98 0 0) or oklch(0.2 0.03 270);
+--ground: oklch(0.24 0.04 270) or oklch(0.99 0.003 90); --ink: oklch(0.98 0 0) or oklch(0.2 0.03 270);
 --pop: oklch(0.88 0.2 125) lime, oklch(0.75 0.18 50) orange, oklch(0.7 0.16 230) sky
 ```
 

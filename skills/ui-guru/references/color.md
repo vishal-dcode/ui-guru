@@ -47,9 +47,14 @@ Colour gives the mood and shows what can be clicked. Fewer colours, chosen preci
 
 ## 3. Neutrals carry the page
 
-- 90% of a page is neutrals. Tint them toward the accent or the style's temperature: warm styles
-  hue 70 to 95 at chroma 0.004 to 0.012; cool styles hue 240 to 270 at 0.002 to 0.008. Pure grey
-  (chroma 0) is for Swiss and Luxury only.
+- 90% of a page is neutrals. Tint them lightly toward the accent: light grounds stay under chroma
+  0.005 when the hue is warm (35 to 115), cool hues 240 to 270 at 0.002 to 0.01; dark grounds can take
+  0.01 to 0.04. Pure grey (chroma 0) is for Swiss and Luxury only.
+- **No cream.** A light ground with hue 35 to 115 and chroma 0.006 or more reads as cream or beige.
+  Do not use it unless the user or brand asks (`ui_lint.py` warns `cream-ground`; add
+  `ui-lint-ignore` on that line when they did). A warm mood comes from the accent, the type and the
+  photographs, not from tinted paper. Pick a ground with intent: near-white, deep dark, or one
+  saturated field, and do not repeat the last project's palette.
 - Build the neutral ramp by stepping L, keeping hue and a low chroma: 0.99, 0.97, 0.94, 0.90, 0.82,
   0.70, 0.55, 0.42, 0.30, 0.20, 0.15.
 - Hierarchy order: size, weight, then colour. Do not create five greys of text: ink, ink-2, ink-3.
