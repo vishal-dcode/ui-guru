@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.4.0: File structure (2026-12-08)
+
+- Organised files: new `references/project-structure.md`. The agent plans the folder tree before the first
+  component, sized to the project: one screen's files sit beside it, shared files are shared, tokens, images
+  and repeated copy each have one home. Existing projects keep their own habits, and nothing moves without a yes.
+- One correction, the whole site: new `references/change-requests.md` (27 guides now) and a "Follow-up changes"
+  section in `SKILL.md`. When the user changes something, the agent works out the reason, changes it there,
+  finds the same thing on every screen, asks, applies what was confirmed and logs it in `.ui-guru/decisions.md`.
+- New `project_map.py` (8 check scripts now): reads every link, import and image path, reports broken links,
+  dead pages, import loops, misplaced, crowded, duplicate and unused files, and writes `.ui-guru/map.md`.
+  `--impact FILE` lists the screens a file reaches. `--where TERM` finds a token, colour, length, class,
+  component or wording across the site, sorted into certain, likely and unsure. `check.py` reports it.
+- README: new banner.
+
 ## 1.3.1 (2026-12-05)
 
 - README: the Shelf sponsor moves above the previews, left-aligned, as a linked logo with no URL line.

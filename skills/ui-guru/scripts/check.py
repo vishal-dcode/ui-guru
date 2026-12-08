@@ -18,6 +18,8 @@ What it runs, from the page's folder:
   3b. design_audit.py  colours, hues, fonts, sizes, radii, off-grid spacing (report only, for the refine pass)
   3c. layout_probe.py  measures the rendered page at 1440 and 390: sideways overflow fails, squeezed columns,
                        hidden table columns and tight tracking warn (a missing browser only warns)
+  3d. project_map.py  broken links, dead pages, import loops, files in the wrong folder (report only); while a
+                       build is armed it also refreshes .ui-guru/map.md
   4. snap.py        screenshots at 1440 and 390 into .ui-guru/shots (a missing browser only warns)
 The hook blocks at most 3 rounds, then lets the turn end and says what is still open.
 State lives in .ui-guru/build.json next to where --start ran.
@@ -90,7 +92,18 @@ def tail(text: str, n: int = 12) -> str:
     return "\n".join(lines[-n:])
 
 
-def check(page: Path, root: Path | None, widths: str, shots: bool) -> tuple[bool, list[str]]:
+def project_root(page: Path, base: Path | None) -> Path:
+    """The folder with package.json above the page, else where the build was armed, else the page's folder."""
+    folder = page.resolve().parent
+    for up in (folder, *list(folder.parents)[:4]):
+        if (up / "package.json").is_file():
+            return up
+        if (up / ".git").exists() or (base and up == base.resolve()):
+            break
+    return base.resolve() if base and base.resolve() in (folder, *folder.parents) else folder
+
+
+def check(page: Path, root: Path | None, widths: str, shots: bool, base: Path | None = None) -> tuple[bool, list[str]]:
     folder = page.parent
     report: list[str] = []
     ok = True
@@ -123,6 +136,12 @@ def check(page: Path, root: Path | None, widths: str, shots: bool) -> tuple[bool
     else:
         report.append(f"[{'PASS' if code == 0 else 'FAIL'}] layout (measured in the browser)\n{tail(out, 10)}")
         ok &= code == 0
+
+    code, out = run([str(HERE / "project_map.py"), str(project_root(page, base)), *(["--write"] if base else [])], folder)
+    found = [l for l in out.splitlines() if l.startswith(("ERROR", "WARN", "NOTE"))]
+    report.append("[MAP] project structure (references/project-structure.md; report only):\n"
+                  + ("\n".join(found[:12] + ([f"+{len(found) - 12} more: run project_map.py"] if len(found) > 12 else []))
+                     or (tail(out, 3) if code else "every file is linked and in its place")))
 
     if shots:
         args = [str(HERE / "snap.py"), str(page), "--widths", widths, "--out", str(Path.cwd() / STATE_DIR / "shots")]
@@ -178,7 +197,7 @@ def main(argv: list[str] | None = None) -> int:
         page = base / state["page"]
         if not page.is_file():
             return 0  # page not written yet: nothing to check
-        ok, report = check(page, base / state["root"] if state.get("root") else None, a.widths, not a.no_shots)
+        ok, report = check(page, base / state["root"] if state.get("root") else None, a.widths, not a.no_shots, base)
         if ok:
             state.update(status="passed")
             save_state(state)
@@ -200,7 +219,7 @@ def main(argv: list[str] | None = None) -> int:
         print("UI GURU CHECK: give a page, or arm one with --start index.html")
         return 2
     root = Path(a.root) if a.root else (Path(state["_base"]) / state["root"] if state and state.get("root") else None)
-    ok, report = check(page, root, a.widths, not a.no_shots)
+    ok, report = check(page, root, a.widths, not a.no_shots, Path(state["_base"]) if state else None)
     print(("UI GURU CHECK: PASS" if ok else "UI GURU CHECK: FAIL") + "\n\n" + "\n\n".join(report))
     return 0 if ok else 1
 

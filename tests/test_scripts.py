@@ -367,6 +367,129 @@ class LayoutProbe(Tmp):
         self.assertEqual(p.returncode, 1)
 
 
+class ProjectMap(Tmp):
+    def tree(self, files: dict[str, str]) -> Path:
+        root = self.dir / "site"
+        for rel, text in files.items():
+            f = root / rel
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_text(text, encoding="utf-8")
+        return root
+
+    def findings(self, root: Path) -> list[tuple[str, str]]:
+        p = run("project_map.py", str(root), "--json")
+        self.assertEqual(p.returncode, 0, p.stderr)
+        return [(x["kind"], x["file"]) for x in json.loads(p.stdout)["findings"]]
+
+    def next_app(self, **extra: str) -> Path:
+        files = {
+            "package.json": '{"dependencies": {"next": "16", "react": "19"}}',
+            "tsconfig.json": '{\n  // aliases\n  "compilerOptions": {"paths": {"@/*": ["./src/*"],}},\n  "include": ["**/*.ts"]\n}',
+            "src/app/globals.css": ":root { --accent: #1b7f4b; }",
+            "src/app/layout.tsx": 'import "./globals.css";\nimport { SiteHeader } from "@/components/layout/site-header";\n',
+            "src/app/page.tsx": 'import { Button } from "@/components/ui/button";\n<Link href="/pricing">Pricing</Link>\n',
+            "src/app/pricing/page.tsx": 'import { PlanCard } from "./_components/plan-card";\n',
+            "src/app/pricing/_components/plan-card.tsx": "export function PlanCard() { return <div className=\"rounded-xl border p-6\" /> }",
+            "src/app/(app)/team/[id]/page.tsx": "export default function Page() { return null }",
+            "src/components/ui/button.tsx": "export const Button = () => null",
+            "src/components/layout/site-header.tsx": '<Link href="/team/42">Team</Link>',
+        }
+        files.update(extra)
+        return self.tree(files)
+
+    def test_broken_and_unused_files_in_a_static_site(self) -> None:
+        root = self.tree({
+            "index.html": '<link rel="stylesheet" href="styles.css"><a href="gone.html">x</a><a href="pricing.html#top">y</a>'
+                          '<a href="https://example.com/z.html">z</a><!-- <img src="old.png"> -->',
+            "pricing.html": '<link rel="stylesheet" href="styles.css?v=2"><a href="/">home</a>',
+            "styles.css": "a { background: url('data:image/svg+xml,%3Csvg%3E'); }",
+            "extra.js": "export const nothing = 1",
+        })
+        self.assertEqual(self.findings(root), [("broken", "index.html"), ("unused", "extra.js")])
+        self.assertEqual(run("project_map.py", str(root), "--strict").returncode, 1)
+
+    def test_next_aliases_routes_and_groups_resolve(self) -> None:
+        self.assertEqual(self.findings(self.next_app()), [])
+
+    def test_next_missing_import_and_dead_route(self) -> None:
+        root = self.next_app(**{"src/app/about/page.tsx": 'import { X } from "@/components/x";\n<Link href="/careers">Jobs</Link>'})
+        self.assertEqual(self.findings(root), [("broken", "src/app/about/page.tsx"), ("dead-link", "src/app/about/page.tsx")])
+
+    def test_private_file_used_by_another_screen_is_misplaced(self) -> None:
+        root = self.next_app(**{"src/app/about/page.tsx": 'import { PlanCard } from "../pricing/_components/plan-card";\n'})
+        self.assertIn(("misplaced", "src/app/pricing/_components/plan-card.tsx"), self.findings(root))
+
+    def test_component_for_one_screen_is_noted(self) -> None:
+        root = self.next_app(**{"src/components/map.tsx": "export const Map = () => null",
+                                "src/app/about/page.tsx": 'import { Map } from "@/components/map";\n'})
+        self.assertIn(("one-screen", "src/components/map.tsx"), self.findings(root))
+
+    def test_import_loop(self) -> None:
+        root = self.tree({"index.html": '<script type="module" src="a.js"></script>',
+                          "a.js": 'import { b } from "./b.js";\n', "b.js": 'import { a } from "./a.js";\n'})
+        self.assertIn(("cycle", "a.js"), self.findings(root))
+
+    def test_write_saves_the_map_and_impact_names_the_screens(self) -> None:
+        root = self.next_app()
+        run("project_map.py", str(root), "--write")
+        self.assertIn("src/app/pricing/_components/plan-card.tsx", (root / ".ui-guru" / "map.md").read_text(encoding="utf-8"))
+        self.assertIn("reaches: pricing", run("project_map.py", str(root), "--impact", "src/app/pricing/_components/plan-card.tsx").stdout)
+        self.assertIn("every screen", run("project_map.py", str(root), "--impact", "src/app/globals.css").stdout)
+
+    def where(self, root: Path, *args: str) -> dict[tuple[str, int], str]:
+        p = run("project_map.py", str(root), "--json", "--where", *args)
+        self.assertEqual(p.returncode, 0, p.stderr)
+        return {(h["file"], h["line"]): h["level"] for h in json.loads(p.stdout)["hits"]}
+
+    def test_where_sorts_hits(self) -> None:
+        root = self.tree({
+            "index.html": '<a class="plan">Get started</a>\n<a href="#add">GET STARTED</a>\n<p style="color: rgb(27, 127, 75)">x</p>',
+            "styles.css": ":root { --ok: #1b7f4b; --r-lg: 12px; }\n"
+                          ".plan { border: 1px solid red; padding: 8px; display: grid; border-radius: 12px }\n"
+                          ".tile { border: 1px solid red; padding: 8px; display: grid; border-radius: var(--r-lg) }\n"
+                          ".note { color: #1c814d; margin: 12px }\n"
+                          ".paid { color: var(--ok) }\n",
+        })
+        self.assertEqual(self.where(root, "#1B7F4B"), {("index.html", 3): "certain", ("styles.css", 1): "certain",
+                                                       ("styles.css", 4): "likely", ("styles.css", 5): "certain"})
+        self.assertEqual(self.where(root, "--ok"), {("styles.css", 1): "certain", ("styles.css", 5): "certain",
+                                                    ("index.html", 3): "likely", ("styles.css", 4): "unsure"})
+        self.assertEqual(self.where(root, "12px", "--prop", "border-radius"),
+                         {("styles.css", 1): "certain", ("styles.css", 2): "certain", ("styles.css", 3): "certain"})
+        self.assertEqual(self.where(root, ".plan"), {("index.html", 1): "certain", ("styles.css", 2): "certain", ("styles.css", 3): "likely"})
+        self.assertEqual(self.where(root, "Get started"), {("index.html", 1): "certain", ("index.html", 2): "likely"})
+
+    def test_where_names_the_screens_that_carry_the_class(self) -> None:
+        link = '<link rel="stylesheet" href="styles.css">'
+        root = self.tree({"index.html": link + '<p class="tile">a</p>', "pricing.html": link + '<p class="plan">b</p>',
+                          "styles.css": "body { border-radius: 12px }\n@media (min-width: 9px) { .plan { border-radius: 12px } }\n"
+                                        ".tile { border-radius: 12px }\n"})
+        p = run("project_map.py", str(root), "--json", "--where", "12px", "--prop", "border-radius")
+        self.assertEqual([(h["selector"], h["screens"]) for h in json.loads(p.stdout)["hits"]],
+                         [("body", ["home", "pricing"]), (".plan", ["pricing"]), (".tile", ["home"])])
+
+    def test_where_class_list_and_component(self) -> None:
+        root = self.next_app(**{"src/app/about/page.tsx": '<div className="rounded-xl border p-4" />\n<PlanCard />\n<TeamCard />'})
+        card = "src/app/pricing/_components/plan-card.tsx"
+        self.assertEqual(self.where(root, "rounded-xl border p-6"), {(card, 1): "certain", ("src/app/about/page.tsx", 1): "likely"})
+        self.assertEqual(self.where(root, "PlanCard"), {(card, 1): "certain", ("src/app/about/page.tsx", 2): "certain",
+                                                        ("src/app/about/page.tsx", 3): "unsure"})
+
+    def test_check_reports_the_map_without_failing_on_it(self) -> None:
+        root = self.tree({"index.html": GOOD_PAGE.replace("/pricing", "gone.html")})
+        p = run("check.py", "index.html", "--no-shots", "--widths", "390", cwd=root)
+        self.assertIn("[MAP]", p.stdout)
+        self.assertIn("gone.html", p.stdout)
+        self.assertEqual(p.returncode, 0, p.stdout)
+        self.assertFalse((root / ".ui-guru").exists())
+
+    def test_shipped_examples_have_no_broken_links(self) -> None:
+        for d in sorted(x for x in (ROOT / "examples").iterdir() if x.is_dir()):
+            with self.subTest(example=d.name):
+                p = run("project_map.py", str(d), "--strict")
+                self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+
+
 @unittest.skipUnless(shutil.which("node"), "node not installed")
 class NodeScripts(unittest.TestCase):
     def test_syntax(self) -> None:

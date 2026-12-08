@@ -13,7 +13,7 @@
 <p align="center">
   <a href="https://skills.sh/vishal-dcode/ui-guru"><img src="https://skills.sh/b/vishal-dcode/ui-guru" alt="skills.sh"></a>
   <img src="https://img.shields.io/badge/styles-16-C44728?style=flat-square&labelColor=161614" alt="16 styles">
-  <img src="https://img.shields.io/badge/references-25-C44728?style=flat-square&labelColor=161614" alt="25 references">
+  <img src="https://img.shields.io/badge/references-27-C44728?style=flat-square&labelColor=161614" alt="27 references">
   <img src="https://img.shields.io/badge/checks-lint%20%C2%B7%20contrast%20%C2%B7%20audit-C44728?style=flat-square&labelColor=161614" alt="Built-in checks">
   <a href="https://github.com/vishal-dcode/ui-guru/actions/workflows/test.yml"><img src="https://img.shields.io/github/actions/workflow/status/vishal-dcode/ui-guru/test.yml?style=flat-square&label=tests&labelColor=161614" alt="tests"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-C44728?style=flat-square&labelColor=161614" alt="MIT"></a>
@@ -27,7 +27,7 @@ npx skills add vishal-dcode/ui-guru
 
 **UI Guru is an open-source [Agent Skill](https://agentskills.io) that teaches AI coding agents to
 design and build website and app interfaces.** It gives the agent a design workflow, 16 visual
-styles, 25 reference guides and 7 check scripts. The agent picks a direction, builds a real design
+styles, 27 reference guides and 8 check scripts. The agent picks a direction, builds a real design
 system (colour, type scale, spacing grid, radius), writes the screens, then lints its own output for
 generic AI patterns, contrast failures and off-system values before it reports back.
 
@@ -76,9 +76,14 @@ Every line above is a rule in the skill **and** a check one of its scripts runs.
   06  MOTION           easing tokens, hero pointer effects, smooth scroll,
                        drag and drop for boards, calendars and lists
   07  PLACEHOLDERS     local avatars, credited photos, device mockups
-  08  CHECKS           ui_lint, copy_lint, contrast, design_audit, screenshots
+  08  CHECKS           ui_lint, copy_lint, contrast, design_audit,
+                       layout_probe, project_map, screenshots
   09  SECOND LOOK      re-scans every page and refines colour, type, radius,
                        layout and alignment before it reports
+  10  TIDY FILES       a folder tree sized to the project: each screen's files
+                       beside it, shared parts shared, one home for tokens
+  11  ONE CORRECTION   change one thing and it finds the same thing on every
+                       screen, asks, then applies it and remembers why
 ```
 
 ## What the checks catch
@@ -90,6 +95,7 @@ Every line above is a rule in the skill **and** a check one of its scripts runs.
 | `contrast.py` | colour token pairs below WCAG AA: 4.5:1 for all text, 3:1 for accent UI boundaries |
 | `design_audit.py` | more than 3 font families, 8 font sizes, 5 radius values or 4 hues; spacing off the 4px grid; a weak accent |
 | `layout_probe.py` | measures the rendered page at 1440 and 390: a page that scrolls sideways fails; squeezed columns, tables hiding their key columns, tight small text and oversized sidebar headings warn |
+| `project_map.py` | links and images with nothing behind them, pages that do not exist, import loops, files in the wrong folder; also finds every other place a change applies to |
 | `snap.py` | screenshots at 1440px and 390px wide, so the agent looks at what it built |
 | `check.py` | runs all of the above as a stop hook and reports what it could not check |
 
@@ -213,14 +219,14 @@ the stack your project already uses.
 ui-guru/
   skills/ui-guru/       the skill that gets installed
     SKILL.md            workflow and house rules
-    references/         25 guides (typography, colour, layout, components, motion, hero,
+    references/         27 guides (typography, colour, layout, components, motion, hero,
                         placeholders, mockups, screens, copy, icons, quality, refine pass,
                         anti-patterns, checklist ...) and 16 style files
     assets/             foundation.css, motion, skeletons, loaders, interactions,
                         drag and drop (drag.js), 9 hero pointer effects, device mockup
                         frames, component sheets
     scripts/            ui_lint.py, copy_lint.py, contrast.py, design_audit.py,
-                        layout_probe.py, check.py, snap.py, avatars.mjs, photos.mjs
+                        layout_probe.py, project_map.py, check.py, snap.py, avatars.mjs, photos.mjs
   examples/             pages built with the skill, and the "before" versions
   tests/                unittest suite for the scripts
   .claude-plugin/       plugin and marketplace manifest

@@ -1,5 +1,7 @@
 # The second look: re-scan and refine every screen
 
+This pass is for your own build. A change the user asks for after it goes through `change-requests.md`.
+
 Step 8 proves the build is not broken. This pass makes it better. Run it after the checks pass,
 on every page and screen you built, before the report. The target look is **modern, minimal and
 bold**: quiet structure, generous space, one confident palette that you notice at first glance.

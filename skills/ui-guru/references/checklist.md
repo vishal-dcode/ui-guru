@@ -87,6 +87,16 @@ pass, fixed, or open (with a reason for the report).
 - [ ] Back, reload and return-from-detail keep scroll position and filters; reading text is 45 to 75 characters wide.
 - [ ] Small icon buttons have a 44px hit area; the common action is large, the risky one small and apart.
 
+## Files
+- [ ] The tree matches `project-structure.md` for this size and stack, or the project's own habits if it had some.
+- [ ] One screen's files sit beside it; files used by two or more screens are shared; no near-copies.
+- [ ] Tokens in one stylesheet, pictures in `photos/` and `avatars/`, repeated copy in one place; names say what a thing is.
+- [ ] `project_map.py` has zero ERROR; pages linked but not built are listed in the report.
+
+## Follow-up changes (`change-requests.md`)
+- [ ] The reason behind the change is written in one sentence, and every screen was audited for it.
+- [ ] Other places changed only after a yes; the decision (or the exception) is in `.ui-guru/decisions.md`.
+
 ## Quality
 - [ ] Keyboard pass through the whole page; skip link; focus visible everywhere.
 - [ ] 44px touch targets; works at 320px; no horizontal scroll.

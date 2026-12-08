@@ -1,10 +1,10 @@
 ---
 name: ui-guru
-description: Award-level website and web-app UI in any style, from Swiss minimal to editorial serif, dark developer tool, glass, grain gradient, playful pop and luxury. Plans the direction, design system, screens, motion, hero hover effects, smooth scroll, skeletons, smart placeholders and device mockups, then builds and checks every detail (type, spacing, borders, easing, buttons, header, footer, selects). Use when the user asks to design, build, redesign, restyle, polish or review a website, landing page, homepage, portfolio, store, SaaS or AI product page, pricing page, dashboard, web app, kanban board, calendar, AI chat or agent interface, mobile app screens, multi-screen flow, micro-interactions, drag and drop, icon buttons, UI mockup or component, or a page matching a reference screenshot, in HTML, React, Next.js, Vue, Svelte or Astro, or complains that a page looks generic, like a template, or AI-made. Not for backend-only work or native mobile code.
+description: Award-level website and web-app UI in any style, from Swiss minimal to editorial serif, dark developer tool, glass, grain gradient, playful pop and luxury. Plans the direction, design system, screens, motion, hero hover effects, smooth scroll, skeletons, smart placeholders and device mockups, then builds and checks every detail (type, spacing, borders, easing, buttons, header, footer, selects). Use when the user asks to design, build, redesign, restyle, polish or review a website, landing page, homepage, portfolio, store, SaaS or AI product page, pricing page, dashboard, web app, kanban board, calendar, AI chat or agent interface, mobile app screens, multi-screen flow, micro-interactions, drag and drop, icon buttons, UI mockup or component, or a page matching a reference screenshot, in HTML, React, Next.js, Vue, Svelte or Astro, or complains that a page looks generic, like a template, or AI-made, or wants one change applied across a site. Not for backend-only work or native mobile code.
 license: MIT. See LICENSE.txt in this folder.
 metadata:
   author: vishal-dcode
-  version: 1.3.1
+  version: 1.4.0
 hooks:
   Stop:
     - hooks:
@@ -30,7 +30,11 @@ even where nobody looks, and motion that answers the hand. Never a template, nev
 5. `references/checklist.md`: what Step 8 checks, so you build to it from the start.
 
 Everything else (components, hero, motion, mockups, component sheets, copy, placeholders) is
-read at the step that points to it. Do not load all 25 guides up front.
+read at the step that points to it. Do not load all 27 guides up front.
+
+**Coming back to a project?** If it has a `.ui-guru/` folder, read `decisions.md` (what the user has
+confirmed) and `map.md` (where things are) before searching or planning. A change to something already
+built goes to **Follow-up changes** below, not through Steps 0 to 9.
 
 ## Step 0: the first question (always, before anything else)
 
@@ -46,7 +50,7 @@ Ask exactly this one question, with exactly these two options, before any planni
 - Without a question tool (claude.ai, API): print the question as the numbered list above and stop
   until the user answers.
 - Ask it once per new website or redesign. A follow-up on the same project ("make the footer
-  darker") does not ask again.
+  darker") does not ask again: it goes to **Follow-up changes**.
 
 ### If "Manual control"
 
@@ -134,6 +138,11 @@ one idea and its visual (product UI, photograph, illustration, type, data, mocku
 shapes: never heading, subtitle, three cards on every section. Plan the hero with
 `references/hero.md` (composition and the one hover/pointer effect it gets).
 
+Then plan the files with `references/project-structure.md`: write the folder tree for this stack and
+size before the first component. A file used by one screen sits beside that screen, a file used by two
+or more goes to the shared folder, and tokens, images and repeated copy each have one home. A one-page
+site stays flat. In an existing project follow its own habits, and never move its files without a yes.
+
 ## Step 6: build
 
 Build each section with the components in `references/components.md`: header, nav, buttons,
@@ -199,6 +208,8 @@ Outside Claude Code (no hooks), run it yourself before reporting.
    unverifiable claims, emoji badges, shouting labels. Fix every ERROR.
    `python <skill>/scripts/layout_probe.py <page>`: fix the ERROR (the page scrolls sideways) and each WARN it prints.
 2. `python <skill>/scripts/contrast.py --pairs "<ink>:<ground>" ...` for every text and ground pair.
+   `python <skill>/scripts/project_map.py <root> --write`: links and imports with nothing behind them, pages that
+   do not exist, files in the wrong folder. Fix every ERROR; what to do with the rest is in `references/project-structure.md`.
 3. Screenshots at 1440, 1024, 768 and 390 wide (`python <skill>/scripts/snap.py <url or file>`,
    needs Chrome or Edge; on claude.ai skip and say so). Look at every one.
 4. Walk `references/checklist.md` line by line against the page and the screenshots. Fix, re-shoot,
@@ -220,11 +231,26 @@ confident move per screen.
 
 ## Step 9: report
 
-Lead with what was built and where (paths, how to run it). Then: the Direction Card as built, the
+Lead with what was built and where (paths, how to run it, the folder tree in 15 lines at most). Then: the Direction Card as built, the
 fonts with their licence (and the paid upgrade), the icon library, the libraries installed, every
 placeholder or assumed fact the client must replace, lint and contrast results, the refine pass
 (what changed per screen, audit numbers before and after), what you could not
 check. Keep it short.
+
+## Follow-up changes (after the first version)
+
+Every time the user asks for a change to something built, or has edited it themselves, follow
+`references/change-requests.md`:
+
+1. **Why.** Say in one sentence what the change is and the reason behind it. A one-off (one sentence,
+   one photo, one bug) is simply done; the rest of this list is for changes that carry a rule.
+2. **Here.** Make the change at the place they named, and only there.
+3. **Audit.** Find the same thing on every screen: `python <skill>/scripts/project_map.py <root> --where "<old value,
+   class, component or words>"`, then the screenshots. Sort into certain, likely and unsure.
+4. **Ask.** Show the places by screen and ask once: "Do you want the same change there too?" Always ask,
+   also in "Select best on its own" mode, unless the user already said "everywhere" or "only here".
+5. **Apply** only what they confirmed, tokens first, then re-run the checks on every screen touched.
+6. **Remember** it in `.ui-guru/decisions.md`, so later screens follow it and a "no" is not asked twice.
 
 ## Reference mode (the user shows a UI they want)
 
@@ -307,6 +333,11 @@ Reference mode: navy ground lit from above, a light serif with an italic turn, a
 centre mark, a phone over a curved strip of photos. Photos via `photos.mjs "lake at dawn"` and
 friends, credited; the phone from `assets/mockups`. New name and copy; the report lists the one
 relaxed rule (a soft glow ground the style file does not list).
+
+**Example 5.** After the build: "These pricing cards are too round." A rule: sharper, more precise. The
+pricing cards go to 6px. The audit finds the same radius on three feature cards, four stat tiles and a
+dialog. "Do you want the same change there too?" Yes: the radius token changes, the local override
+goes, every screen is shot again, and the decision is logged.
 
 ## Troubleshooting
 
